@@ -1,0 +1,37 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'HSV (Hue, Saturation, Value), also known as HSB (Hue, Saturation, Brightness), models colors the way artists mix paint and light—separating the pure hue angle (0°–360°) from color intensity (Saturation, 0%–100%) and brightness (Value, 0%–100%). To convert RGB to HSV, normalize R, G, and B to 0–1, set Value V = max(R, G, B), compute Saturation S = (V - min) / V, and derive Hue from the dominant channel.',
+  'Worked example: Take rgb(255, 87, 51). Normalized values are 1.0, 0.341, and 0.2. Maximum is 1.0 (V = 100%), minimum is 0.2, delta is 0.8, so S = 80% and H = 11°, giving hsv(11, 80%, 100%).',
+];
+
+const faqs = [
+  {
+    question: 'Is HSV the same as HSB?',
+    answer: 'Yes. HSV (Hue, Saturation, Value) and HSB (Hue, Saturation, Brightness) are two names for the exact same color model.',
+  },
+  {
+    question: 'How is HSV different from HSL?',
+    answer: 'In HSV, 100% Value with 100% Saturation gives a pure vivid hue, whereas in HSL pure vivid hues sit at 50% Lightness and 100% Lightness is always white.',
+  },
+  {
+    question: 'What are the valid RGB input ranges?',
+    answer: 'Enter integer values from 0 to 255 for Red (R), Green (G), and Blue (B).',
+  },
+];
+---
+
+<ToolLayout
+  title="RGB to HSV Converter — The Color Picker"
+  description="Convert 0–255 RGB channels into Hue, Saturation, and Value (HSV / HSB) coordinates instantly with live preview."
+  h1="RGB to HSV"
+  subtitle="Convert RGB channel values into HSV (HSB) coordinates."
+  centeredHero
+  slug="rgb-to-hsv"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="rgb" to="hsv" initialChannels={[255, 87, 51]} />
+</ToolLayout>

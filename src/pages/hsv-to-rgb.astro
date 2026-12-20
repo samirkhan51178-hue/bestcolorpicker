@@ -1,0 +1,37 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'Converting HSV (Hue, Saturation, Value) to RGB maps cylindrical color-picker coordinates back into 0–255 Red, Green, and Blue screen channels. Given Hue (0°–360°), Saturation (0%–100%), and Value (0%–100%), compute chroma C = V × S, find the intermediate value X for the 60° hue sector, and shift by m = V - C before scaling by 255.',
+  'Worked example: Take hsv(11, 80%, 100%). With V = 1.0 and S = 0.8, chroma C = 0.8 and m = 0.2. In the 0°–60° sector, scaling by 255 yields rgb(255, 88, 51).',
+];
+
+const faqs = [
+  {
+    question: 'What are the valid input ranges for HSV?',
+    answer: 'Hue (H) ranges from 0 to 360 degrees, while Saturation (S) and Value (V) each range from 0 to 100 percent.',
+  },
+  {
+    question: 'What happens when Value (V) is 0%?',
+    answer: 'When Value is 0%, all RGB channels are 0 (pure black) regardless of Hue or Saturation.',
+  },
+  {
+    question: 'Can I use this for HSB values from Figma or Photoshop?',
+    answer: 'Yes. HSB and HSV are identical, so you can enter HSB values directly into the H, S, and V fields.',
+  },
+];
+---
+
+<ToolLayout
+  title="HSV to RGB Converter — The Color Picker"
+  description="Convert HSV / HSB (Hue, Saturation, Value) coordinates into 0–255 RGB channel values instantly with live preview."
+  h1="HSV to RGB"
+  subtitle="Translate HSV (HSB) values into 0–255 RGB channels."
+  centeredHero
+  slug="hsv-to-rgb"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="hsv" to="rgb" initialChannels={[11, 80, 100]} />
+</ToolLayout>

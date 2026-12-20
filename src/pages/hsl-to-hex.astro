@@ -1,0 +1,41 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'HSL (Hue, Saturation, Lightness) describes colors in human-friendly terms—hue angle on the 0°–360° color wheel, saturation percentage, and lightness percentage—while HEX encodes the same sRGB color as a compact 6-digit hexadecimal string. Converting HSL to HEX first maps HSL to 0–255 Red, Green, and Blue channels and then converts each channel to a two-digit base-16 pair.',
+  'Worked example: Take hsl(11, 100%, 60%). With H = 11°, S = 100%, and L = 60%, converting to RGB produces rgb(255, 89, 51), which encodes in base-16 as FF (255), 59 (89), and 33 (51), giving #FF5933.',
+];
+
+const faqs = [
+  {
+    question: 'What are the valid input ranges for HSL?',
+    answer: 'Hue (H) ranges from 0 to 360 degrees, while Saturation (S) and Lightness (L) each range from 0 to 100 percent.',
+  },
+  {
+    question: 'What happens when Saturation is 0%?',
+    answer: 'When Saturation is 0%, the hue angle has no effect and the output HEX code is a neutral shade of gray determined solely by Lightness (from #000000 at 0% to #FFFFFF at 100%).',
+  },
+  {
+    question: 'Why convert HSL to HEX?',
+    answer: 'Designers often tweak colors in HSL to adjust brightness or vibrancy, then export the final 6-digit HEX code for CSS, design tokens, or legacy tools.',
+  },
+  {
+    question: 'Is the HSL to HEX conversion exact?',
+    answer: 'Yes, within 8-bit sRGB precision. RGB channels are rounded to integers from 0 to 255 before formatting as hexadecimal.',
+  },
+];
+---
+
+<ToolLayout
+  title="HSL to HEX Converter — The Color Picker"
+  description="Convert HSL (Hue, Saturation, Lightness) values to 6-digit HEX color codes instantly with live preview and shades."
+  h1="HSL to HEX"
+  subtitle="Convert HSL color values to 6-digit HEX codes in real time."
+  centeredHero
+  slug="hsl-to-hex"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="hsl" to="hex" initialChannels={[11, 100, 60]} />
+</ToolLayout>

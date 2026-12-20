@@ -1,0 +1,37 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'Converting HSL to RGB translates cylindrical Hue (0°–360°), Saturation (0%–100%), and Lightness (0%–100%) coordinates into additive Red, Green, and Blue screen channels (0–255). First compute chroma C = (1 - |2L - 1|) × S, find the intermediate value X based on the 60° hue sector, and shift by m = L - C / 2.',
+  'Worked example: For hsl(11, 100%, 60%), L = 0.6 and S = 1.0 give C = 0.8 and m = 0.2. In the 0°–60° sector, R\' = 0.8, G\' = 0.147, B\' = 0. Adding m and scaling by 255 produces rgb(255, 89, 51).',
+];
+
+const faqs = [
+  {
+    question: 'How does Lightness affect the RGB output?',
+    answer: 'At 0% lightness, all RGB channels are 0 (black). At 100% lightness, all RGB channels are 255 (white). Pure, maximally saturated hues occur at 50% lightness.',
+  },
+  {
+    question: 'Can I use the RGB output directly in CSS?',
+    answer: 'Yes. Click Copy to copy the rgb(r, g, b) CSS string directly to your clipboard.',
+  },
+  {
+    question: 'Why do H = 0° and H = 360° produce the same RGB?',
+    answer: 'Hue is circular on a 360-degree color wheel, so 0° and 360° both point to pure red.',
+  },
+];
+---
+
+<ToolLayout
+  title="HSL to RGB Converter — The Color Picker"
+  description="Convert HSL (Hue, Saturation, Lightness) values to 0–255 RGB channel values instantly with live preview and shades."
+  h1="HSL to RGB"
+  subtitle="Translate HSL color values into 0–255 RGB channels in real time."
+  centeredHero
+  slug="hsl-to-rgb"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="hsl" to="rgb" initialChannels={[11, 100, 60]} />
+</ToolLayout>

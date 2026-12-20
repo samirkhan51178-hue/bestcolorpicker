@@ -1,0 +1,37 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'Converting CMYK to RGB translates subtractive print ink percentages (Cyan, Magenta, Yellow, and Key/Black from 0% to 100%) into additive RGB screen values (0–255). Each RGB channel is calculated as R = 255 × (1 - C) × (1 - K), G = 255 × (1 - M) × (1 - K), and B = 255 × (1 - Y) × (1 - K), where C, M, Y, and K are divided by 100.',
+  'Worked example: Take cmyk(0%, 66%, 80%, 0%). With C = 0, M = 0.66, Y = 0.80, and K = 0, R = 255 × 1 × 1 = 255, G = 255 × 0.34 × 1 = 87, and B = 255 × 0.20 × 1 = 51, resulting in rgb(255, 87, 51).',
+];
+
+const faqs = [
+  {
+    question: 'What are the valid ranges for CMYK inputs?',
+    answer: 'Each Cyan, Magenta, Yellow, and Key (Black) channel ranges from 0 to 100 percent.',
+  },
+  {
+    question: 'What happens if Key (K) is 100%?',
+    answer: 'When K is 100%, (1 - K) equals 0, so Red, Green, and Blue all become 0 (pure black) regardless of C, M, or Y.',
+  },
+  {
+    question: 'Why does CMYK to RGB look slightly different from print proofs?',
+    answer: 'Standard CMYK-to-RGB formulas assume ideal inks. Real-world printing uses ICC profiles tailored to specific presses and paper stocks.',
+  },
+];
+---
+
+<ToolLayout
+  title="CMYK to RGB Converter — The Color Picker"
+  description="Convert CMYK ink percentages to 0–255 RGB channel values instantly with live color preview and shades."
+  h1="CMYK to RGB"
+  subtitle="Translate print CMYK percentages into screen RGB values."
+  centeredHero
+  slug="cmyk-to-rgb"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="cmyk" to="rgb" initialChannels={[0, 66, 80, 0]} />
+</ToolLayout>
