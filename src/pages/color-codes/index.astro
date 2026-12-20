@@ -1,0 +1,66 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { COLOR_CODE_PAGES, type ColorCode } from '../../data/colorCodes';
+
+function pickSix(colors: ColorCode[]): string[] {
+  if (colors.length <= 6) return colors.map((color) => color.hex);
+  return Array.from({ length: 6 }, (_, index) => {
+    const position = Math.round((index * (colors.length - 1)) / 5);
+    return colors[position].hex;
+  });
+}
+---
+
+<ToolLayout
+  title="Color Codes — Named Color Palettes with HEX, RGB & HSL | The Color Picker"
+  description="Browse Minecraft, Roblox, pink, red, yellow, blue, green, purple, orange and pastel color codes with HEX, RGB and HSL values."
+  h1="Color Codes"
+  subtitle="Pick a collection and copy HEX, RGB and HSL in one click."
+  centeredHero
+  slug="color-codes"
+  intro={[
+    'Color codes give you ready-to-use names and values for common palettes. Browse Minecraft chat colors, Roblox BrickColors, and popular hue families in one place.',
+    'Each collection opens a page with clickable tiles, a live selected-color panel, and copy-ready HEX, RGB, and HSL values.',
+  ]}
+  faqs={[
+    {
+      question: 'What can I find in Color Codes?',
+      answer:
+        'You can browse Minecraft and Roblox color sets plus pink, red, yellow, blue, green, purple, orange, and pastel palettes.',
+    },
+    {
+      question: 'Do the pages show RGB and HSL?',
+      answer:
+        'Yes. Select any color tile and the panel shows its HEX, RGB, and HSL values with copy buttons.',
+    },
+    {
+      question: 'Are the color values free to use?',
+      answer:
+        'Yes. The values are standard color codes you can use in CSS, design tools, games, and scripts.',
+    },
+  ]}
+>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {COLOR_CODE_PAGES.map((page) => (
+      <a
+        href={`/color-codes/${page.slug}`}
+        class="group flex h-full flex-col rounded-[16px] border border-hairline bg-canvas-elevated p-4 transition-colors hover:border-ink sm:p-5"
+      >
+        <span class="flex h-[72px] w-full overflow-hidden rounded-[10px]" aria-hidden="true">
+          {pickSix(page.colors).map((hex) => (
+            <span class="h-full flex-1" style={`background-color:${hex}`}></span>
+          ))}
+        </span>
+        <span class="mt-5 font-mono text-xs font-medium uppercase tracking-wider text-mute">
+          {page.label}
+        </span>
+        <h2 class="mt-2 text-xl font-semibold tracking-tight text-ink group-hover:text-link">
+          {page.name}
+        </h2>
+        <span class="mt-4 text-sm text-body transition-colors group-hover:text-ink">
+          View codes →
+        </span>
+      </a>
+    ))}
+  </div>
+</ToolLayout>

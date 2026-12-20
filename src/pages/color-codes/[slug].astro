@@ -1,0 +1,246 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { COLOR_CODE_PAGES, type ColorCodePage } from '../../data/colorCodes';
+import { hexToRgb, rgbToHsl } from '../../lib/color';
+
+export function getStaticPaths() {
+  return COLOR_CODE_PAGES.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: ColorCodePage;
+}
+
+const { page } = Astro.props;
+const first = page.colors[0];
+const firstRgb = hexToRgb(first.hex) ?? { r: 0, g: 0, b: 0 };
+const firstHsl = rgbToHsl(firstRgb.r, firstRgb.g, firstRgb.b);
+const firstRgbValue = `${firstRgb.r}, ${firstRgb.g}, ${firstRgb.b}`;
+const firstHslValue = `${firstHsl.h}, ${firstHsl.s}%, ${firstHsl.l}%`;
+const firstCodeValue = first.code ? `${first.code} · &${first.code.replace('§', '')}` : '';
+const crumbLabel = page.name.replace(/ Color Codes$/, '');
+const pickerHref = `/?color=${first.hex.replace('#', '')}`;
+const badges = [`${page.colors.length} colors`, page.badge, 'One-click copy'];
+---
+
+<ToolLayout
+  title={page.title}
+  description={page.description}
+  h1={page.name}
+  subtitle={page.subtitle}
+  badges={badges}
+  centeredHero
+  slug={`color-codes/${page.slug}`}
+  breadcrumb={[
+    { label: 'Color Codes', href: '/color-codes' },
+    { label: crumbLabel },
+  ]}
+  intro={page.intro}
+  faqs={page.faqs}
+  disclaimer={page.disclaimer}
+>
+  <div class="rounded-[16px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <section class="order-2 lg:order-1" aria-label={`${page.name} swatches`}>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+          {page.colors.map((color, index) => (
+            <button
+              type="button"
+              class="color-tile group flex cursor-pointer flex-col overflow-hidden rounded-[12px] border border-hairline bg-canvas text-left transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+              data-color-tile
+              data-hex={color.hex}
+              data-name={color.name}
+              data-code={color.code ?? ''}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              <span
+                class="block h-16 w-full"
+                style={`background-color:${color.hex}`}
+                aria-hidden="true"
+              ></span>
+              <span class="block w-full p-3">
+                <span class="block truncate text-sm font-medium text-ink">{color.name}</span>
+                <span class="mt-1 block font-mono text-xs text-mute">{color.hex}</span>
+                {color.code && (
+                  <span class="mt-0.5 block font-mono text-xs text-body">{color.code}</span>
+                )}
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <aside class="order-1 h-fit lg:sticky lg:top-20 lg:order-2" aria-label="Selected color">
+        <p class="text-sm text-mute">Selected color</p>
+        <div
+          id="selected-preview"
+          class="mt-3 h-28 w-full rounded-[12px] border border-hairline"
+          style={`background-color:${first.hex}`}
+        ></div>
+        <div class="mt-3 flex items-baseline justify-between gap-3">
+          <h2 id="selected-name" class="text-xl font-semibold tracking-tight text-ink">
+            {first.name}
+          </h2>
+          <span id="selected-hex-heading" class="shrink-0 font-mono text-sm text-mute">
+            {first.hex}
+          </span>
+        </div>
+
+        <div class="mt-3 space-y-2">
+          <div class="flex items-center gap-2 rounded-[10px] border border-hairline bg-canvas px-3 py-2.5">
+            <span class="w-11 shrink-0 text-xs font-medium text-mute">HEX</span>
+            <code id="selected-hex" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-sm">
+              {first.hex}
+            </code>
+            <button
+              type="button"
+              data-copy-target="selected-hex"
+              aria-label="Copy HEX value"
+              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 rounded-[10px] border border-hairline bg-canvas px-3 py-2.5">
+            <span class="w-11 shrink-0 text-xs font-medium text-mute">RGB</span>
+            <code id="selected-rgb" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-sm">
+              {firstRgbValue}
+            </code>
+            <button
+              type="button"
+              data-copy-target="selected-rgb"
+              aria-label="Copy RGB value"
+              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 rounded-[10px] border border-hairline bg-canvas px-3 py-2.5">
+            <span class="w-11 shrink-0 text-xs font-medium text-mute">HSL</span>
+            <code id="selected-hsl" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-sm">
+              {firstHslValue}
+            </code>
+            <button
+              type="button"
+              data-copy-target="selected-hsl"
+              aria-label="Copy HSL value"
+              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
+              </svg>
+            </button>
+          </div>
+
+          {page.showCode && first.code && (
+            <div class="flex items-center gap-2 rounded-[10px] border border-hairline bg-canvas px-3 py-2.5">
+              <span class="w-11 shrink-0 text-xs font-medium text-mute">CODE</span>
+              <code id="selected-code" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-sm">
+                {firstCodeValue}
+              </code>
+              <button
+                type="button"
+                data-copy-target="selected-code"
+                aria-label="Copy Minecraft color code"
+                class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+              </button>
+            </div>
+          )}
+        </div>
+
+        <a
+          id="open-picker-link"
+          href={pickerHref}
+          class="mt-4 flex w-full items-center justify-center rounded-[8px] bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
+        >
+          Open in Color Picker
+        </a>
+      </aside>
+    </div>
+  </div>
+</ToolLayout>
+
+<style>
+  .color-tile[aria-pressed='true'] {
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 1px var(--color-ink);
+  }
+</style>
+
+<script>
+  import { hexToRgb, rgbToHsl } from '../../lib/color';
+
+  const tiles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-color-tile]'));
+  const preview = document.getElementById('selected-preview');
+  const nameEl = document.getElementById('selected-name');
+  const hexHeadingEl = document.getElementById('selected-hex-heading');
+  const hexEl = document.getElementById('selected-hex');
+  const rgbEl = document.getElementById('selected-rgb');
+  const hslEl = document.getElementById('selected-hsl');
+  const codeEl = document.getElementById('selected-code');
+  const pickerLink = document.getElementById('open-picker-link') as HTMLAnchorElement | null;
+
+  if (tiles.length > 0 && preview && nameEl && hexEl && rgbEl && hslEl) {
+    const selectTile = (tile: HTMLButtonElement) => {
+      const hex = tile.dataset.hex || '';
+      const name = tile.dataset.name || '';
+      const code = tile.dataset.code || '';
+      const rgb = hexToRgb(hex);
+      if (!rgb) return;
+      const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+
+      preview.style.backgroundColor = hex;
+      nameEl.textContent = name;
+      if (hexHeadingEl) hexHeadingEl.textContent = hex;
+      hexEl.textContent = hex;
+      rgbEl.textContent = `${rgb.r}, ${rgb.g}, ${rgb.b}`;
+      hslEl.textContent = `${hsl.h}, ${hsl.s}%, ${hsl.l}%`;
+      if (codeEl) codeEl.textContent = code ? `${code} · &${code.replace('§', '')}` : '';
+      if (pickerLink) pickerLink.href = `/?color=${hex.replace('#', '')}`;
+
+      tiles.forEach((item) => item.setAttribute('aria-pressed', String(item === tile)));
+    };
+
+    tiles.forEach((tile) => {
+      tile.addEventListener('click', () => selectTile(tile));
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((button) => {
+    const originalHtml = button.innerHTML;
+    let timeout: number | undefined;
+    button.addEventListener('click', async () => {
+      const targetId = button.dataset.copyTarget || '';
+      const target = targetId ? document.getElementById(targetId) : null;
+      const text = target?.textContent?.trim() || '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+        if (timeout !== undefined) window.clearTimeout(timeout);
+        timeout = window.setTimeout(() => {
+          button.innerHTML = originalHtml;
+        }, 1200);
+      } catch {
+        // ignore clipboard errors
+      }
+    });
+  });
+</script>

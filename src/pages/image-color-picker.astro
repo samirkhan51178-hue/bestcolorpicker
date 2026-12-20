@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import ColorWorkbench from '../components/ColorWorkbench.astro';
+import HomeSections from '../components/HomeSections.astro';
+import Footer from '../components/Footer.astro';
+
+const pageTitle = 'Image Color Picker: Pick Colors from Any Image | The Color Picker';
+const pageDescription =
+  'Pick color from image files, screenshots, or URLs. Get pixel-exact HEX, RGB, HSL, and OKLCH codes, build palettes, and export to CSS, Tailwind, SVG, or PNG.';
+const canonicalUrl = 'https://thecolorpicker.com/image-color-picker';
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Fragment slot="head">
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="The Color Picker" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+  </Fragment>
+
+  <Navbar />
+  <main>
+    <Hero />
+    <ColorWorkbench />
+    <HomeSections />
+  </main>
+  <Footer />
+</Layout>

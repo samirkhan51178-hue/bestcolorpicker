@@ -1,0 +1,41 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'RGBA to HEX converts 0–255 Red, Green, and Blue channels into two-digit hexadecimal pairs, then maps alpha to an optional final pair. When alpha is 1, the result is a compact six-digit code like #FF5733. When alpha is below 1, the result is an eight-digit code like #FF573380.',
+  'Worked example: rgba(255, 87, 51, 1) becomes #FF5733 because FF = 255, 57 = 87, and 33 = 51. For rgba(255, 87, 51, 0.5), alpha 0.5 × 255 = 128, which is 80 in hexadecimal, producing #FF573380.',
+];
+
+const faqs = [
+  {
+    question: 'Does RGBA to HEX include the alpha channel in the output?',
+    answer: 'Yes. Fully opaque colors use six-digit #RRGGBB, while colors with alpha below 1 output eight-digit #RRGGBBAA so transparency is preserved.',
+  },
+  {
+    question: 'What ranges are valid for RGBA inputs?',
+    answer: 'Red, Green, and Blue range from 0 to 255. Alpha ranges from 0 (fully transparent) to 1 (fully opaque), with decimals such as 0.5 allowed.',
+  },
+  {
+    question: 'Why does alpha become two HEX characters?',
+    answer: 'Alpha is multiplied by 255 and rounded to the nearest integer, then converted to two base-16 digits. For example, alpha 0.5 becomes 128, which is 80 in HEX.',
+  },
+  {
+    question: 'Are eight-digit HEX codes supported in CSS?',
+    answer: 'Yes. Modern browsers support #RRGGBBAA in CSS colors, alongside rgba() and space-separated rgb(r g b / a) syntax.',
+  },
+];
+---
+
+<ToolLayout
+  title="RGBA to HEX Converter — The Color Picker"
+  description="Convert RGBA colors and alpha transparency to HEX codes in real time. Edit R, G, B, and A channels with live preview and instant copy."
+  h1="RGBA to HEX"
+  subtitle="Convert RGBA values with transparency to HEX color codes in real time."
+  centeredHero
+  slug="rgba-to-hex"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="rgba" to="hex" initialChannels={[255, 87, 51, 1]} />
+</ToolLayout>

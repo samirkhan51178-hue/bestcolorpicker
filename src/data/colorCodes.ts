@@ -1,0 +1,650 @@
+export interface ColorCodeFAQ {
+  question: string;
+  answer: string;
+}
+
+export interface ColorCode {
+  name: string;
+  hex: string;
+  code?: string;
+}
+
+export interface ColorCodePage {
+  slug: string;
+  name: string;
+  label: string;
+  badge: string;
+  title: string;
+  description: string;
+  subtitle: string;
+  intro: string[];
+  faqs: ColorCodeFAQ[];
+  colors: ColorCode[];
+  showCode?: boolean;
+  disclaimer?: string;
+}
+
+const PLATFORM_DISCLAIMER = 'Not affiliated with or endorsed by Mojang, Microsoft or Roblox.';
+
+export const COLOR_CODE_PAGES: ColorCodePage[] = [
+  {
+    slug: 'minecraft',
+    name: 'Minecraft Color Codes',
+    label: '16 COLORS',
+    badge: '§ and & codes',
+    title: 'Minecraft Color Codes: 16 Chat Colors with HEX & RGB | The Color Picker',
+    description:
+      'All 16 Minecraft chat color codes with their section symbols, HEX values, RGB and HSL. Copy any color code for chat, signs, and commands.',
+    subtitle: 'All 16 chat color codes with HEX, RGB and HSL values.',
+    showCode: true,
+    disclaimer: PLATFORM_DISCLAIMER,
+    intro: [
+      'Minecraft uses a section sign followed by a letter or number to color text in chat, signs, and commands. This page lists all 16 classic chat colors with their HEX, RGB, and HSL values.',
+      'Click any tile to preview a color, then copy the HEX, RGB, HSL, or the section sign and ampersand versions of its code.',
+    ],
+    faqs: [
+      {
+        question: 'What does the section sign mean in Minecraft?',
+        answer:
+          'The section sign starts a formatting code. The character after it selects a color, such as the code for green. Some servers and tools also accept an ampersand in place of the section sign.',
+      },
+      {
+        question: 'Can I use an ampersand instead of the section sign?',
+        answer:
+          'On many servers and plugins an ampersand works as a stand-in for the section sign. Vanilla commands and signs usually need the section sign, which you can paste from this page.',
+      },
+      {
+        question: 'Do these codes work on signs?',
+        answer:
+          'Yes. The 16 colors here are the classic chat and sign colors. Newer versions add more formatting options, but these remain the standard set.',
+      },
+      {
+        question: 'Are Minecraft color codes the same as HEX?',
+        answer:
+          'No. The section code is a game formatting code, while HEX, RGB, and HSL describe the same color for web and design tools.',
+      },
+    ],
+    colors: [
+      { name: 'Black', hex: '#000000', code: '§0' },
+      { name: 'Dark Blue', hex: '#0000AA', code: '§1' },
+      { name: 'Dark Green', hex: '#00AA00', code: '§2' },
+      { name: 'Dark Aqua', hex: '#00AAAA', code: '§3' },
+      { name: 'Dark Red', hex: '#AA0000', code: '§4' },
+      { name: 'Dark Purple', hex: '#AA00AA', code: '§5' },
+      { name: 'Gold', hex: '#FFAA00', code: '§6' },
+      { name: 'Gray', hex: '#AAAAAA', code: '§7' },
+      { name: 'Dark Gray', hex: '#555555', code: '§8' },
+      { name: 'Blue', hex: '#5555FF', code: '§9' },
+      { name: 'Green', hex: '#55FF55', code: '§a' },
+      { name: 'Aqua', hex: '#55FFFF', code: '§b' },
+      { name: 'Red', hex: '#FF5555', code: '§c' },
+      { name: 'Light Purple', hex: '#FF55FF', code: '§d' },
+      { name: 'Yellow', hex: '#FFFF55', code: '§e' },
+      { name: 'White', hex: '#FFFFFF', code: '§f' },
+    ],
+  },
+  {
+    slug: 'roblox',
+    name: 'Roblox Color Codes',
+    label: 'BRICKCOLORS',
+    badge: 'BrickColor names',
+    title: 'Roblox BrickColor Codes: Names, HEX & RGB Values | The Color Picker',
+    description:
+      'Browse official Roblox BrickColor names with their HEX, RGB and HSL values. Copy any color for your Roblox Studio builds and scripts.',
+    subtitle: 'Official Roblox BrickColor names with HEX, RGB and HSL values.',
+    disclaimer: PLATFORM_DISCLAIMER,
+    intro: [
+      'Roblox parts use BrickColor names, while scripts and the web use HEX, RGB, or HSL. This page pairs official BrickColor names with their exact color values.',
+      'Click a tile to preview a color, then copy the HEX, RGB, or HSL value for your build or script.',
+    ],
+    faqs: [
+      {
+        question: 'What is a BrickColor?',
+        answer:
+          'BrickColor is the built-in set of named colors in Roblox. Each name maps to a fixed RGB value, so a BrickColor looks the same across parts and scripts.',
+      },
+      {
+        question: 'Are these the same as Color3 values?',
+        answer:
+          'The colors match, but Color3 uses 0 to 1 channel values in code. The HEX, RGB, and HSL values on this page convert directly to Color3.',
+      },
+      {
+        question: 'Can I use HEX codes in Roblox Studio?',
+        answer:
+          'Yes. Roblox supports Color3.fromHex and the color picker, so you can paste a HEX value from this page into your scripts or properties.',
+      },
+      {
+        question: 'Why are some BrickColor names missing?',
+        answer:
+          'Only colors with a confirmed official name and value are listed. The full BrickColor table is large, and this page focuses on the most useful entries.',
+      },
+    ],
+    colors: [
+      { name: 'White', hex: '#F2F3F3' },
+      { name: 'Grey', hex: '#A1A5A2' },
+      { name: 'Light Yellow', hex: '#F9E999' },
+      { name: 'Brick Yellow', hex: '#D7C59A' },
+      { name: 'Light Green (Mint)', hex: '#C2DAB8' },
+      { name: 'Light Reddish Violet', hex: '#E8BAC8' },
+      { name: 'Pastel Blue', hex: '#80BBDB' },
+      { name: 'Nougat', hex: '#CC8E69' },
+      { name: 'Bright Red', hex: '#C4281C' },
+      { name: 'Bright Blue', hex: '#0D69AC' },
+      { name: 'Bright Yellow', hex: '#F5CD30' },
+      { name: 'Black', hex: '#1B2A35' },
+      { name: 'Dark Grey', hex: '#6D6E6C' },
+      { name: 'Dark Green', hex: '#287F47' },
+      { name: 'Medium Green', hex: '#A1C48C' },
+      { name: 'Bright Green', hex: '#4B974B' },
+      { name: 'Bright Violet', hex: '#6B327C' },
+      { name: 'Bright Orange', hex: '#DA8541' },
+      { name: 'Gold', hex: '#DCBC81' },
+      { name: 'Dark Red', hex: '#7B2E2F' },
+      { name: 'Reddish Brown', hex: '#694028' },
+      { name: 'Medium Stone Grey', hex: '#A3A2A5' },
+      { name: 'Dark Stone Grey', hex: '#635F62' },
+      { name: 'Light Stone Grey', hex: '#E5E4DF' },
+      { name: 'Turquoise', hex: '#79B5B5' },
+      { name: 'Brown', hex: '#7C5C46' },
+      { name: 'Beige', hex: '#CABFA3' },
+      { name: 'Institutional White', hex: '#F8F8F8' },
+      { name: 'Really Black', hex: '#111111' },
+      { name: 'Really Red', hex: '#FF0000' },
+      { name: 'New Yeller', hex: '#FFFF00' },
+      { name: 'Really Blue', hex: '#0000FF' },
+      { name: 'Navy Blue', hex: '#002060' },
+      { name: 'Cyan', hex: '#04AFEC' },
+      { name: 'Magenta', hex: '#AA00AA' },
+      { name: 'Pink', hex: '#FF66CC' },
+      { name: 'Teal', hex: '#12EED4' },
+      { name: 'Toothpaste', hex: '#00FFFF' },
+      { name: 'Lime Green', hex: '#00FF00' },
+      { name: 'Lavender', hex: '#8C5B9F' },
+      { name: 'Pastel Green', hex: '#CCFFCC' },
+      { name: 'Royal Purple', hex: '#6225D1' },
+      { name: 'Hot Pink', hex: '#FF00BF' },
+    ],
+  },
+  {
+    slug: 'pink',
+    name: 'Pink Color Codes',
+    label: 'ROSE TONES',
+    badge: 'CSS color names',
+    title: 'Pink Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    description:
+      'Explore pink shades with standard CSS names, HEX codes, RGB and HSL values. Copy your favorite pink for CSS, design, or art projects.',
+    subtitle: 'All 18 pink shades with HEX, RGB and HSL values.',
+    intro: [
+      'Pink spans soft blush tones, vivid hot pinks, and deeper rose shades. The colors below use standard CSS names, so every HEX value works directly in web projects.',
+      'Select a tile to see its exact RGB and HSL values, then copy the code you need.',
+    ],
+    faqs: [
+      {
+        question: 'What is the HEX code for pink?',
+        answer:
+          'The standard CSS pink is #FFC0CB. Brighter options include hot pink at #FF69B4 and deep pink at #FF1493.',
+      },
+      {
+        question: 'Are these official CSS colors?',
+        answer:
+          'Yes. Every color on this page is a standard CSS named color, and the HEX values match the CSS specification.',
+      },
+      {
+        question: 'How do I choose a pink for a website?',
+        answer:
+          'Use light pinks for backgrounds, medium pinks for buttons, and deep pinks for text or accents. Check contrast before using pink behind text.',
+      },
+      {
+        question: 'Can I convert these pinks to RGB or HSL?',
+        answer:
+          'Yes. Select any tile and the panel shows the RGB and HSL values, each with its own copy button.',
+      },
+    ],
+    colors: [
+      { name: 'Pink', hex: '#FFC0CB' },
+      { name: 'Light Pink', hex: '#FFB6C1' },
+      { name: 'Hot Pink', hex: '#FF69B4' },
+      { name: 'Deep Pink', hex: '#FF1493' },
+      { name: 'Medium Violet Red', hex: '#C71585' },
+      { name: 'Pale Violet Red', hex: '#DB7093' },
+      { name: 'Misty Rose', hex: '#FFE4E1' },
+      { name: 'Lavender Blush', hex: '#FFF0F5' },
+      { name: 'Light Coral', hex: '#F08080' },
+      { name: 'Salmon', hex: '#FA8072' },
+      { name: 'Light Salmon', hex: '#FFA07A' },
+      { name: 'Rosy Brown', hex: '#BC8F8F' },
+      { name: 'Thistle', hex: '#D8BFD8' },
+      { name: 'Plum', hex: '#DDA0DD' },
+      { name: 'Orchid', hex: '#DA70D6' },
+      { name: 'Violet', hex: '#EE82EE' },
+      { name: 'Magenta', hex: '#FF00FF' },
+      { name: 'Indian Red', hex: '#CD5C5C' },
+    ],
+  },
+  {
+    slug: 'red',
+    name: 'Red Color Codes',
+    label: 'WARM REDS',
+    badge: 'CSS color names',
+    title: 'Red Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    description:
+      'Browse red shades with standard CSS names, HEX codes, RGB and HSL values. Copy a bright, deep, or warm red for your next design.',
+    subtitle: 'All 18 red shades with HEX, RGB and HSL values.',
+    intro: [
+      'Red ranges from bright signal red to deep maroon and warm brick tones. These shades use standard CSS names, so they are ready for any web project.',
+      'Pick a tile to preview the color and copy its HEX, RGB, or HSL code.',
+    ],
+    faqs: [
+      {
+        question: 'What is the HEX code for red?',
+        answer:
+          'Pure red is #FF0000. Darker CSS options include dark red at #8B0000 and maroon at #800000.',
+      },
+      {
+        question: 'What is the difference between red and crimson?',
+        answer:
+          'Crimson (#DC143C) is a cooler, slightly pink-leaning red, while pure red has no blue or green mixed in.',
+      },
+      {
+        question: 'Are these CSS colors safe to use online?',
+        answer:
+          'Yes. All names and HEX values on this page come from the standard CSS color list.',
+      },
+      {
+        question: 'How can I make red easier to read?',
+        answer:
+          'Use red for accents and large text, and pair it with a high-contrast background. The RGB and HSL values help you fine-tune the shade.',
+      },
+    ],
+    colors: [
+      { name: 'Red', hex: '#FF0000' },
+      { name: 'Dark Red', hex: '#8B0000' },
+      { name: 'Crimson', hex: '#DC143C' },
+      { name: 'Fire Brick', hex: '#B22222' },
+      { name: 'Indian Red', hex: '#CD5C5C' },
+      { name: 'Light Coral', hex: '#F08080' },
+      { name: 'Salmon', hex: '#FA8072' },
+      { name: 'Dark Salmon', hex: '#E9967A' },
+      { name: 'Tomato', hex: '#FF6347' },
+      { name: 'Coral', hex: '#FF7F50' },
+      { name: 'Orange Red', hex: '#FF4500' },
+      { name: 'Maroon', hex: '#800000' },
+      { name: 'Rosy Brown', hex: '#BC8F8F' },
+      { name: 'Misty Rose', hex: '#FFE4E1' },
+      { name: 'Light Salmon', hex: '#FFA07A' },
+      { name: 'Brown', hex: '#A52A2A' },
+      { name: 'Saddle Brown', hex: '#8B4513' },
+      { name: 'Sienna', hex: '#A0522D' },
+    ],
+  },
+  {
+    slug: 'yellow',
+    name: 'Yellow Color Codes',
+    label: 'SUNNY YELLOWS',
+    badge: 'CSS color names',
+    title: 'Yellow Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    description:
+      'Discover yellow shades with standard CSS names, HEX codes, RGB and HSL values. Copy lemon, gold, cream, and olive tones for any project.',
+    subtitle: 'All 20 yellow shades with HEX, RGB and HSL values.',
+    intro: [
+      'Yellow covers bright lemon, warm gold, and soft cream tones. Every color here uses a standard CSS name and an exact HEX value.',
+      'Click a tile to see its RGB and HSL values, then copy the code that fits your project.',
+    ],
+    faqs: [
+      {
+        question: 'What is the HEX code for yellow?',
+        answer:
+          'Pure yellow is #FFFF00. Softer options include light yellow at #FFFFE0 and lemon chiffon at #FFFACD.',
+      },
+      {
+        question: 'Why does yellow look different on screens?',
+        answer:
+          'Screens mix red and green light to make yellow, so brightness and surrounding colors can change how it appears.',
+      },
+      {
+        question: 'Are gold and yellow the same?',
+        answer:
+          'Gold (#FFD700) is a deeper, warmer yellow with less green. Both are standard CSS colors.',
+      },
+      {
+        question: 'Can I use yellow behind text?',
+        answer:
+          'Yellow is very bright, so dark text usually works best. Check the contrast ratio before using it for large blocks of text.',
+      },
+    ],
+    colors: [
+      { name: 'Yellow', hex: '#FFFF00' },
+      { name: 'Light Yellow', hex: '#FFFFE0' },
+      { name: 'Lemon Chiffon', hex: '#FFFACD' },
+      { name: 'Pale Goldenrod', hex: '#EEE8AA' },
+      { name: 'Khaki', hex: '#F0E68C' },
+      { name: 'Dark Khaki', hex: '#BDB76B' },
+      { name: 'Gold', hex: '#FFD700' },
+      { name: 'Goldenrod', hex: '#DAA520' },
+      { name: 'Dark Goldenrod', hex: '#B8860B' },
+      { name: 'Cornsilk', hex: '#FFF8DC' },
+      { name: 'Wheat', hex: '#F5DEB3' },
+      { name: 'Moccasin', hex: '#FFE4B5' },
+      { name: 'Papaya Whip', hex: '#FFEFD5' },
+      { name: 'Blanched Almond', hex: '#FFEBCD' },
+      { name: 'Bisque', hex: '#FFE4C4' },
+      { name: 'Navajo White', hex: '#FFDEAD' },
+      { name: 'Tan', hex: '#D2B48C' },
+      { name: 'Olive', hex: '#808000' },
+      { name: 'Yellow Green', hex: '#9ACD32' },
+      { name: 'Green Yellow', hex: '#ADFF2F' },
+    ],
+  },
+  {
+    slug: 'blue',
+    name: 'Blue Color Codes',
+    label: 'COOL BLUES',
+    badge: 'CSS color names',
+    title: 'Blue Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    description:
+      'Browse blue shades with standard CSS names, HEX codes, RGB and HSL values. Copy sky, navy, royal, and turquoise blues in one click.',
+    subtitle: 'All 29 blue shades with HEX, RGB and HSL values.',
+    intro: [
+      'Blue ranges from pale sky tones to deep navy and vivid royal blue. These standard CSS colors cover calm backgrounds and strong accents alike.',
+      'Select any tile to preview it and copy the HEX, RGB, or HSL value.',
+    ],
+    faqs: [
+      {
+        question: 'What is the HEX code for blue?',
+        answer:
+          'Pure blue is #0000FF. Common alternatives include navy at #000080 and royal blue at #4169E1.',
+      },
+      {
+        question: 'Which blue is best for links?',
+        answer:
+          'A medium blue such as #0070F3 is common for links, but always check contrast against your page background.',
+      },
+      {
+        question: 'Are these CSS named colors?',
+        answer:
+          'Yes. Each color on this page uses a standard CSS name and its exact HEX value.',
+      },
+      {
+        question: 'How do I make a blue palette?',
+        answer:
+          'Mix a light blue for backgrounds, a medium blue for actions, and a dark blue for text or borders.',
+      },
+    ],
+    colors: [
+      { name: 'Blue', hex: '#0000FF' },
+      { name: 'Medium Blue', hex: '#0000CD' },
+      { name: 'Dark Blue', hex: '#00008B' },
+      { name: 'Navy', hex: '#000080' },
+      { name: 'Midnight Blue', hex: '#191970' },
+      { name: 'Royal Blue', hex: '#4169E1' },
+      { name: 'Dodger Blue', hex: '#1E90FF' },
+      { name: 'Deep Sky Blue', hex: '#00BFFF' },
+      { name: 'Sky Blue', hex: '#87CEEB' },
+      { name: 'Light Sky Blue', hex: '#87CEFA' },
+      { name: 'Light Blue', hex: '#ADD8E6' },
+      { name: 'Powder Blue', hex: '#B0E0E6' },
+      { name: 'Steel Blue', hex: '#4682B4' },
+      { name: 'Cornflower Blue', hex: '#6495ED' },
+      { name: 'Cadet Blue', hex: '#5F9EA0' },
+      { name: 'Slate Blue', hex: '#6A5ACD' },
+      { name: 'Dark Slate Blue', hex: '#483D8B' },
+      { name: 'Medium Slate Blue', hex: '#7B68EE' },
+      { name: 'Light Steel Blue', hex: '#B0C4DE' },
+      { name: 'Slate Gray', hex: '#708090' },
+      { name: 'Light Slate Gray', hex: '#778899' },
+      { name: 'Alice Blue', hex: '#F0F8FF' },
+      { name: 'Azure', hex: '#F0FFFF' },
+      { name: 'Light Cyan', hex: '#E0FFFF' },
+      { name: 'Aqua', hex: '#00FFFF' },
+      { name: 'Aquamarine', hex: '#7FFFD4' },
+      { name: 'Turquoise', hex: '#40E0D0' },
+      { name: 'Medium Turquoise', hex: '#48D1CC' },
+      { name: 'Dark Turquoise', hex: '#00CED1' },
+    ],
+  },
+  {
+    slug: 'green',
+    name: 'Green Color Codes',
+    label: 'FRESH GREENS',
+    badge: 'CSS color names',
+    title: 'Green Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    description:
+      'Explore green shades with standard CSS names, HEX codes, RGB and HSL values. Copy lime, mint, forest, olive, and teal greens instantly.',
+    subtitle: 'All 25 green shades with HEX, RGB and HSL values.',
+    intro: [
+      'Green moves from fresh lime and mint to forest, olive, and teal-leaning shades. These standard CSS colors work well for nature, health, and finance themes.',
+      'Pick a tile to see its RGB and HSL values, then copy the code you need.',
+    ],
+    faqs: [
+      {
+        question: 'What is the HEX code for green?',
+        answer:
+          'Standard CSS green is #008000. Lime is #00FF00, and dark green is #006400.',
+      },
+      {
+        question: 'Why are there so many green names?',
+        answer:
+          'CSS includes light, dark, sea, forest, olive, and spring greens, each with a fixed HEX value.',
+      },
+      {
+        question: 'Which green is best for a button?',
+        answer:
+          'Medium greens such as #2E8B57 or #3CB371 are easy to pair with white text. Check contrast for your exact shade.',
+      },
+      {
+        question: 'Can I use green for success messages?',
+        answer:
+          'Yes. A medium green with dark or white text is a common choice for success states.',
+      },
+    ],
+    colors: [
+      { name: 'Green', hex: '#008000' },
+      { name: 'Dark Green', hex: '#006400' },
+      { name: 'Lime', hex: '#00FF00' },
+      { name: 'Lime Green', hex: '#32CD32' },
+      { name: 'Light Green', hex: '#90EE90' },
+      { name: 'Pale Green', hex: '#98FB98' },
+      { name: 'Spring Green', hex: '#00FF7F' },
+      { name: 'Medium Spring Green', hex: '#00FA9A' },
+      { name: 'Sea Green', hex: '#2E8B57' },
+      { name: 'Medium Sea Green', hex: '#3CB371' },
+      { name: 'Dark Sea Green', hex: '#8FBC8F' },
+      { name: 'Forest Green', hex: '#228B22' },
+      { name: 'Yellow Green', hex: '#9ACD32' },
+      { name: 'Green Yellow', hex: '#ADFF2F' },
+      { name: 'Chartreuse', hex: '#7FFF00' },
+      { name: 'Lawn Green', hex: '#7CFC00' },
+      { name: 'Olive', hex: '#808000' },
+      { name: 'Olive Drab', hex: '#6B8E23' },
+      { name: 'Dark Olive Green', hex: '#556B2F' },
+      { name: 'Medium Aquamarine', hex: '#66CDAA' },
+      { name: 'Aquamarine', hex: '#7FFFD4' },
+      { name: 'Mint Cream', hex: '#F5FFFA' },
+      { name: 'Honeydew', hex: '#F0FFF0' },
+      { name: 'Teal', hex: '#008080' },
+      { name: 'Dark Cyan', hex: '#008B8B' },
+    ],
+  },
+  {
+    slug: 'purple',
+    name: 'Purple Color Codes',
+    label: 'DEEP PURPLES',
+    badge: 'CSS color names',
+    title: 'Purple Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    description:
+      'Browse purple shades with standard CSS names, HEX codes, RGB and HSL values. Copy lavender, violet, indigo, and magenta tones with ease.',
+    subtitle: 'All 18 purple shades with HEX, RGB and HSL values.',
+    intro: [
+      'Purple includes soft lavender, vivid violet, and deep indigo tones. Every shade below is a standard CSS color with an exact HEX value.',
+      'Click a tile to preview the color and copy its HEX, RGB, or HSL code.',
+    ],
+    faqs: [
+      {
+        question: 'What is the HEX code for purple?',
+        answer:
+          'Standard CSS purple is #800080. Violet is #EE82EE, and indigo is #4B0082.',
+      },
+      {
+        question: 'Are violet and purple the same?',
+        answer:
+          'In CSS they are separate named colors. Violet is lighter and more blue-leaning, while purple is a deeper magenta-purple.',
+      },
+      {
+        question: 'What is rebeccapurple?',
+        answer:
+          'Rebeccapurple (#663399) is a standard CSS color added as a tribute. It is a muted, readable purple.',
+      },
+      {
+        question: 'How do I use purple in a design?',
+        answer:
+          'Use light purples for backgrounds, medium purples for buttons, and deep purples for headings or borders.',
+      },
+    ],
+    colors: [
+      { name: 'Purple', hex: '#800080' },
+      { name: 'Rebecca Purple', hex: '#663399' },
+      { name: 'Indigo', hex: '#4B0082' },
+      { name: 'Dark Violet', hex: '#9400D3' },
+      { name: 'Dark Magenta', hex: '#8B008B' },
+      { name: 'Blue Violet', hex: '#8A2BE2' },
+      { name: 'Medium Purple', hex: '#9370DB' },
+      { name: 'Medium Orchid', hex: '#BA55D3' },
+      { name: 'Dark Orchid', hex: '#9932CC' },
+      { name: 'Orchid', hex: '#DA70D6' },
+      { name: 'Violet', hex: '#EE82EE' },
+      { name: 'Plum', hex: '#DDA0DD' },
+      { name: 'Thistle', hex: '#D8BFD8' },
+      { name: 'Lavender', hex: '#E6E6FA' },
+      { name: 'Magenta', hex: '#FF00FF' },
+      { name: 'Slate Blue', hex: '#6A5ACD' },
+      { name: 'Dark Slate Blue', hex: '#483D8B' },
+      { name: 'Medium Slate Blue', hex: '#7B68EE' },
+    ],
+  },
+  {
+    slug: 'orange',
+    name: 'Orange Color Codes',
+    label: 'CITRUS ORANGES',
+    badge: 'CSS color names',
+    title: 'Orange Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    description:
+      'Discover orange shades with standard CSS names, HEX codes, RGB and HSL values. Copy citrus, coral, and warm brown-orange tones instantly.',
+    subtitle: 'All 20 orange shades with HEX, RGB and HSL values.',
+    intro: [
+      'Orange covers bright citrus, warm coral, and earthy brown-orange tones. These standard CSS colors are ready for buttons, highlights, and warm palettes.',
+      'Select a tile to preview it and copy the HEX, RGB, or HSL value.',
+    ],
+    faqs: [
+      {
+        question: 'What is the HEX code for orange?',
+        answer:
+          'Standard CSS orange is #FFA500. Dark orange is #FF8C00, and coral is #FF7F50.',
+      },
+      {
+        question: 'Are brown and orange related?',
+        answer:
+          'Yes. Brown is essentially a dark, muted orange. Shades like chocolate and sienna sit between the two.',
+      },
+      {
+        question: 'Which orange is best for buttons?',
+        answer:
+          'Medium oranges such as #FF8C00 work well with dark text. Test contrast before using white text.',
+      },
+      {
+        question: 'Can I use orange for warnings?',
+        answer:
+          'Yes. Orange is a common warning color because it stands out without looking as urgent as red.',
+      },
+    ],
+    colors: [
+      { name: 'Orange', hex: '#FFA500' },
+      { name: 'Dark Orange', hex: '#FF8C00' },
+      { name: 'Coral', hex: '#FF7F50' },
+      { name: 'Tomato', hex: '#FF6347' },
+      { name: 'Orange Red', hex: '#FF4500' },
+      { name: 'Light Salmon', hex: '#FFA07A' },
+      { name: 'Salmon', hex: '#FA8072' },
+      { name: 'Dark Salmon', hex: '#E9967A' },
+      { name: 'Sandy Brown', hex: '#F4A460' },
+      { name: 'Peru', hex: '#CD853F' },
+      { name: 'Chocolate', hex: '#D2691E' },
+      { name: 'Sienna', hex: '#A0522D' },
+      { name: 'Saddle Brown', hex: '#8B4513' },
+      { name: 'Moccasin', hex: '#FFE4B5' },
+      { name: 'Navajo White', hex: '#FFDEAD' },
+      { name: 'Peach Puff', hex: '#FFDAB9' },
+      { name: 'Bisque', hex: '#FFE4C4' },
+      { name: 'Papaya Whip', hex: '#FFEFD5' },
+      { name: 'Blanched Almond', hex: '#FFEBCD' },
+      { name: 'Goldenrod', hex: '#DAA520' },
+    ],
+  },
+  {
+    slug: 'pastel',
+    name: 'Pastel Color Codes',
+    label: 'SOFT PALETTES',
+    badge: 'Soft pastel shades',
+    title: 'Pastel Color Codes: Soft HEX, RGB and HSL Values | The Color Picker',
+    description:
+      'Find soft pastel colors with simple names, HEX codes, RGB and HSL values. Copy mint, peach, lavender, and other gentle shades.',
+    subtitle: 'All 26 soft pastel colors with HEX, RGB and HSL values.',
+    intro: [
+      'Pastels are light, low-saturation colors that feel calm and gentle. This collection uses simple names like Mint, Peach, and Lavender with exact HEX values.',
+      'Click any tile to preview the color, then copy its HEX, RGB, or HSL code.',
+    ],
+    faqs: [
+      {
+        question: 'What makes a color pastel?',
+        answer:
+          'Pastels usually have high lightness and low to medium saturation, which makes them look soft rather than vivid.',
+      },
+      {
+        question: 'Are pastel colors good for websites?',
+        answer:
+          'Yes, especially for backgrounds and cards. Keep text dark enough to maintain contrast.',
+      },
+      {
+        question: 'Can I use these pastel HEX codes in CSS?',
+        answer:
+          'Yes. Every HEX value on this page can be used directly in CSS, design tools, or image editors.',
+      },
+      {
+        question: 'What is the difference between pastel and neon?',
+        answer:
+          'Pastels are muted and light, while neon colors are highly saturated and bright.',
+      },
+    ],
+    colors: [
+      { name: 'Mint', hex: '#A8E6CF' },
+      { name: 'Peach', hex: '#FFDAB9' },
+      { name: 'Lavender', hex: '#E6E6FA' },
+      { name: 'Baby Blue', hex: '#AEE1F9' },
+      { name: 'Soft Pink', hex: '#FFD1DC' },
+      { name: 'Lemon', hex: '#FFFACD' },
+      { name: 'Butter', hex: '#FFF1A8' },
+      { name: 'Seafoam', hex: '#B2F2E4' },
+      { name: 'Sky', hex: '#CDEBFF' },
+      { name: 'Lilac', hex: '#D8C8F0' },
+      { name: 'Rose', hex: '#FFC9DE' },
+      { name: 'Coral', hex: '#FFB3AE' },
+      { name: 'Apricot', hex: '#FFD8B1' },
+      { name: 'Sage', hex: '#C9DABF' },
+      { name: 'Pistachio', hex: '#D6F0C2' },
+      { name: 'Periwinkle', hex: '#C7D2FE' },
+      { name: 'Blush', hex: '#FFE0E6' },
+      { name: 'Cream', hex: '#FFF8E7' },
+      { name: 'Vanilla', hex: '#FFF3C4' },
+      { name: 'Powder Blue', hex: '#C7E3F4' },
+      { name: 'Mauve', hex: '#E3C9E3' },
+      { name: 'Ice Blue', hex: '#D9F1F7' },
+      { name: 'Cotton Candy', hex: '#FFD4E5' },
+      { name: 'Sand', hex: '#F4E4C8' },
+      { name: 'Cloud', hex: '#F2F4F8' },
+      { name: 'Buttercream', hex: '#FFF0C9' },
+    ],
+  },
+];
+
+export function getColorCodePage(slug: string): ColorCodePage | undefined {
+  return COLOR_CODE_PAGES.find((page) => page.slug === slug);
+}

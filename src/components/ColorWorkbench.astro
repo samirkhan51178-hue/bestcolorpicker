@@ -1,0 +1,881 @@
+---
+---
+
+<section id="workbench" class="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
+  <div class="rounded-[12px] border border-hairline bg-canvas-elevated shadow-whisper">
+    <!-- 1. Top Toolbar Row -->
+    <div class="flex flex-col gap-3 border-b border-hairline p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex flex-wrap items-center gap-2">
+        <input type="file" id="image-file-input" accept="image/*" class="sr-only" />
+        <button
+          type="button"
+          id="upload-btn"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] bg-primary px-3.5 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5V10.5M8 2.5L5 5.5M8 2.5L11 5.5M2.5 11.5V12.5C2.5 13.0523 2.94772 13.5 3.5 13.5H12.5C13.0523 13.5 13.5 13.0523 13.5 12.5V11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Upload image
+        </button>
+
+        <button
+          type="button"
+          id="paste-btn"
+          aria-label="Paste image from clipboard (Ctrl+V)"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+        >
+          <span>Paste</span>
+          <kbd class="rounded border border-hairline bg-canvas-elevated px-1.5 py-0.5 font-mono text-xs text-mute">Ctrl+V</kbd>
+        </button>
+
+        <button
+          type="button"
+          id="eyedropper-btn"
+          aria-label="Pick color from screen"
+          title="Pick color from screen"
+          class="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+        >
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.5 2.5C12.7 1.7 11.4 1.7 10.6 2.5L8.5 4.6L7.4 3.5L6.3 4.6L7.4 5.7L2.8 10.3C2.4 10.7 2.2 11.2 2.2 11.8V13.8H4.2C4.8 13.8 5.3 13.6 5.7 13.2L10.3 8.6L11.4 9.7L12.5 8.6L11.4 7.5L13.5 5.4C14.3 4.6 14.3 3.3 13.5 2.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="url-form" class="flex flex-1 items-center gap-2 lg:max-w-md">
+        <input
+          type="url"
+          id="image-url-input"
+          placeholder="Paste an image URL..."
+          aria-label="Image URL"
+          class="w-full rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-sm text-ink placeholder:text-faint focus:border-link focus:outline-none"
+        />
+        <button
+          type="submit"
+          class="shrink-0 cursor-pointer rounded-[6px] border border-hairline bg-canvas px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+        >
+          Load
+        </button>
+      </form>
+    </div>
+
+    <p id="image-status-msg" class="hidden border-b border-hairline bg-canvas px-4 py-2 text-xs font-medium text-error" role="alert"></p>
+
+    <!-- 2. Two Columns: Image (Left) + Selected Color (Right) -->
+    <div class="grid gap-6 p-4 sm:p-5 md:grid-cols-12">
+      <!-- LEFT: Image Canvas + Samples -->
+      <div class="space-y-3 md:col-span-7">
+        <div
+          id="drop-zone"
+          class="relative mx-auto w-fit max-w-full overflow-hidden rounded-[8px] border border-hairline transition-colors"
+        >
+          <canvas
+            id="image-canvas"
+            tabindex="0"
+            aria-label="Interactive image color picker canvas. Click, or press and drag, to pick a pixel; use arrow keys to nudge."
+            class="block cursor-crosshair touch-none focus-visible:outline-2 focus-visible:outline-link"
+          ></canvas>
+
+          <!-- Locked Pixel Crosshair Marker -->
+          <div
+            id="pixel-marker"
+            class="pointer-events-none absolute hidden h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1.5px_#171717]"
+          ></div>
+
+          <!-- 11x11 Pixel Magnifier Loupe -->
+          <div
+            id="magnifier-loupe"
+            class="pointer-events-none absolute z-20 hidden overflow-hidden rounded-[10px] border border-ink bg-canvas-elevated shadow-floating"
+          >
+            <canvas id="loupe-canvas" width="110" height="110" class="block"></canvas>
+            <div class="border-t border-hairline bg-canvas-elevated px-2 py-1 text-center font-mono text-xs font-medium text-ink">
+              <span id="loupe-hex">#000000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-medium text-mute">Try a sample:</span>
+            <button
+              type="button"
+              data-sample="sunset"
+              class="sample-btn cursor-pointer rounded-[6px] border border-hairline bg-canvas px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+            >
+              Sunset
+            </button>
+          </div>
+          <span id="pixel-coords" class="font-mono text-xs text-mute">x: —, y: —</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: Selected Color + Format Rows + Add to Palette -->
+      <div class="flex flex-col justify-between space-y-3 md:col-span-5">
+        <div>
+          <p class="text-xs font-medium text-mute">Selected color</p>
+
+          <!-- Wide Color Block (84px) -->
+          <div
+            id="active-color-block"
+            class="relative mt-3 flex h-[84px] w-full items-end justify-between rounded-[10px] border border-hairline p-3.5 transition-colors"
+            style="background-color: #FF5733; color: #000000;"
+          >
+            <span id="active-hex-title" class="font-mono text-[20px] leading-none font-medium tracking-tight">
+              #FF5733
+            </span>
+            <button
+              type="button"
+              id="copy-hex-block-btn"
+              aria-label="Copy HEX color code"
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-current/25 bg-black/10 px-2.5 py-1 text-xs font-medium backdrop-blur-xs transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+            >
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
+              </svg>
+              <span id="copy-hex-block-label">Copy</span>
+            </button>
+          </div>
+
+          <!-- RGB, HSL, OKLCH Rows -->
+          <div class="mt-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 rounded-[6px] border border-hairline bg-canvas px-3 py-1.5">
+              <span class="w-12 shrink-0 text-xs font-medium text-mute">RGB</span>
+              <code id="code-rgb" class="flex-1 truncate font-mono text-xs text-ink sm:text-sm">rgb(255, 87, 51)</code>
+              <button
+                type="button"
+                data-copy-target="code-rgb"
+                aria-label="Copy RGB value"
+                class="copy-btn inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+              >
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 rounded-[6px] border border-hairline bg-canvas px-3 py-1.5">
+              <span class="w-12 shrink-0 text-xs font-medium text-mute">HSL</span>
+              <code id="code-hsl" class="flex-1 truncate font-mono text-xs text-ink sm:text-sm">hsl(11, 100%, 60%)</code>
+              <button
+                type="button"
+                data-copy-target="code-hsl"
+                aria-label="Copy HSL value"
+                class="copy-btn inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+              >
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 rounded-[6px] border border-hairline bg-canvas px-3 py-1.5">
+              <span class="w-12 shrink-0 text-xs font-medium text-mute">OKLCH</span>
+              <code id="code-oklch" class="flex-1 truncate font-mono text-xs text-ink sm:text-sm">oklch(68% 0.21 33.7)</code>
+              <button
+                type="button"
+                data-copy-target="code-oklch"
+                aria-label="Copy OKLCH value"
+                class="copy-btn inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+              >
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="add-to-palette-btn"
+          class="w-full cursor-pointer rounded-[6px] bg-primary py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+        >
+          Add to palette
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Full-Width Palette Section -->
+    <div id="palette-section" class="border-t border-hairline p-4 sm:p-5">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="palette-heading" class="text-sm font-semibold text-ink">Palette · 0 colors</h2>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-hairline bg-canvas px-2.5 py-1.5 text-xs font-medium text-ink select-none">
+            <input type="checkbox" id="auto-add-toggle" class="h-3.5 w-3.5 accent-link" />
+            <span>Auto-add</span>
+          </label>
+
+          <button
+            type="button"
+            id="extract-btn"
+            class="cursor-pointer rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+          >
+            Extract
+          </button>
+
+          <!-- Export Dropdown -->
+          <div class="relative" id="export-dropdown">
+            <button
+              type="button"
+              id="export-menu-btn"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="export-menu-panel"
+              class="inline-flex cursor-pointer items-center gap-1 rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-opacity duration-300 hover:bg-hairline-soft disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-canvas disabled:hover:text-ink focus-visible:outline-2 focus-visible:outline-link"
+            >
+              <span id="export-btn-label">Export</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div
+              id="export-menu-panel"
+              role="menu"
+              aria-labelledby="export-menu-btn"
+              class="absolute right-0 bottom-full z-30 mb-1.5 hidden w-48 rounded-[10px] border border-hairline bg-canvas-elevated p-1.5 shadow-floating"
+            >
+              <button type="button" data-export-action="css" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:bg-hairline-soft">
+                Copy CSS variables
+              </button>
+              <button type="button" data-export-action="tailwind" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:bg-hairline-soft">
+                Copy Tailwind v4 @theme
+              </button>
+              <button type="button" data-export-action="svg" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:bg-hairline-soft">
+                Download SVG
+              </button>
+              <button type="button" data-export-action="png" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:bg-hairline-soft">
+                Download PNG
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="clear-palette-btn"
+            aria-label="Clear palette"
+            title="Clear palette"
+            class="cursor-pointer rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft hover:text-error disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-canvas disabled:hover:text-ink focus-visible:outline-2 focus-visible:outline-link"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Swatch Strip -->
+      <div id="palette-strip"></div>
+
+      <p class="mt-3 text-xs text-mute">Click a color to copy its code.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    clamp,
+    downloadPalettePng,
+    extractDominantPalette,
+    formatColorCodes,
+    generateExportCode,
+    generatePaletteSvg,
+    hexToRgb,
+    rgbToHex,
+    type RGB,
+  } from '../lib/color';
+  import { getContrastTextColor, renderSwatchStrip } from '../lib/swatchStrip';
+
+  const STORAGE_KEY = 'thecolorpicker_palette';
+  const MAX_FILE_BYTES = 20 * 1024 * 1024; // 20 MB
+
+  const imageCanvas = document.getElementById('image-canvas') as HTMLCanvasElement;
+  const imageCtx = imageCanvas.getContext('2d', { willReadFrequently: true })!;
+  const loupeEl = document.getElementById('magnifier-loupe') as HTMLDivElement;
+  const loupeCanvas = document.getElementById('loupe-canvas') as HTMLCanvasElement;
+  const loupeCtx = loupeCanvas.getContext('2d')!;
+  const loupeHex = document.getElementById('loupe-hex') as HTMLSpanElement;
+  const pixelMarker = document.getElementById('pixel-marker') as HTMLDivElement;
+  const pixelCoords = document.getElementById('pixel-coords') as HTMLSpanElement;
+  const dropZone = document.getElementById('drop-zone') as HTMLDivElement;
+  const statusMsg = document.getElementById('image-status-msg') as HTMLParagraphElement;
+
+  const fileInput = document.getElementById('image-file-input') as HTMLInputElement;
+  const uploadBtn = document.getElementById('upload-btn') as HTMLButtonElement;
+  const pasteBtn = document.getElementById('paste-btn') as HTMLButtonElement;
+  const urlForm = document.getElementById('url-form') as HTMLFormElement;
+  const urlInput = document.getElementById('image-url-input') as HTMLInputElement;
+  const eyedropperBtn = document.getElementById('eyedropper-btn') as HTMLButtonElement;
+  const autoAddToggle = document.getElementById('auto-add-toggle') as HTMLInputElement;
+
+  const activeColorBlock = document.getElementById('active-color-block') as HTMLDivElement;
+  const activeHexTitle = document.getElementById('active-hex-title') as HTMLSpanElement;
+  const copyHexBlockBtn = document.getElementById('copy-hex-block-btn') as HTMLButtonElement;
+  const copyHexBlockLabel = document.getElementById('copy-hex-block-label') as HTMLSpanElement;
+  const codeRgb = document.getElementById('code-rgb') as HTMLElement;
+  const codeHsl = document.getElementById('code-hsl') as HTMLElement;
+  const codeOklch = document.getElementById('code-oklch') as HTMLElement;
+  const addToPaletteBtn = document.getElementById('add-to-palette-btn') as HTMLButtonElement;
+
+  const paletteStrip = document.getElementById('palette-strip') as HTMLDivElement;
+  const paletteHeading = document.getElementById('palette-heading') as HTMLHeadingElement;
+  const extractBtn = document.getElementById('extract-btn') as HTMLButtonElement;
+  const exportDropdown = document.getElementById('export-dropdown') as HTMLDivElement;
+  const exportMenuBtn = document.getElementById('export-menu-btn') as HTMLButtonElement;
+  const exportBtnLabel = document.getElementById('export-btn-label') as HTMLSpanElement;
+  const exportMenuPanel = document.getElementById('export-menu-panel') as HTMLDivElement;
+  const clearPaletteBtn = document.getElementById('clear-palette-btn') as HTMLButtonElement;
+
+  let currentColor: RGB = { r: 255, g: 87, b: 51 };
+  let lockedPixel: { x: number; y: number } | null = null;
+  let paletteColors: string[] = loadPalette();
+
+  function loadPalette(): string[] {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          return parsed.filter((c): c is string => typeof c === 'string' && /^#?[0-9a-fA-F]{3,6}$/.test(c));
+        }
+      }
+    } catch {
+      // ignore
+    }
+    return ['#1E1B4B', '#BE185D', '#F97316', '#FDE047', '#0F172A'];
+  }
+
+  function savePalette() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(paletteColors));
+    } catch {
+      // ignore
+    }
+  }
+
+  function showError(message: string) {
+    statusMsg.textContent = message;
+    statusMsg.classList.remove('hidden');
+  }
+
+  function clearError() {
+    statusMsg.classList.add('hidden');
+  }
+
+  async function copyWithLabel(text: string, labelEl: HTMLElement, defaultText = 'Copy') {
+    try {
+      await navigator.clipboard.writeText(text);
+      labelEl.textContent = 'Copied';
+      setTimeout(() => {
+        labelEl.textContent = defaultText;
+      }, 1100);
+    } catch {
+      // ignore
+    }
+  }
+
+  function setActiveColor(rgb: RGB) {
+    currentColor = {
+      r: clamp(Math.round(rgb.r), 0, 255),
+      g: clamp(Math.round(rgb.g), 0, 255),
+      b: clamp(Math.round(rgb.b), 0, 255),
+    };
+    const formats = formatColorCodes(currentColor.r, currentColor.g, currentColor.b);
+    const textColor = getContrastTextColor(currentColor);
+
+    activeColorBlock.style.backgroundColor = formats.hex;
+    activeColorBlock.style.color = textColor;
+    activeHexTitle.textContent = formats.hex;
+    codeRgb.textContent = formats.rgb;
+    codeHsl.textContent = formats.hsl;
+    codeOklch.textContent = formats.oklch;
+    renderPalette();
+  }
+
+  function addColorToPalette(hex: string) {
+    const normalized = hex.toUpperCase();
+    if (!paletteColors.includes(normalized)) {
+      paletteColors.push(normalized);
+      savePalette();
+      renderPalette(normalized);
+    }
+  }
+
+  function removeColorFromPalette(hex: string) {
+    paletteColors = paletteColors.filter((c) => c !== hex);
+    savePalette();
+    renderPalette();
+  }
+
+  function clearPalette() {
+    if (paletteColors.length === 0) return;
+    paletteColors = [];
+    savePalette();
+    clearError();
+    renderPalette();
+  }
+
+  function renderPalette(animateInHex?: string) {
+    const isEmpty = paletteColors.length === 0;
+    paletteHeading.textContent = `Palette · ${paletteColors.length} ${paletteColors.length === 1 ? 'color' : 'colors'}`;
+    exportMenuBtn.disabled = isEmpty;
+    clearPaletteBtn.disabled = isEmpty;
+    if (isEmpty) setExportOpen(false);
+    renderSwatchStrip(paletteStrip, {
+      colors: paletteColors,
+      selectedHex: rgbToHex(currentColor.r, currentColor.g, currentColor.b),
+      isPalette: true,
+      animateInHex,
+      onRemove: (hex) => removeColorFromPalette(hex),
+    });
+  }
+
+  function fitCanvasToBox() {
+    if (!imageCanvas.width || !imageCanvas.height) return;
+    const container = dropZone.parentElement;
+    const availW = (container ? container.clientWidth : dropZone.clientWidth) - 2;
+    if (availW <= 0) return;
+
+    const maxH = Math.min(460, Math.max(240, Math.round(window.innerHeight * 0.6)));
+    const scale = Math.min(availW / imageCanvas.width, maxH / imageCanvas.height);
+    imageCanvas.style.width = `${Math.round(imageCanvas.width * scale)}px`;
+    imageCanvas.style.height = `${Math.round(imageCanvas.height * scale)}px`;
+  }
+
+  function drawImageToCanvas(img: HTMLImageElement) {
+    clearError();
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    if (!w || !h) {
+      showError('Could not read the dimensions of that image.');
+      return;
+    }
+    imageCanvas.width = w;
+    imageCanvas.height = h;
+    imageCtx.clearRect(0, 0, w, h);
+    imageCtx.drawImage(img, 0, 0, w, h);
+    fitCanvasToBox();
+
+    lockedPixel = { x: Math.floor(w / 2), y: Math.floor(h / 2) };
+    samplePixelAt(lockedPixel.x, lockedPixel.y, false);
+  }
+
+  function loadSample() {
+    clearError();
+    const w = 800;
+    const h = 480;
+    const off = document.createElement('canvas');
+    off.width = w;
+    off.height = h;
+    const ctx = off.getContext('2d')!;
+
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#1e1b4b');
+    sky.addColorStop(0.45, '#be185d');
+    sky.addColorStop(0.75, '#f97316');
+    sky.addColorStop(1, '#fde047');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#fef08a';
+    ctx.beginPath();
+    ctx.arc(400, 310, 75, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.moveTo(0, 360);
+    ctx.lineTo(220, 290);
+    ctx.lineTo(440, 355);
+    ctx.lineTo(660, 275);
+    ctx.lineTo(800, 340);
+    ctx.lineTo(800, 480);
+    ctx.lineTo(0, 480);
+    ctx.closePath();
+    ctx.fill();
+
+    imageCanvas.width = w;
+    imageCanvas.height = h;
+    imageCtx.drawImage(off, 0, 0);
+    fitCanvasToBox();
+    lockedPixel = { x: Math.floor(w / 2), y: Math.floor(h / 2) };
+    samplePixelAt(lockedPixel.x, lockedPixel.y, false);
+  }
+
+  function getCanvasCoords(e: { clientX: number; clientY: number }): { x: number; y: number } {
+    const rect = imageCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height || !imageCanvas.width || !imageCanvas.height) {
+      return { x: 0, y: 0 };
+    }
+    const scaleX = imageCanvas.width / rect.width;
+    const scaleY = imageCanvas.height / rect.height;
+    return {
+      x: clamp(Math.floor((e.clientX - rect.left) * scaleX), 0, imageCanvas.width - 1),
+      y: clamp(Math.floor((e.clientY - rect.top) * scaleY), 0, imageCanvas.height - 1),
+    };
+  }
+
+  function updateMarkerPosition(x: number, y: number) {
+    const rect = imageCanvas.getBoundingClientRect();
+    const dzRect = dropZone.getBoundingClientRect();
+    const originX = dzRect.left + dropZone.clientLeft;
+    const originY = dzRect.top + dropZone.clientTop;
+    const left = rect.left - originX + ((x + 0.5) / imageCanvas.width) * rect.width;
+    const top = rect.top - originY + ((y + 0.5) / imageCanvas.height) * rect.height;
+    pixelMarker.style.left = `${left}px`;
+    pixelMarker.style.top = `${top}px`;
+    pixelMarker.classList.remove('hidden');
+  }
+
+  function drawLoupe(x: number, y: number, clientX: number, clientY: number) {
+    const grid = 11;
+    const half = Math.floor(grid / 2);
+    const cell = 10;
+    loupeCtx.fillStyle = '#fafafa';
+    loupeCtx.fillRect(0, 0, 110, 110);
+    loupeCtx.imageSmoothingEnabled = false;
+    loupeCtx.drawImage(imageCanvas, x - half, y - half, grid, grid, 0, 0, 110, 110);
+
+    loupeCtx.strokeStyle = 'rgba(0,0,0,0.08)';
+    loupeCtx.lineWidth = 1;
+    for (let i = 0; i <= grid; i++) {
+      loupeCtx.beginPath();
+      loupeCtx.moveTo(i * cell, 0);
+      loupeCtx.lineTo(i * cell, 110);
+      loupeCtx.stroke();
+      loupeCtx.beginPath();
+      loupeCtx.moveTo(0, i * cell);
+      loupeCtx.lineTo(110, i * cell);
+      loupeCtx.stroke();
+    }
+
+    loupeCtx.strokeStyle = '#171717';
+    loupeCtx.lineWidth = 2;
+    loupeCtx.strokeRect(half * cell, half * cell, cell, cell);
+
+    const center = imageCtx.getImageData(x, y, 1, 1).data;
+    loupeHex.textContent = rgbToHex(center[0], center[1], center[2]);
+
+    const parentRect = imageCanvas.parentElement!.getBoundingClientRect();
+    let lx = clientX - parentRect.left + 16;
+    let ly = clientY - parentRect.top - 122;
+    if (lx + 118 > parentRect.width) lx = clientX - parentRect.left - 126;
+    if (ly < 6) ly = clientY - parentRect.top + 16;
+    loupeEl.style.left = `${lx}px`;
+    loupeEl.style.top = `${ly}px`;
+    loupeEl.classList.remove('hidden');
+  }
+
+  function samplePixelAt(x: number, y: number, addIfAuto: boolean) {
+    let p: Uint8ClampedArray;
+    try {
+      p = imageCtx.getImageData(x, y, 1, 1).data;
+    } catch (err) {
+      console.error('getImageData failed:', err);
+      showError('This image blocks pixel reading due to CORS. Try uploading or pasting the image.');
+      return;
+    }
+    clearError();
+    const rgb = { r: p[0], g: p[1], b: p[2] };
+    setActiveColor(rgb);
+    pixelCoords.textContent = `x: ${x}, y: ${y}`;
+    updateMarkerPosition(x, y);
+    if (addIfAuto) {
+      addColorToPalette(rgbToHex(rgb.r, rgb.g, rgb.b));
+    }
+  }
+
+  let dragging = false;
+  let activePointerId: number | null = null;
+
+  imageCanvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true;
+    activePointerId = e.pointerId;
+    try {
+      imageCanvas.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore
+    }
+    const { x, y } = getCanvasCoords(e);
+    lockedPixel = { x, y };
+    samplePixelAt(x, y, false);
+    try {
+      drawLoupe(x, y, e.clientX, e.clientY);
+    } catch {
+      // ignore
+    }
+    imageCanvas.focus();
+  });
+
+  imageCanvas.addEventListener('pointermove', (e) => {
+    const { x, y } = getCanvasCoords(e);
+    pixelCoords.textContent = `x: ${x}, y: ${y}`;
+    try {
+      drawLoupe(x, y, e.clientX, e.clientY);
+    } catch {
+      // ignore
+    }
+    if (dragging && (!lockedPixel || lockedPixel.x !== x || lockedPixel.y !== y)) {
+      lockedPixel = { x, y };
+      samplePixelAt(x, y, false);
+    }
+  });
+
+  imageCanvas.addEventListener('pointerup', (e) => {
+    if (!dragging) return;
+    dragging = false;
+    if (activePointerId !== null) {
+      try {
+        imageCanvas.releasePointerCapture(activePointerId);
+      } catch {
+        // ignore
+      }
+    }
+    activePointerId = null;
+    const { x, y } = getCanvasCoords(e);
+    lockedPixel = { x, y };
+    samplePixelAt(x, y, autoAddToggle.checked);
+    if (e.pointerType !== 'mouse') loupeEl.classList.add('hidden');
+  });
+
+  imageCanvas.addEventListener('pointercancel', () => {
+    dragging = false;
+    activePointerId = null;
+  });
+
+  imageCanvas.addEventListener('pointerleave', () => {
+    if (!dragging) loupeEl.classList.add('hidden');
+  });
+
+  imageCanvas.addEventListener('keydown', (e) => {
+    if (!lockedPixel) return;
+    const step = e.shiftKey ? 10 : 1;
+    let moved = false;
+    if (e.key === 'ArrowUp') { lockedPixel.y = clamp(lockedPixel.y - step, 0, imageCanvas.height - 1); moved = true; }
+    if (e.key === 'ArrowDown') { lockedPixel.y = clamp(lockedPixel.y + step, 0, imageCanvas.height - 1); moved = true; }
+    if (e.key === 'ArrowLeft') { lockedPixel.x = clamp(lockedPixel.x - step, 0, imageCanvas.width - 1); moved = true; }
+    if (e.key === 'ArrowRight') { lockedPixel.x = clamp(lockedPixel.x + step, 0, imageCanvas.width - 1); moved = true; }
+
+    if (moved) {
+      e.preventDefault();
+      samplePixelAt(lockedPixel.x, lockedPixel.y, false);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      addColorToPalette(rgbToHex(currentColor.r, currentColor.g, currentColor.b));
+    }
+  });
+
+  function loadFile(file: File) {
+    if (!file.type.startsWith('image/')) {
+      showError('Invalid file type. Please upload a PNG, JPG, WebP, GIF, or SVG image.');
+      return;
+    }
+    if (file.size > MAX_FILE_BYTES) {
+      showError('File is too large (max 20 MB). Please choose a smaller image.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => drawImageToCanvas(img);
+      img.onerror = () => showError('Could not decode that image file.');
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  uploadBtn.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files?.[0]) loadFile(fileInput.files[0]);
+  });
+
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('border-link');
+  });
+  dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('border-link');
+  });
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('border-link');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) loadFile(file);
+  });
+
+  window.addEventListener('paste', (e) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        const file = item.getAsFile();
+        if (file) {
+          loadFile(file);
+          break;
+        }
+      }
+    }
+  });
+
+  pasteBtn.addEventListener('click', async () => {
+    try {
+      if (!navigator.clipboard?.read) {
+        showError('Press Ctrl+V (or Cmd+V) to paste an image from your clipboard.');
+        return;
+      }
+      const items = await navigator.clipboard.read();
+      for (const item of items) {
+        const imgType = item.types.find((t) => t.startsWith('image/'));
+        if (imgType) {
+          const blob = await item.getType(imgType);
+          loadFile(new File([blob], 'pasted-image.png', { type: imgType }));
+          return;
+        }
+      }
+      showError('No image found in clipboard. Copy an image first or press Ctrl+V.');
+    } catch {
+      showError('Press Ctrl+V (or Cmd+V) anywhere on the page to paste an image.');
+    }
+  });
+
+  urlForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const url = urlInput.value.trim();
+    if (!url) {
+      showError('Please enter a valid image URL.');
+      return;
+    }
+    clearError();
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => drawImageToCanvas(img);
+    img.onerror = () => {
+      showError('Could not load that URL (the server may block cross-origin requests). Try uploading or pasting the image instead.');
+    };
+    img.src = url;
+  });
+
+  document.querySelectorAll('.sample-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      loadSample();
+    });
+  });
+
+  if ('EyeDropper' in window) {
+    eyedropperBtn.classList.remove('hidden');
+    eyedropperBtn.classList.add('inline-flex');
+    eyedropperBtn.addEventListener('click', async () => {
+      try {
+        // @ts-expect-error EyeDropper API
+        const picker = new window.EyeDropper();
+        const result = await picker.open();
+        const rgb = hexToRgb(result.sRGBHex);
+        if (rgb) setActiveColor(rgb);
+      } catch {
+        // cancelled
+      }
+    });
+  }
+
+  copyHexBlockBtn.addEventListener('click', () => {
+    copyWithLabel(activeHexTitle.textContent || '', copyHexBlockLabel, 'Copy');
+  });
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = (btn as HTMLElement).dataset.copyTarget!;
+      const text = document.getElementById(targetId)?.textContent || '';
+      const labelEl = btn.querySelector('.copy-label') as HTMLElement;
+      copyWithLabel(text, labelEl, 'Copy');
+    });
+  });
+
+  addToPaletteBtn.addEventListener('click', () => {
+    addColorToPalette(rgbToHex(currentColor.r, currentColor.g, currentColor.b));
+  });
+
+  extractBtn.addEventListener('click', () => {
+    try {
+      const data = imageCtx.getImageData(0, 0, imageCanvas.width, imageCanvas.height);
+      const dominant = extractDominantPalette(data, 5);
+      dominant.forEach((hex) => addColorToPalette(hex));
+    } catch {
+      showError('Cannot extract colors from a CORS-protected image.');
+    }
+  });
+
+  clearPaletteBtn.addEventListener('click', clearPalette);
+
+  // Export dropdown
+  function setExportOpen(open: boolean) {
+    exportMenuBtn.setAttribute('aria-expanded', String(open));
+    exportMenuPanel.classList.toggle('hidden', !open);
+  }
+
+  exportMenuBtn.addEventListener('click', () => {
+    const isOpen = exportMenuBtn.getAttribute('aria-expanded') === 'true';
+    setExportOpen(!isOpen);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!exportDropdown.contains(e.target as Node)) {
+      setExportOpen(false);
+    }
+  });
+
+  exportMenuPanel.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setExportOpen(false);
+      exportMenuBtn.focus();
+    }
+  });
+
+  document.querySelectorAll('.export-option').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const action = (btn as HTMLElement).dataset.exportAction;
+      setExportOpen(false);
+      if (paletteColors.length === 0) {
+        showError('Add at least one color to your palette before exporting.');
+        return;
+      }
+      if (action === 'css') {
+        copyWithLabel(generateExportCode(paletteColors, 'css'), exportBtnLabel, 'Export');
+      } else if (action === 'tailwind') {
+        copyWithLabel(generateExportCode(paletteColors, 'tailwind'), exportBtnLabel, 'Export');
+      } else if (action === 'svg') {
+        const svg = generatePaletteSvg(paletteColors);
+        const blob = new Blob([svg], { type: 'image/svg+xml' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'thecolorpicker-palette.svg';
+        a.click();
+        URL.revokeObjectURL(url);
+      } else if (action === 'png') {
+        downloadPalettePng(paletteColors);
+      }
+    });
+  });
+
+  let resizeFrame = 0;
+  function handleCanvasResize() {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      fitCanvasToBox();
+      loupeEl.classList.add('hidden');
+      if (lockedPixel) updateMarkerPosition(lockedPixel.x, lockedPixel.y);
+    });
+  }
+
+  window.addEventListener('resize', handleCanvasResize);
+  if ('ResizeObserver' in window && dropZone.parentElement) {
+    new ResizeObserver(handleCanvasResize).observe(dropZone.parentElement);
+  }
+
+  // Initialize with Sunset sample & center pixel
+  loadSample();
+  renderPalette();
+</script>

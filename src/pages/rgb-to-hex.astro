@@ -1,0 +1,41 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'Converting RGB to HEX translates each 0–255 decimal channel into a two-digit hexadecimal (base-16) number. Divide each channel by 16 to get the first character (using A–F for 10–15), and take the remainder as the second character, then join all three pairs after a #.',
+  'Worked example: For rgb(0, 0, 0), each channel is 0 divided by 16 (0 remainder 0), giving #000000. For rgb(52, 152, 219), 52 becomes 34 (3×16 + 4), 152 becomes 98 (9×16 + 8), and 219 becomes DB (13×16 + 11), resulting in #3498DB.',
+];
+
+const faqs = [
+  {
+    question: 'Can I paste rgb(255, 87, 51) or just 255, 87, 51?',
+    answer: 'Yes. You can paste a full CSS rgb() string, enter comma-separated numbers, or adjust the individual R, G, and B number fields.',
+  },
+  {
+    question: 'What happens if I enter an RGB number higher than 255 or below 0?',
+    answer: 'Out-of-range values are automatically clamped between 0 and 255 so the resulting HEX code always stays valid.',
+  },
+  {
+    question: 'Why is HEX shorter than RGB for CSS stylesheets?',
+    answer: 'HEX packs all three channels into 7 characters (like #3498DB), making it compact for design tokens, JSON configs, and clipboard sharing.',
+  },
+  {
+    question: 'Is there any quality loss when converting RGB to HEX?',
+    answer: 'None at all. 8-bit RGB and 6-digit HEX represent the exact same 16,777,216 sRGB colors with a 1-to-1 mathematical mapping.',
+  },
+];
+---
+
+<ToolLayout
+  title="RGB to HEX Converter — The Color Picker"
+  description="Convert RGB values to 6-digit HEX color codes in real time. Supports CSS rgb() strings, individual channel inputs, and instant copy."
+  h1="RGB to HEX"
+  subtitle="Convert RGB values to HEX color codes in real time."
+  centeredHero
+  slug="rgb-to-hex"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="rgb" to="hex" initialChannels={[255, 87, 51]} />
+</ToolLayout>

@@ -1,0 +1,358 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import SpectrumPicker from '../components/SpectrumPicker.astro';
+import Footer from '../components/Footer.astro';
+
+const pageTitle = 'Color Picker — Free Online HEX, RGB & Screen Color Picker';
+const pageDescription =
+  'Free online color picker to pick colors from the wheel, screen, or images. Copy HEX, RGB, HSL, HSV & OKLCH codes, build palettes, and check contrast.';
+const canonicalUrl = 'https://thecolorpicker.com/';
+const ogImageUrl = 'https://thecolorpicker.com/og-image.png';
+const ogImageAlt = 'Color Picker — pick colors online and copy HEX, RGB, and HSL codes';
+
+const faqs = [
+  {
+    question: 'How do I pick a color?',
+    answer:
+      'Drag anywhere inside the saturation and brightness field, adjust the hue slider underneath, or type a 3-digit or 6-digit HEX code directly. You can also click Random for inspiration or use the Eyedropper button in supported browsers to pick a color from your screen.',
+  },
+  {
+    question: 'What is a HEX color code?',
+    answer:
+      'A HEX color code is a six-character base-16 representation of an sRGB color, prefixed with a # symbol, such as #FF5733. The first two digits set Red, the middle two set Green, and the last two set Blue, each ranging from 00 to FF (0 to 255).',
+  },
+  {
+    question: 'What is the difference between HEX, RGB and HSL?',
+    answer:
+      'HEX and RGB both describe colors by mixing Red, Green, and Blue light, just written in hexadecimal versus decimal numbers. HSL describes the same color using Hue (angle on the color wheel), Saturation (vividness), and Lightness (brightness), which is often easier for humans to adjust.',
+  },
+  {
+    question: 'What is OKLCH and why use it?',
+    answer:
+      'OKLCH is a modern CSS color space based on human perception, defined by Lightness, Chroma, and Hue. Unlike HSL, two OKLCH colors with the same Lightness value actually appear equally bright, making it ideal for accessible UI themes.',
+  },
+  {
+    question: 'How do I pick a color from an image?',
+    answer:
+      'Click "Open Image Color Picker" below or select Image Color Picker in the navigation bar. You can upload a file, paste a screenshot with Ctrl+V, or load an image URL and sample any pixel with an 11×11 magnifier loupe.',
+  },
+  {
+    question: 'How is this different from a Google color picker?',
+    answer:
+      'Searching "color picker" on Google shows a basic HEX widget. This free online color picker works in any browser and adds RGB, HSL, HSV, and OKLCH values, a random color picker, screen eyedropper, WCAG contrast checks, shades and tints, and palette export.',
+  },
+  {
+    question: 'Can I use this as a color picker from screen?',
+    answer:
+      'Yes. Click Eyedropper in Chrome, Edge, or another browser that supports the EyeDropper API to sample any pixel on your screen. If your browser lacks support, paste a screenshot into the Image Color Picker.',
+  },
+  {
+    question: 'Can I export my palette?',
+    answer:
+      'Yes. Add colors to your palette strip, then open the Export menu to copy CSS custom properties or Tailwind CSS v4 @theme tokens, or download your palette as an SVG or PNG swatch card.',
+  },
+  {
+    question: 'Does it work on mobile?',
+    answer:
+      'Yes. The picker field, selected color block, and palette strip stack cleanly on mobile screens, and tapping any swatch copies its HEX code to your clipboard.',
+  },
+  {
+    question: 'Is this online color picker free to use?',
+    answer:
+      'Yes. The Color Picker is a free color picker with no signup required. Everything runs directly in your browser, so your colors never leave your device.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Color Picker',
+  url: canonicalUrl,
+  description: pageDescription,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any (web browser)',
+  browserRequirements: 'Requires JavaScript',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  featureList: [
+    'Pick colors visually and enter HEX codes',
+    'HEX, RGB, HSL, HSV, and OKLCH color codes',
+    'Random color picker',
+    'Eyedropper to pick a color from screen',
+    'Image color picker',
+    'WCAG contrast checker',
+    'Palette export to CSS, Tailwind, SVG, and PNG',
+  ],
+};
+
+const colorFormats = [
+  {
+    name: 'HEX',
+    description: 'Six-digit hexadecimal codes such as #FF5733, used across HTML, CSS, and design tools.',
+  },
+  {
+    name: 'RGB',
+    description: 'Red, Green, and Blue channels from 0 to 255, ideal for canvas graphics and dynamic styles.',
+  },
+  {
+    name: 'HSL',
+    description: 'Hue, Saturation, and Lightness — easy to reason about when building tints and UI themes.',
+  },
+  {
+    name: 'HSV',
+    description: 'Hue, Saturation, and Value, a model commonly used in graphics and color theory tools.',
+  },
+  {
+    name: 'OKLCH',
+    description: 'A perceptually uniform CSS color space for accessible, balanced, modern palettes.',
+  },
+];
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Fragment slot="head">
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="The Color Picker" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
+  <Navbar />
+  <main>
+    <!-- Compact Hero -->
+    <section class="border-b border-hairline bg-canvas">
+      <div class="mx-auto max-w-[1200px] px-4 py-6 text-center sm:px-6 md:py-8">
+        <h1 class="text-[32px] leading-[38px] font-semibold tracking-[-1.4px] text-ink md:text-[40px] md:leading-[44px] md:tracking-[-2px]">
+          Color Picker
+        </h1>
+        <p class="mx-auto mt-2 max-w-2xl text-sm leading-6 text-body md:text-base">
+          Pick any color and copy its HEX, RGB, HSL, HSV, and OKLCH codes. Use this free online color picker on your screen or from an image — no signup, right in your browser.
+        </p>
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <span class="rounded-[100px] border border-hairline bg-canvas-elevated px-3 py-1 text-xs font-medium text-ink">Free</span>
+          <span class="rounded-[100px] border border-hairline bg-canvas-elevated px-3 py-1 text-xs font-medium text-ink">No signup</span>
+          <span class="rounded-[100px] border border-hairline bg-canvas-elevated px-3 py-1 text-xs font-medium text-ink">Works in your browser</span>
+        </div>
+      </div>
+    </section>
+
+    <SpectrumPicker />
+
+    <!-- a. Need a color from a photo or screenshot? -->
+    <section class="mx-auto max-w-[1200px] px-4 pb-12 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 sm:flex-row sm:items-center">
+        <div>
+          <h2 class="text-base font-semibold text-ink">Need a color from a photo or screenshot?</h2>
+          <p class="mt-1 text-sm text-body">
+            Upload, paste, or link any image to sample exact pixels with an 11×11 loupe.
+          </p>
+          <div class="mt-3 flex items-center gap-1.5" aria-hidden="true">
+            <span class="h-5 w-8 rounded-[4px] border border-hairline" style="background-color: #1E1B4B;"></span>
+            <span class="h-5 w-8 rounded-[4px] border border-hairline" style="background-color: #BE185D;"></span>
+            <span class="h-5 w-8 rounded-[4px] border border-hairline" style="background-color: #F97316;"></span>
+            <span class="h-5 w-8 rounded-[4px] border border-hairline" style="background-color: #FDE047;"></span>
+          </div>
+        </div>
+        <a
+          href="/image-color-picker"
+          class="inline-flex shrink-0 items-center justify-center rounded-[100px] bg-primary px-5 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
+        >
+          Open Image Color Picker
+        </a>
+      </div>
+    </section>
+
+    <!-- What is a color picker? -->
+    <section class="border-t border-hairline bg-canvas">
+      <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
+        <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
+          What is a color picker?
+        </h2>
+        <div class="mt-3 max-w-3xl space-y-4">
+          <p class="text-sm leading-6 text-body md:text-base md:leading-7">
+            A color picker is an interactive tool that turns the colors you see into exact digital values. Use this free color picker online to explore hue, saturation, and brightness on the color field, then get the HEX, RGB, HSL, HSV, and OKLCH codes for any shade. Whether you need a quick hex color picker for a website or an rgb color picker for CSS, every value updates live as you drag.
+          </p>
+          <p class="text-sm leading-6 text-body md:text-base md:leading-7">
+            Because this online color picker runs entirely in your browser, nothing you select is uploaded to a server. It works on Windows, macOS, Android, and iOS with no download or account. Designers, developers, students, and marketers can match brand colors, test contrast, and build palettes in seconds.
+          </p>
+        </div>
+
+        <h3 class="mt-10 text-base font-semibold text-ink md:text-lg">Supported color formats</h3>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {colorFormats.map((format) => (
+            <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+              <p class="font-mono text-xs font-medium text-mute">{format.name}</p>
+              <p class="mt-2 text-sm leading-6 text-body">{format.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Ways to pick a color -->
+    <section class="border-t border-hairline bg-canvas">
+      <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
+        <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
+          Ways to pick a color online
+        </h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+            <h3 class="text-base font-semibold text-ink">HEX and RGB color picker</h3>
+            <p class="mt-2 text-sm leading-6 text-body">
+              Type a 3-digit or 6-digit HEX code or drag the saturation field to dial in a shade. The hex color picker and rgb color picker update together, so you can copy the format your stylesheet needs. Need to switch formats? Open the
+              <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a> or
+              <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a> converter.
+            </p>
+          </div>
+          <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+            <h3 class="text-base font-semibold text-ink">Random color picker</h3>
+            <p class="mt-2 text-sm leading-6 text-body">
+              Stuck on ideas? Click Random to generate a fresh color instantly. Use the random color picker to explore unexpected combinations, then save the swatches you like to your palette strip and export them to CSS, Tailwind, SVG, or PNG.
+            </p>
+          </div>
+          <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+            <h3 class="text-base font-semibold text-ink">Color picker from screen</h3>
+            <p class="mt-2 text-sm leading-6 text-body">
+              Click Eyedropper to sample any pixel on your screen in supported browsers such as Chrome and Edge. If the eyedropper is unavailable, open the
+              <a href="/image-color-picker" class="text-link hover:underline">Image Color Picker</a> to upload, paste, or link an image and zoom in with an 11×11 loupe.
+            </p>
+          </div>
+          <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+            <h3 class="text-base font-semibold text-ink">Google color picker alternative</h3>
+            <p class="mt-2 text-sm leading-6 text-body">
+              Searching for a google color picker often shows a basic widget in search results. That gives a quick HEX value, while this online color picker adds RGB, HSL, HSV, and OKLCH outputs, WCAG contrast checks, shades and tints, a saved palette, and export options — with no sign-up.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to use the color picker -->
+    <section class="border-t border-hairline bg-canvas">
+      <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
+        <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
+          How to use the color picker
+        </h2>
+        <p class="mt-3 max-w-3xl text-sm leading-6 text-body md:text-base md:leading-7">
+          Follow three quick steps to get the exact color code you need. The picker updates in real time and checks white and black text contrast for you.
+        </p>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+            <p class="font-mono text-xs font-medium text-mute">STEP 1</p>
+            <h3 class="mt-3 text-base font-semibold text-ink">Choose a color</h3>
+            <p class="mt-1.5 text-sm leading-6 text-body">
+              Drag in the color field, slide the hue bar, type a HEX code, or click Random.
+            </p>
+          </div>
+          <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+            <p class="font-mono text-xs font-medium text-mute">STEP 2</p>
+            <h3 class="mt-3 text-base font-semibold text-ink">Copy the code</h3>
+            <p class="mt-1.5 text-sm leading-6 text-body">
+              Copy HEX, RGB, HSL, HSV, or OKLCH values in one click and check white/black contrast.
+            </p>
+          </div>
+          <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+            <p class="font-mono text-xs font-medium text-mute">STEP 3</p>
+            <h3 class="mt-3 text-base font-semibold text-ink">Build a palette</h3>
+            <p class="mt-1.5 text-sm leading-6 text-body">
+              Save favorite swatches to your palette strip and export CSS, Tailwind v4, SVG, or PNG.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shades and tints -->
+    <section class="border-t border-hairline bg-canvas">
+      <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
+        <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
+          Shades and tints
+        </h2>
+        <p class="mt-3 max-w-3xl text-sm leading-6 text-body md:text-base md:leading-7">
+          Every color you pick generates seven shades and tints, from deep shadows to light highlights. Click any swatch to copy its HEX code and drop it straight into your design or stylesheet.
+        </p>
+        <div class="mt-6">
+          <p class="mb-3 text-xs font-medium text-mute">Shades &amp; Tints (7 steps)</p>
+          <div id="sp-shades-strip"></div>
+          <p class="mt-3 text-xs text-mute">Click a color to copy its code.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other free color tools -->
+    <section class="border-t border-hairline bg-canvas">
+      <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
+        <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
+          Other free color tools
+        </h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <a href="/image-color-picker" class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink">
+            <h3 class="text-base font-semibold text-ink group-hover:text-link">Image Color Picker</h3>
+            <p class="mt-2 text-sm leading-6 text-body">Upload, paste, or link an image to sample exact pixels and extract dominant palettes.</p>
+          </a>
+          <a href="/color-converter" class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink">
+            <h3 class="text-base font-semibold text-ink group-hover:text-link">Color Converter</h3>
+            <p class="mt-2 text-sm leading-6 text-body">Convert between HEX, RGB, HSL, CMYK, and OKLCH with formulas and worked examples.</p>
+          </a>
+          <a href="/color-codes" class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink">
+            <h3 class="text-base font-semibold text-ink group-hover:text-link">Color Codes</h3>
+            <p class="mt-2 text-sm leading-6 text-body">Browse named palettes with ready-made HEX, RGB, and HSL values you can copy in one click.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="border-t border-hairline bg-canvas">
+      <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
+        <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
+          Frequently asked questions
+        </h2>
+        <div class="mt-6 divide-y divide-hairline rounded-[12px] border border-hairline bg-canvas-elevated">
+          {faqs.map((faq, idx) => (
+            <details open={idx === 0} class="group p-4 sm:p-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink focus-visible:outline-2 focus-visible:outline-link">
+                <span>{faq.question}</span>
+                <span class="shrink-0 font-mono text-sm text-mute transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 text-sm leading-6 text-body">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

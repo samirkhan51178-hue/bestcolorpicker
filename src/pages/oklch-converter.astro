@@ -1,0 +1,41 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'OKLCH is a modern, perceptually uniform CSS color space built on Oklab: L is perceived Lightness (0%–100%), C is Chroma or colorfulness (typically 0 to ~0.37 for sRGB), and H is Hue angle (0°–360°). Converting OKLCH to HEX transforms polar (L, C, H) into Oklab (L, a, b), maps through cone-response LMS coordinates to linear sRGB, and applies sRGB gamma encoding.',
+  'Worked example: Take oklch(68% 0.21 33.7). Converting L = 0.68, Chroma = 0.21, and Hue = 33.7° through the Oklab-to-linear-sRGB matrix yields sRGB channels near (255, 87, 51), which encodes cleanly to #FF5733.',
+];
+
+const faqs = [
+  {
+    question: 'Why are CSS frameworks like Tailwind CSS v4 adopting OKLCH?',
+    answer: 'Unlike HSL, OKLCH matches human perception: two colors with the same Lightness value actually look equally bright, making accessible palettes much easier to design.',
+  },
+  {
+    question: 'Can OKLCH represent colors outside standard sRGB HEX?',
+    answer: 'Yes. High-chroma OKLCH values can reach Display P3 and Rec.2020 wide-gamut colors. When converting to HEX, out-of-gamut channels are clamped to the nearest sRGB boundary.',
+  },
+  {
+    question: 'Can I enter Lightness as 0.658 or 65.8%?',
+    answer: 'Yes. Our parser accepts both percentage notation (65.8%) and unitless decimal notation (0.658) for Lightness.',
+  },
+  {
+    question: 'Which browsers support oklch() in CSS?',
+    answer: 'All modern evergreen browsers — Chrome 111+, Safari 15.4+, Edge 111+, and Firefox 113+ — natively support oklch() in CSS.',
+  },
+];
+---
+
+<ToolLayout
+  title="OKLCH to HEX & RGB Converter — The Color Picker"
+  description="Convert modern CSS OKLCH colors to HEX, RGB, HSL, and CMYK. Edit L, C, and H channels live with instant clamping and copy support."
+  h1="OKLCH Converter"
+  subtitle="Convert OKLCH colors to HEX, RGB, and HSL in real time."
+  centeredHero
+  slug="oklch-converter"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="oklch" to="multi" initialChannels={[68, 0.21, 33.7]} />
+</ToolLayout>

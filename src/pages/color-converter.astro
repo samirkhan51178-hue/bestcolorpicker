@@ -1,0 +1,40 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { CONVERTER_TOOLS } from '../data/tools';
+---
+
+<ToolLayout
+  title="Color Converter — HEX, RGB, HSL, CMYK & OKLCH | The Color Picker"
+  description="Convert colors between HEX, RGB, HSL, CMYK, and OKLCH formats. Access dedicated converters with formulas, worked examples, and instant copy."
+  h1="Color Converter"
+  subtitle="Convert colors between HEX, RGB, HSL, CMYK, and OKLCH in one place."
+  badges={['Free', 'No signup', 'Works in your browser']}
+  centeredHero
+  slug="color-converter"
+  intro={[
+    'Convert any color between web and print formats in one place, or open a dedicated converter below for step-by-step formulas and worked examples.',
+    'All conversions run client-side in your browser with automatic clamping for out-of-range inputs and support for 3-digit shorthand HEX.',
+  ]}
+  faqs={[
+    {
+      question: 'Which color conversions are available?',
+      answer: 'Dedicated pages are available for HEX to RGB, RGB to HEX, HEX to HSL, RGB to HSL, HEX to CMYK, and OKLCH.',
+    },
+    {
+      question: 'Are 3-digit HEX codes and lowercase inputs supported?',
+      answer: 'Yes. Shorthand codes like #F53, uppercase or lowercase letters, and optional # prefixes are all supported.',
+    },
+  ]}
+>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {CONVERTER_TOOLS.map((tool) => (
+      <a
+        href={tool.href}
+        class="group flex h-full min-h-[120px] flex-col items-center justify-center gap-3 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 text-center transition-colors hover:border-ink"
+      >
+        <p class="font-mono text-[11px] uppercase tracking-wider text-mute">CONVERTER</p>
+        <h2 class="text-xl font-semibold tracking-tight text-ink group-hover:text-link">{tool.name}</h2>
+      </a>
+    ))}
+  </div>
+</ToolLayout>

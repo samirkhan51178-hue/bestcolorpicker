@@ -1,0 +1,546 @@
+---
+import {
+  formatAlpha,
+  formatColorCodes,
+  formatRgba,
+  hexToRgba,
+  hslToRgb,
+  oklchToRgb,
+  rgbToCmyk,
+  rgbToHsl,
+  rgbaToHex,
+  type RGB,
+} from '../lib/color';
+
+type InputFormat = 'hex' | 'rgb' | 'rgba' | 'hsl' | 'oklch';
+type OutputFormat = 'rgb' | 'rgba' | 'hex' | 'hsl' | 'cmyk' | 'multi';
+
+interface ChannelDef {
+  key: string;
+  label: string;
+  min: number;
+  max: number;
+  step: string;
+  default: number;
+}
+
+interface Props {
+  from: InputFormat;
+  to: OutputFormat;
+  initialValue?: string;
+  initialChannels?: number[];
+}
+
+const { from, to, initialValue = '#FF5733', initialChannels = [] } = Astro.props;
+
+const formatLabels: Record<InputFormat | Exclude<OutputFormat, 'multi'>, string> = {
+  hex: 'HEX',
+  rgb: 'RGB',
+  rgba: 'RGBA',
+  hsl: 'HSL',
+  cmyk: 'CMYK',
+  oklch: 'OKLCH',
+};
+
+const channelDefs: Record<InputFormat, ChannelDef[]> = {
+  hex: [],
+  rgb: [
+    { key: 'r', label: 'R', min: 0, max: 255, step: '1', default: 255 },
+    { key: 'g', label: 'G', min: 0, max: 255, step: '1', default: 87 },
+    { key: 'b', label: 'B', min: 0, max: 255, step: '1', default: 51 },
+  ],
+  rgba: [
+    { key: 'r', label: 'R', min: 0, max: 255, step: '1', default: 255 },
+    { key: 'g', label: 'G', min: 0, max: 255, step: '1', default: 87 },
+    { key: 'b', label: 'B', min: 0, max: 255, step: '1', default: 51 },
+    { key: 'a', label: 'A', min: 0, max: 1, step: '0.01', default: 1 },
+  ],
+  hsl: [
+    { key: 'h', label: 'H', min: 0, max: 360, step: '1', default: 11 },
+    { key: 's', label: 'S', min: 0, max: 100, step: '1', default: 100 },
+    { key: 'l', label: 'L', min: 0, max: 100, step: '1', default: 60 },
+  ],
+  oklch: [
+    { key: 'l', label: 'L', min: 0, max: 100, step: '0.1', default: 68 },
+    { key: 'c', label: 'C', min: 0, max: 0.4, step: '0.001', default: 0.21 },
+    { key: 'h', label: 'H', min: 0, max: 360, step: '0.1', default: 33.7 },
+  ],
+};
+
+const inputLabel = formatLabels[from];
+const outputLabel = to === 'multi' ? 'HEX, RGB & HSL' : formatLabels[to];
+const copyFormatLabel = to === 'multi' ? 'HEX' : formatLabels[to];
+
+const initialHexValue = initialValue || '#FF5733';
+const initialChannelValues = channelDefs[from].map((def, index) => initialChannels[index] ?? def.default);
+
+let initialRgb: RGB;
+let initialAlpha = 1;
+if (from === 'hex') {
+  const parsedHex = hexToRgba(initialHexValue);
+  initialRgb = parsedHex ?? { r: 255, g: 87, b: 51 };
+  initialAlpha = parsedHex?.a ?? 1;
+} else if (from === 'rgb') {
+  initialRgb = { r: initialChannelValues[0], g: initialChannelValues[1], b: initialChannelValues[2] };
+} else if (from === 'rgba') {
+  initialRgb = { r: initialChannelValues[0], g: initialChannelValues[1], b: initialChannelValues[2] };
+  initialAlpha = initialChannelValues[3];
+} else if (from === 'hsl') {
+  initialRgb = hslToRgb(initialChannelValues[0], initialChannelValues[1], initialChannelValues[2]);
+} else {
+  initialRgb = oklchToRgb(initialChannelValues[0], initialChannelValues[1], initialChannelValues[2]);
+}
+
+const formats = formatColorCodes(initialRgb.r, initialRgb.g, initialRgb.b);
+const initialHsl = rgbToHsl(initialRgb.r, initialRgb.g, initialRgb.b);
+const initialCmyk = rgbToCmyk(initialRgb.r, initialRgb.g, initialRgb.b);
+const initialRgbaValue = formatRgba(initialRgb.r, initialRgb.g, initialRgb.b, initialAlpha);
+const initialHexWithAlpha = rgbaToHex(initialRgb.r, initialRgb.g, initialRgb.b, initialAlpha);
+const fullValue =
+  to === 'multi' ? '' : to === 'rgba' ? initialRgbaValue : to === 'hex' ? initialHexWithAlpha : formats[to];
+
+const rgbBoxes = [
+  { key: 'r', label: 'R', value: String(initialRgb.r) },
+  { key: 'g', label: 'G', value: String(initialRgb.g) },
+  { key: 'b', label: 'B', value: String(initialRgb.b) },
+];
+
+const rgbaBoxes = [
+  ...rgbBoxes,
+  { key: 'a', label: 'A', value: formatAlpha(initialAlpha) },
+];
+
+const hslBoxes = [
+  { key: 'h', label: 'H', value: `${initialHsl.h}°` },
+  { key: 's', label: 'S', value: `${initialHsl.s}%` },
+  { key: 'l', label: 'L', value: `${initialHsl.l}%` },
+];
+
+const cmykBoxes = [
+  { key: 'c', label: 'C', value: `${initialCmyk.c}%` },
+  { key: 'm', label: 'M', value: `${initialCmyk.m}%` },
+  { key: 'y', label: 'Y', value: `${initialCmyk.y}%` },
+  { key: 'k', label: 'K', value: `${initialCmyk.k}%` },
+];
+
+const multiRows = [
+  { key: 'hex', label: 'HEX', value: formats.hex },
+  { key: 'rgb', label: 'RGB', value: formats.rgb },
+  { key: 'hsl', label: 'HSL', value: formats.hsl },
+];
+---
+
+<div class="format-converter" data-from={from} data-to={to}>
+  <div class="rounded-[12px] border border-hairline bg-canvas-elevated shadow-whisper">
+    <div class="grid gap-6 p-4 sm:p-5 md:grid-cols-2">
+      <div class="flex flex-col gap-4">
+        <div>
+          <p class="text-xs font-medium text-mute">Enter {inputLabel}</p>
+          <div
+            id="fc-preview"
+            class="mt-3 h-36 w-full rounded-[10px] border border-hairline transition-colors"
+            style={`background-color: ${initialRgbaValue};`}
+          ></div>
+        </div>
+
+        {from === 'hex' ? (
+          <div>
+            <label for="fc-hex-input" class="sr-only">HEX color code</label>
+            <div class="flex items-center gap-2">
+              <input
+                id="fc-hex-input"
+                type="text"
+                value={initialHexValue}
+                placeholder="#FF5733, #FF573380, or F53"
+                spellcheck="false"
+                autocomplete="off"
+                class="min-w-0 flex-1 rounded-[6px] border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink placeholder:text-faint focus:border-link focus:outline-none"
+              />
+              <label class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-hairline-soft focus-within:outline-2 focus-within:outline-link">
+                <span>Pick</span>
+                <input
+                  id="fc-native-picker"
+                  type="color"
+                  value={formats.hex}
+                  aria-label="Pick a color"
+                  class="sr-only"
+                />
+              </label>
+            </div>
+            <p id="fc-error" class="mt-2 hidden text-xs font-medium text-error" role="alert"></p>
+          </div>
+        ) : (
+          <div>
+            <div class={from === 'rgba' ? 'grid grid-cols-4 gap-2' : 'grid grid-cols-3 gap-2'}>
+              {channelDefs[from].map((ch, index) => (
+                <div>
+                  <label for={`fc-ch-${ch.key}`} class="block text-xs font-medium text-mute">{ch.label}</label>
+                  <input
+                    id={`fc-ch-${ch.key}`}
+                    data-channel={ch.key}
+                    type="number"
+                    min={ch.min}
+                    max={ch.max}
+                    step={ch.step}
+                    value={initialChannelValues[index]}
+                    class="mt-3 w-full rounded-[6px] border border-hairline bg-canvas px-2.5 py-2 font-mono text-sm text-ink focus:border-link focus:outline-none"
+                  />
+                </div>
+              ))}
+            </div>
+            <p id="fc-error" class="mt-2 hidden text-xs font-medium text-error" role="alert"></p>
+          </div>
+        )}
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div>
+          <p class="text-xs font-medium text-mute">{outputLabel} result</p>
+
+          {to === 'rgb' && (
+            <div class="mt-3 grid grid-cols-3 gap-2">
+              {rgbBoxes.map((box) => (
+                <div class="rounded-[6px] border border-hairline bg-canvas px-3 py-2">
+                  <p class="text-xs font-medium text-mute">{box.label}</p>
+                  <p data-output-channel={box.key} class="mt-3 font-mono text-sm text-ink">{box.value}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {to === 'rgba' && (
+            <div class="mt-3 grid grid-cols-4 gap-2">
+              {rgbaBoxes.map((box) => (
+                <div class="rounded-[6px] border border-hairline bg-canvas px-3 py-2">
+                  <p class="text-xs font-medium text-mute">{box.label}</p>
+                  <p data-output-channel={box.key} class="mt-3 font-mono text-sm text-ink">{box.value}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {to === 'hsl' && (
+            <div class="mt-3 grid grid-cols-3 gap-2">
+              {hslBoxes.map((box) => (
+                <div class="rounded-[6px] border border-hairline bg-canvas px-3 py-2">
+                  <p class="text-xs font-medium text-mute">{box.label}</p>
+                  <p data-output-channel={box.key} class="mt-3 font-mono text-sm text-ink">{box.value}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {to === 'cmyk' && (
+            <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {cmykBoxes.map((box) => (
+                <div class="rounded-[6px] border border-hairline bg-canvas px-3 py-2">
+                  <p class="text-xs font-medium text-mute">{box.label}</p>
+                  <p data-output-channel={box.key} class="mt-3 font-mono text-sm text-ink">{box.value}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {to === 'multi' && (
+            <div class="mt-3 space-y-2">
+              {multiRows.map((row) => (
+                <div class="flex items-center justify-between gap-2 rounded-[6px] border border-hairline bg-canvas px-3 py-2">
+                  <span class="w-10 shrink-0 text-xs font-medium text-mute">{row.label}</span>
+                  <code id={`fc-out-${row.key}`} class="min-w-0 flex-1 truncate font-mono text-sm text-ink">{row.value}</code>
+                  <button
+                    type="button"
+                    data-copy-target={`fc-out-${row.key}`}
+                    class="fc-copy-btn inline-flex shrink-0 cursor-pointer items-center rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+                  >
+                    Copy
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {to !== 'multi' ? (
+          <div class="mt-auto space-y-3">
+            <div
+              class={
+                to === 'hex'
+                  ? 'flex items-center justify-between gap-3 rounded-[10px] border border-hairline bg-canvas p-4'
+                  : 'flex items-center justify-between gap-2 rounded-[6px] border border-hairline bg-canvas px-3 py-2'
+              }
+            >
+              <code
+                id="fc-full-value"
+                class={
+                  to === 'hex'
+                    ? 'font-mono text-2xl font-semibold tracking-tight text-ink'
+                    : 'min-w-0 flex-1 truncate font-mono text-sm text-ink'
+                }
+              >
+                {fullValue}
+              </code>
+              <button
+                type="button"
+                data-copy-target="fc-full-value"
+                class="fc-copy-btn inline-flex shrink-0 cursor-pointer items-center rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+              >
+                Copy
+              </button>
+            </div>
+            <button
+              type="button"
+              data-copy-target="fc-full-value"
+              class="fc-copy-btn w-full cursor-pointer rounded-[6px] bg-primary px-3 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
+            >
+              Copy {copyFormatLabel}
+            </button>
+          </div>
+        ) : (
+          <div class="mt-auto">
+            <button
+              type="button"
+              data-copy-target="fc-out-hex"
+              class="fc-copy-btn w-full cursor-pointer rounded-[6px] bg-primary px-3 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
+            >
+              Copy HEX
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+    <p class="text-xs font-medium text-mute">Shades</p>
+    <div class="mt-3">
+      <div id="fc-shades"></div>
+    </div>
+    <p class="mt-3 text-xs text-mute">Click a color to copy its code.</p>
+  </div>
+</div>
+
+<script>
+  import {
+    formatAlpha,
+    formatColorCodes,
+    formatRgba,
+    getShadesAndTints,
+    hexToRgba,
+    hslToRgb,
+    oklchToRgb,
+    rgbToCmyk,
+    rgbToHsl,
+    rgbaToHex,
+    type RGB,
+  } from '../lib/color';
+  import { renderSwatchStrip } from '../lib/swatchStrip';
+
+  const root = document.querySelector<HTMLElement>('.format-converter');
+  if (root) {
+    const from = root.dataset.from as 'hex' | 'rgb' | 'rgba' | 'hsl' | 'oklch';
+    const to = root.dataset.to as 'rgb' | 'rgba' | 'hex' | 'hsl' | 'cmyk' | 'multi';
+
+    const preview = document.getElementById('fc-preview') as HTMLDivElement | null;
+    const errorEl = document.getElementById('fc-error') as HTMLParagraphElement | null;
+    const hexInput = document.getElementById('fc-hex-input') as HTMLInputElement | null;
+    const nativePicker = document.getElementById('fc-native-picker') as HTMLInputElement | null;
+    const channelInputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-channel]'));
+    const fullValueEl = document.getElementById('fc-full-value') as HTMLElement | null;
+    const shadesStrip = document.getElementById('fc-shades') as HTMLElement | null;
+
+    const channelRanges: Record<string, { min: number; max: number }[]> = {
+      rgb: [
+        { min: 0, max: 255 },
+        { min: 0, max: 255 },
+        { min: 0, max: 255 },
+      ],
+      rgba: [
+        { min: 0, max: 255 },
+        { min: 0, max: 255 },
+        { min: 0, max: 255 },
+        { min: 0, max: 1 },
+      ],
+      hsl: [
+        { min: 0, max: 360 },
+        { min: 0, max: 100 },
+        { min: 0, max: 100 },
+      ],
+      oklch: [
+        { min: 0, max: 100 },
+        { min: 0, max: 0.4 },
+        { min: 0, max: 360 },
+      ],
+    };
+
+    const errorMessages: Record<string, string> = {
+      hex: 'Enter a valid HEX color like #FF5733, #FF573380, or F53.',
+      rgb: 'Enter R, G, and B values between 0 and 255.',
+      rgba: 'Enter R, G, and B values between 0 and 255, and A between 0 and 1.',
+      hsl: 'Enter H between 0 and 360, and S and L between 0 and 100.',
+      oklch: 'Enter L between 0 and 100, C between 0 and 0.4, and H between 0 and 360.',
+    };
+
+    function showError(message: string) {
+      if (!errorEl) return;
+      errorEl.textContent = message;
+      errorEl.classList.remove('hidden');
+    }
+
+    function clearError() {
+      if (!errorEl) return;
+      errorEl.textContent = '';
+      errorEl.classList.add('hidden');
+    }
+
+    function setOutputChannel(key: string, value: string) {
+      const el = root?.querySelector<HTMLElement>(`[data-output-channel="${key}"]`);
+      if (el) el.textContent = value;
+    }
+
+    function setTextById(id: string, value: string) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    let currentAlpha = 1;
+
+    function updateOutputs(rgb: RGB, alpha = 1) {
+      currentAlpha = alpha;
+      const formats = formatColorCodes(rgb.r, rgb.g, rgb.b);
+      const rgba = formatRgba(rgb.r, rgb.g, rgb.b, alpha);
+      if (preview) preview.style.backgroundColor = rgba;
+      if (nativePicker) nativePicker.value = formats.hex;
+      if (shadesStrip) {
+        renderSwatchStrip(shadesStrip, {
+          colors: getShadesAndTints(rgb.r, rgb.g, rgb.b),
+          selectedHex: formats.hex,
+        });
+      }
+
+      if (to === 'rgb') {
+        setOutputChannel('r', String(rgb.r));
+        setOutputChannel('g', String(rgb.g));
+        setOutputChannel('b', String(rgb.b));
+        if (fullValueEl) fullValueEl.textContent = formats.rgb;
+      } else if (to === 'rgba') {
+        setOutputChannel('r', String(rgb.r));
+        setOutputChannel('g', String(rgb.g));
+        setOutputChannel('b', String(rgb.b));
+        setOutputChannel('a', formatAlpha(alpha));
+        if (fullValueEl) fullValueEl.textContent = rgba;
+      } else if (to === 'hsl') {
+        const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+        setOutputChannel('h', `${hsl.h}°`);
+        setOutputChannel('s', `${hsl.s}%`);
+        setOutputChannel('l', `${hsl.l}%`);
+        if (fullValueEl) fullValueEl.textContent = formats.hsl;
+      } else if (to === 'cmyk') {
+        const cmyk = rgbToCmyk(rgb.r, rgb.g, rgb.b);
+        setOutputChannel('c', `${cmyk.c}%`);
+        setOutputChannel('m', `${cmyk.m}%`);
+        setOutputChannel('y', `${cmyk.y}%`);
+        setOutputChannel('k', `${cmyk.k}%`);
+        if (fullValueEl) fullValueEl.textContent = formats.cmyk;
+      } else if (to === 'hex') {
+        if (fullValueEl) fullValueEl.textContent = rgbaToHex(rgb.r, rgb.g, rgb.b, alpha);
+      } else if (to === 'multi') {
+        setTextById('fc-out-hex', formats.hex);
+        setTextById('fc-out-rgb', formats.rgb);
+        setTextById('fc-out-hsl', formats.hsl);
+      }
+    }
+
+    function handleHexInput() {
+      if (!hexInput) return;
+      const parsed = hexToRgba(hexInput.value);
+      if (!parsed) {
+        showError(errorMessages.hex);
+        hexInput.classList.add('border-error');
+        return;
+      }
+      clearError();
+      hexInput.classList.remove('border-error');
+      updateOutputs(parsed, parsed.a);
+    }
+
+    function handleChannelInput() {
+      const ranges = channelRanges[from];
+      if (!ranges) return;
+      const values: number[] = [];
+      let invalid = false;
+
+      channelInputs.forEach((input, index) => {
+        const value = input.value.trim() === '' ? Number.NaN : Number(input.value);
+        const range = ranges[index];
+        const isInvalid = !Number.isFinite(value) || !range || value < range.min || value > range.max;
+        input.classList.toggle('border-error', isInvalid);
+        if (isInvalid) invalid = true;
+        values.push(value);
+      });
+
+      if (invalid) {
+        showError(errorMessages[from]);
+        return;
+      }
+
+      clearError();
+      let rgb: RGB;
+      let alpha = 1;
+      if (from === 'rgb') {
+        rgb = { r: Math.round(values[0]), g: Math.round(values[1]), b: Math.round(values[2]) };
+      } else if (from === 'rgba') {
+        rgb = { r: Math.round(values[0]), g: Math.round(values[1]), b: Math.round(values[2]) };
+        alpha = values[3];
+      } else if (from === 'hsl') {
+        rgb = hslToRgb(values[0], values[1], values[2]);
+      } else {
+        rgb = oklchToRgb(values[0], values[1], values[2]);
+      }
+      updateOutputs(rgb, alpha);
+    }
+
+    hexInput?.addEventListener('input', handleHexInput);
+
+    nativePicker?.addEventListener('input', () => {
+      if (!hexInput) return;
+      const parsed = hexToRgba(nativePicker.value);
+      if (!parsed) return;
+      hexInput.value = rgbaToHex(parsed.r, parsed.g, parsed.b, currentAlpha);
+      clearError();
+      hexInput.classList.remove('border-error');
+      updateOutputs(parsed, currentAlpha);
+    });
+
+    channelInputs.forEach((input) => input.addEventListener('input', handleChannelInput));
+
+    if (from === 'hex') {
+      handleHexInput();
+    } else {
+      handleChannelInput();
+    }
+
+    async function copyText(text: string, button: HTMLButtonElement) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = button.textContent;
+        button.textContent = 'Copied';
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1200);
+      } catch {
+        // ignore clipboard errors
+      }
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('.fc-copy-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const targetId = button.dataset.copyTarget || '';
+        const target = targetId ? document.getElementById(targetId) : null;
+        const text = target?.textContent?.trim() || '';
+        if (text && text !== '—') {
+          void copyText(text, button);
+        }
+      });
+    });
+  }
+</script>

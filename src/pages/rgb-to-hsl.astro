@@ -1,0 +1,41 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'To convert RGB to HSL, divide each 0–255 channel by 255 to get values between 0 and 1, then find the maximum (M) and minimum (m). Lightness is (M + m) / 2. If M equals m, the color is gray with 0% saturation; otherwise Saturation scales the spread (M − m) relative to Lightness, and Hue maps the dominant channel onto 0°–360°.',
+  'Worked example: Take rgb(0, 112, 243). Normalized values are (0, 0.439, 0.953). Lightness is (0.953 + 0) / 2 ≈ 48%. Since the range is large around mid-lightness, Saturation is 100%, and Blue is dominant shifted slightly toward Green, giving hsl(212, 100%, 48%).',
+];
+
+const faqs = [
+  {
+    question: 'Can I edit individual R, G, and B channels?',
+    answer: 'Yes. Use the three numeric inputs below the main field to step Red, Green, or Blue up and down and watch the HSL angle update live.',
+  },
+  {
+    question: 'What do the three numbers in hsl(212, 100%, 48%) mean?',
+    answer: '212 is the Hue angle in degrees (0° red, 120° green, 240° blue), 100% is full Saturation, and 48% is medium Lightness.',
+  },
+  {
+    question: 'Is HSL supported in all modern browsers?',
+    answer: 'Yes. Both classic hsl(h, s%, l%) and modern space-separated hsl(h s% l% / alpha) syntax are supported across all major browsers.',
+  },
+  {
+    question: 'Why might two different RGB values round to the same integer HSL?',
+    answer: 'Integer HSL has 360 × 101 × 101 steps, which is slightly coarser than 16.7 million RGB combinations, so nearby RGB values can round to the same integer HSL.',
+  },
+];
+---
+
+<ToolLayout
+  title="RGB to HSL Converter — The Color Picker"
+  description="Convert RGB channels into HSL (Hue, Saturation, Lightness) with live channel sliders, native color picker sync, and one-click copy."
+  h1="RGB to HSL"
+  subtitle="Convert RGB values to HSL values in real time."
+  centeredHero
+  slug="rgb-to-hsl"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="rgb" to="hsl" initialChannels={[255, 87, 51]} />
+</ToolLayout>

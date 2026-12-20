@@ -1,0 +1,41 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'HEX to HSL conversion first decodes the HEX pairs into normalized RGB fractions (0 to 1). Lightness (L) is the average of the highest and lowest channel, Saturation (S) measures how far apart those channels are, and Hue (H) locates the dominant color angle on a 360° wheel.',
+  'Worked example: For #FFFFFF, Red, Green, and Blue are all 255 (1.0). The maximum and minimum are both 1.0, so the average Lightness is 100%, the difference is 0 (making Saturation 0%), and Hue defaults to 0°, giving hsl(0, 0%, 100%).',
+];
+
+const faqs = [
+  {
+    question: 'Why is HSL easier to tweak than HEX?',
+    answer: 'HSL separates Hue (color family), Saturation (vividness), and Lightness (brightness), so you can make a button darker on hover simply by lowering L.',
+  },
+  {
+    question: 'Why does #FFFFFF or #000000 show Hue 0°?',
+    answer: 'Pure white, black, and neutral grays have zero saturation, meaning they sit on the center axis of the color cylinder where hue angle has no visible effect.',
+  },
+  {
+    question: 'Are 3-digit HEX codes supported here?',
+    answer: 'Yes. Shorthand codes like #0F8 are expanded to #00FF88 before computing Hue, Saturation, and Lightness.',
+  },
+  {
+    question: 'How does HSL differ from HSV/HSB?',
+    answer: 'In HSL, 100% Lightness is always pure white regardless of saturation. In HSV/HSB, 100% Value with 100% Saturation gives the purest vivid hue.',
+  },
+];
+---
+
+<ToolLayout
+  title="HEX to HSL Converter — The Color Picker"
+  description="Translate HEX color codes into Hue, Saturation, and Lightness (HSL) values. Ideal for building CSS themes, hover states, and color scales."
+  h1="HEX to HSL"
+  subtitle="Convert HEX color codes to HSL values in real time."
+  centeredHero
+  slug="hex-to-hsl"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="hex" to="hsl" initialValue="#FF5733" />
+</ToolLayout>

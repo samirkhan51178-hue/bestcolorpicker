@@ -1,0 +1,41 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'HEX represents additive screen light (Red, Green, Blue), whereas CMYK represents subtractive print ink (Cyan, Magenta, Yellow, Key/Black). First convert HEX to 0–1 RGB fractions; Black (K) is 1 minus the brightest RGB channel, and Cyan, Magenta, and Yellow are calculated from the remaining ink needed after subtracting K.',
+  'Worked example: For #FF5733, RGB is (255, 87, 51) or (1.0, 0.341, 0.2). The brightest channel is 1.0, so K = 1 − 1.0 = 0%. Cyan is (1 − 1.0) = 0%, Magenta is (1 − 0.341) ≈ 66%, and Yellow is (1 − 0.2) = 80%, giving cmyk(0%, 66%, 80%, 0%).',
+];
+
+const faqs = [
+  {
+    question: 'Why do bright neon HEX colors look duller when printed in CMYK?',
+    answer: 'Screens emit light and can display vibrant RGB colors (like #00FF88) that fall outside the physical ink gamut of standard CMYK printers.',
+  },
+  {
+    question: 'What does the K stand for in CMYK?',
+    answer: 'K stands for Key (black ink), which is added separately to produce deep shadows and crisp text without mixing heavy layers of cyan, magenta, and yellow.',
+  },
+  {
+    question: 'What CMYK value does pure black #000000 produce?',
+    answer: 'Pure black #000000 converts to cmyk(0%, 0%, 0%, 100%) — 100% Key black ink and 0% of the other three inks.',
+  },
+  {
+    question: 'Is this mathematical conversion enough for professional offset printing?',
+    answer: 'This tool gives an accurate sRGB-to-CMYK baseline. For commercial press runs, always confirm final swatches against your printer’s ICC profile (such as Coated FOGRA39 or SWOP).',
+  },
+];
+---
+
+<ToolLayout
+  title="HEX to CMYK Converter — The Color Picker"
+  description="Convert web HEX codes to print-ready CMYK percentages instantly. Includes formula breakdown, live preview swatch, and all color formats."
+  h1="HEX to CMYK"
+  subtitle="Convert HEX color codes to CMYK percentages in real time."
+  centeredHero
+  slug="hex-to-cmyk"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="hex" to="cmyk" initialValue="#FF5733" />
+</ToolLayout>

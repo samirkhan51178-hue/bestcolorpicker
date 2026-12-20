@@ -1,0 +1,41 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FormatConverter from '../components/FormatConverter.astro';
+
+const paragraphs = [
+  'HEX to RGBA conversion keeps the same three RGB channel pairs and adds a fourth alpha channel between 0 and 1. Six-digit HEX codes default to alpha 1, while 8-digit codes use the final pair as transparency, where 00 is fully transparent and FF is fully opaque.',
+  'Worked example: #FF5733 splits into FF (255), 57 (87), and 33 (51) with default alpha 1, resulting in rgba(255, 87, 51, 1). For #FF573380, the trailing 80 is 128 ÷ 255 ≈ 0.502, giving rgba(255, 87, 51, 0.502).',
+];
+
+const faqs = [
+  {
+    question: 'Does HEX to RGBA support 3-digit and 8-digit HEX codes?',
+    answer: 'Yes. Shorthand 3- and 4-digit codes expand first, and 6- or 8-digit codes are accepted with or without the leading # symbol.',
+  },
+  {
+    question: 'Why does RGBA have four numbers instead of three?',
+    answer: 'The first three values are Red, Green, and Blue from 0 to 255. The fourth value is alpha transparency from 0 (fully transparent) to 1 (fully opaque).',
+  },
+  {
+    question: 'How do I convert 8-digit HEX transparency to alpha?',
+    answer: 'Convert the final two HEX digits to decimal and divide by 255. For example, 80 is 128 in decimal, and 128 ÷ 255 ≈ 0.502.',
+  },
+  {
+    question: 'Is rgba() supported in CSS?',
+    answer: 'Yes. rgba(255, 87, 51, 0.5) is supported in every modern browser and is useful for overlays, shadows, borders, and translucent backgrounds.',
+  },
+];
+---
+
+<ToolLayout
+  title="HEX to RGBA Converter — The Color Picker"
+  description="Convert HEX color codes to RGBA values with transparency in real time. Supports 3-, 6-, and 8-digit HEX with live preview and instant copy."
+  h1="HEX to RGBA"
+  subtitle="Convert HEX color codes to RGBA values with transparency in real time."
+  centeredHero
+  slug="hex-to-rgba"
+  intro={paragraphs}
+  faqs={faqs}
+>
+  <FormatConverter from="hex" to="rgba" initialValue="#FF5733" />
+</ToolLayout>

@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+
+<ToolLayout
+  title="Privacy Policy — The Color Picker"
+  description="Read the Privacy Policy for The Color Picker (thecolorpicker.com). Images are processed locally in your browser."
+  h1="Privacy Policy"
+  eyebrow="COMPANY · LEGAL"
+  slug="privacy"
+  intro={[
+    'Your privacy matters to us. Images you upload, paste, or load into The Color Picker are processed locally in your browser via the HTML5 Canvas API and are never uploaded to our servers.',
+    'Saved color palettes and theme preferences (light or dark mode) are stored only in your browser localStorage.',
+  ]}
+  faqs={[]}
+>
+  <div class="space-y-3 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 text-sm leading-6 text-body">
+    <p>
+      We may use standard web analytics and third-party advertising partners (such as Google AdSense) in the future to keep this service free. Any third-party cookies or ad personalization settings can be managed through your browser or Google Ad Settings.
+    </p>
+    <p>
+      If you have questions about this policy, contact <a href="mailto:hello@thecolorpicker.com" class="font-mono text-link hover:underline">hello@thecolorpicker.com</a>.
+    </p>
+  </div>
+</ToolLayout>
