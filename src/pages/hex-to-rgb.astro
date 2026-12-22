@@ -2,40 +2,118 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FormatConverter from '../components/FormatConverter.astro';
 
+const pageTitle = 'HEX to RGB Converter — Convert HEX Color Codes to RGB Online';
+const pageDescription =
+  'Free online HEX to RGB converter. Convert 3-digit, 6-digit, and 8-digit HEX color codes to RGB values instantly with live preview, formula, and copyable CSS.';
+const canonicalUrl = 'https://thecolorpicker.com/hex-to-rgb';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'HEX to RGB Converter',
+  url: canonicalUrl,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+};
+
 const paragraphs = [
-  'A 6-digit HEX code is simply three base-16 pairs packed together: the first two characters represent Red, the middle two represent Green, and the last two represent Blue. To convert HEX to RGB, split the six digits into three pairs and multiply the first digit of each pair by 16, then add the second digit.',
+  'A 6-digit HEX code is simply three base-16 pairs packed together: the first two characters represent Red, the middle two represent Green, and the last two represent Blue. To convert HEX to RGB, split the six digits into three pairs, multiply the first digit of each pair by 16, and add the second digit.',
   'Worked example: Take #FF5733. Splitting it gives FF (Red), 57 (Green), and 33 (Blue). In base-16, F equals 15, so FF is (15 × 16) + 15 = 255; 57 is (5 × 16) + 7 = 87; and 33 is (3 × 16) + 3 = 51. That produces rgb(255, 87, 51).',
 ];
 
 const faqs = [
   {
     question: 'Do I need to include the # symbol when entering a HEX code?',
-    answer: 'No. Our converter accepts HEX codes with or without the leading # sign, and works with both uppercase and lowercase letters.',
+    answer:
+      'No. Our HEX to RGB converter accepts codes with or without the leading # sign, and works with both uppercase and lowercase letters.',
   },
   {
     question: 'How are 3-digit shorthand HEX codes like #F53 converted?',
-    answer: 'Each digit in a 3-character HEX code is doubled before converting to decimal. For example, #F53 expands to #FF5533, which equals rgb(255, 85, 51).',
+    answer:
+      'Each digit in a 3-character HEX code is doubled before converting to decimal. For example, #F53 expands to #FF5533, which equals rgb(255, 85, 51).',
   },
   {
     question: 'Why do developers convert HEX to RGB in CSS?',
-    answer: 'RGB values are useful when you need to manipulate individual red, green, or blue channels in JavaScript, canvas graphics, or apply alpha transparency with rgb(r g b / a).',
+    answer:
+      'RGB values are useful when you need to manipulate individual red, green, or blue channels in JavaScript, HTML5 canvas graphics, or apply alpha transparency with rgb(r g b / a).',
   },
   {
     question: 'What is the valid range for each RGB channel?',
-    answer: 'Each Red, Green, and Blue channel ranges from 0 (no light) to 255 (full intensity), allowing over 16.7 million distinct sRGB colors.',
+    answer:
+      'Each Red, Green, and Blue channel ranges from 0 (no light) to 255 (full intensity), allowing over 16.7 million distinct sRGB colors.',
+  },
+  {
+    question: 'Can I convert 8-digit HEX codes with alpha transparency?',
+    answer:
+      'Yes. If you enter an 8-digit HEX code like #FF573380, the converter decodes the Red, Green, and Blue channels and preserves the alpha channel in the live color preview.',
+  },
+  {
+    question: 'Is this HEX to RGB converter online free and private?',
+    answer:
+      'Yes. This HEX to RGB color converter runs 100% locally in your browser with no signup, no tracking of your inputs, and unlimited conversions.',
   },
 ];
 ---
 
 <ToolLayout
-  title="HEX to RGB Converter — The Color Picker"
-  description="Convert any 3-digit or 6-digit HEX color code to RGB instantly. View live color previews, copy values, and inspect HSL, CMYK, and OKLCH."
-  h1="HEX to RGB"
-  subtitle="Convert HEX color codes to RGB values in real time."
+  title={pageTitle}
+  description={pageDescription}
+  h1="HEX to RGB Converter"
+  subtitle="Convert HEX to RGB color codes online in real time — supports 3-digit, 6-digit, and 8-digit HEX."
   centeredHero
   slug="hex-to-rgb"
+  ogImageAlt="HEX to RGB Converter — convert HEX color codes to RGB online"
   intro={paragraphs}
   faqs={faqs}
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
   <FormatConverter from="hex" to="rgb" initialValue="#FF5733" />
+
+  <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+    <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      About this online HEX to RGB color converter
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+      Our <strong>HEX to RGB converter online</strong> makes it effortless to translate hexadecimal web colors into decimal Red, Green, and Blue channel values. Whether you are a front-end developer styling CSS components, a UI designer migrating tokens from Figma, or a student learning digital color theory, you can <strong>convert HEX to RGB</strong> in milliseconds with zero manual math. Just paste any 3-digit, 6-digit, or 8-digit <strong>HEX to RGB code</strong>—or click <em>Pick</em> to choose a shade visually—and copy the formatted <code class="font-mono text-xs text-ink">rgb(r, g, b)</code> output in one click.
+    </p>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Understanding color HEX to RGB</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Both HEX and RGB represent the exact same additive sRGB color space used by monitors, phones, and web browsers. A <strong>HEX to RGB color</strong> value simply expresses the three 0–255 light intensities in two different number systems: base-16 (hexadecimal, <code class="font-mono text-xs text-ink">00</code>–<code class="font-mono text-xs text-ink">FF</code>) versus base-10 (decimal, <code class="font-mono text-xs text-ink">0</code>–<code class="font-mono text-ink">255</code>). Because every two-digit hexadecimal pair maps cleanly to one byte, <strong>color HEX to RGB</strong> translation is completely lossless—nothing about the shade changes when you switch formats.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Why convert color HEX to RGB?</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          While HEX strings are compact for stylesheets and brand guidelines, developers frequently need a <strong>color converter HEX to RGB</strong> when working with programmatic graphics. HTML5 Canvas, WebGL shaders, SVG filters, and image-processing scripts all operate on separate numeric R, G, and B channels. Using a <strong>HEX to RGB color converter</strong> also makes it easier to adjust opacity in CSS with <code class="font-mono text-xs text-ink">rgb(255 87 51 / 50%)</code>, blend two colors mathematically, or check channel contrast ratios in accessibility audits.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">How HEX to RGB conversion works</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every <strong>HEX to RGB conversion</strong> follows three simple steps. First, strip the optional <code class="font-mono text-xs text-ink">#</code> symbol (and expand 3-digit shorthand like <code class="font-mono text-xs text-ink">#F53</code> to <code class="font-mono text-xs text-ink">#FF5533</code>). Second, split the six characters into three pairs: Red, Green, and Blue. Third, convert each base-16 pair to base-10 using <code class="font-mono text-xs text-ink">(first × 16) + second</code>, where letters A–F equal 10–15. For example, <code class="font-mono text-xs text-ink">#0070F3</code> becomes <code class="font-mono text-xs text-ink">rgb(0, 112, 243)</code>, <code class="font-mono text-xs text-ink">#000000</code> becomes <code class="font-mono text-xs text-ink">rgb(0, 0, 0)</code>, and <code class="font-mono text-xs text-ink">#FFFFFF</code> becomes <code class="font-mono text-xs text-ink">rgb(255, 255, 255)</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Explore shades and related HEX to RGB colors</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Beyond single-value translation, this tool automatically generates a seven-step strip of shades and tints for any <strong>HEX to RGB colors</strong> you enter. Hover over any swatch in the strip to inspect its HEX code and click to copy it straight to your clipboard. Need to go the other direction or target print and perceptual spaces? Jump to our <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a>, or <a href="/hex-to-cmyk" class="text-link hover:underline">HEX to CMYK</a> converters below.
+        </p>
+      </div>
+    </div>
+  </section>
 </ToolLayout>
