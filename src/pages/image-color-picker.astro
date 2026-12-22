@@ -6,10 +6,27 @@ import ColorWorkbench from '../components/ColorWorkbench.astro';
 import HomeSections from '../components/HomeSections.astro';
 import Footer from '../components/Footer.astro';
 
-const pageTitle = 'Image Color Picker: Pick Colors from Any Image | The Color Picker';
+const pageTitle = 'Image Color Picker — Free Online HEX & RGB Color Picker from Image';
 const pageDescription =
-  'Pick color from image files, screenshots, or URLs. Get pixel-exact HEX, RGB, HSL, and OKLCH codes, build palettes, and export to CSS, Tailwind, SVG, or PNG.';
+  'Free online image color picker to upload an image, paste a screenshot, or load a URL. Pick exact HEX, RGB, HSL, and OKLCH color codes and export palettes.';
 const canonicalUrl = 'https://thecolorpicker.com/image-color-picker';
+const ogImageUrl = 'https://thecolorpicker.com/og-image.png';
+const ogImageAlt = 'Image Color Picker — free online HEX and RGB color picker from any image';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Image Color Picker',
+  url: canonicalUrl,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+};
 ---
 
 <Layout title={pageTitle} description={pageDescription}>
@@ -20,9 +37,17 @@ const canonicalUrl = 'https://thecolorpicker.com/image-color-picker';
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="The Color Picker" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
   </Fragment>
 
   <Navbar />

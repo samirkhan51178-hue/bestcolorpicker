@@ -3,7 +3,7 @@ const faqs = [
   {
     question: 'How do I pick a color from an image?',
     answer:
-      'Upload an image file, drag and drop it onto the canvas, paste a screenshot with Ctrl+V, or load an image URL. Move your cursor over the image to inspect pixels with the 11×11 loupe, then click to lock a color and view its HEX, RGB, HSL, and OKLCH codes. You can also use your keyboard arrow keys to nudge the selection one pixel at a time.',
+      'Use this upload image color picker by choosing a file from your device, dragging and dropping it onto the canvas, pasting a screenshot with Ctrl+V, or loading an image URL. Move your cursor over the picture to inspect pixels with the 11×11 loupe, then click to lock a color and view its HEX, RGB, HSL, and OKLCH codes. You can also use your keyboard arrow keys to nudge the selection one pixel at a time.',
   },
   {
     question: 'What is a HEX color code?',
@@ -18,7 +18,7 @@ const faqs = [
   {
     question: 'Which color formats are supported?',
     answer:
-      'The picker displays HEX, RGB, HSL, and OKLCH values for every pixel you select, with one-click copy buttons for each format. If you also need print-ready CMYK values or dedicated format conversions, you can use our Color Converter tools linked below.',
+      'As both a HEX image color picker and an RGB image color picker, the tool displays HEX, RGB, HSL, and OKLCH values for every pixel you select, with one-click copy buttons for each format. If you also need print-ready CMYK values or dedicated format conversions, you can use our Color Converter tools linked below.',
   },
   {
     question: 'What is OKLCH and why use it?',
@@ -38,7 +38,7 @@ const faqs = [
   {
     question: 'Is the tool free to use?',
     answer:
-      'Yes, Image Color Picker and all other color tools on thecolorpicker.com are free to use with no signup or account required. There are no limits on how many images you inspect or palettes you export.',
+      'Yes, this free image color picker and all other color tools on thecolorpicker.com require no signup or account. There are no limits on how many images you inspect or palettes you export.',
   },
 ];
 
@@ -52,6 +52,11 @@ const otherTools = [
     href: '/color-converter',
     title: 'Color Converter',
     description: 'Convert between HEX, RGB, HSL, CMYK, and OKLCH with step-by-step formulas and worked examples.',
+  },
+  {
+    href: '/color-codes',
+    title: 'Color Codes',
+    description: 'Browse curated named palettes with ready-to-copy HEX, RGB, and HSL values.',
   },
 ];
 
@@ -78,7 +83,7 @@ const faqSchema = {
       How to use the image color picker
     </h2>
     <p class="mt-3 max-w-3xl text-sm leading-6 text-body md:text-base md:leading-7">
-      An image color picker is a browser tool that reads the exact red, green, and blue values of any pixel inside a picture and translates them into ready-to-use color codes. Designers use it to sample brand tones from logos and mood boards, developers rely on it to match UI colors from mockups or screenshots, and creators use it to build cohesive palettes from photography. You can upload a file, drag and drop an image, paste from your clipboard, or load an image URL. Your image is processed locally inside your browser using HTML5 Canvas and is never uploaded to a server, keeping your work fast and private.
+      An image color picker is a browser tool that reads the exact red, green, and blue values of any pixel inside a picture and translates them into ready-to-use color codes. Designers use our online image color picker to sample brand tones from logos and mood boards, developers rely on it to match UI colors from mockups or screenshots, and creators use it to build cohesive palettes from photography. You can upload a file, drag and drop an image, paste from your clipboard, or load an image URL. Your image is processed locally inside your browser using HTML5 Canvas and is never uploaded to a server, keeping your work fast and private.
     </p>
 
     <div class="mt-8 grid gap-4 md:grid-cols-3">
@@ -107,7 +112,49 @@ const faqSchema = {
   </div>
 </section>
 
-<!-- b. Other free color tools -->
+<!-- b. About Image Color Picker (SEO Guide) -->
+<section class="border-t border-hairline bg-canvas">
+  <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
+    <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
+      About our free online image color picker
+    </h2>
+    <p class="mt-3 max-w-3xl text-sm leading-6 text-body md:text-base md:leading-7">
+      Whether you are matching a client logo, inspecting a UI screenshot, or pulling inspiration from a photograph, this free image color picker gives you pixel-level precision without installing desktop software. Everything runs in your browser as a fast image color picker online, with zero signups, watermarks, or usage limits.
+    </p>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+        <h3 class="text-base font-semibold text-ink">Upload image color picker with total privacy</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Unlike cloud tools that transmit your files to remote servers, our upload image color picker decodes PNG, JPEG, WebP, GIF, and SVG files directly in local browser memory. You can drag and drop artwork from your desktop, paste a screenshot straight from your clipboard with Ctrl+V, or load a public image URL. Because nothing leaves your device, you can safely sample unreleased brand assets, client mockups, and private screenshots.
+        </p>
+      </div>
+
+      <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+        <h3 class="text-base font-semibold text-ink">11×11 loupe and 1-pixel keyboard precision</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Fine details like thin borders, gradients, and anti-aliased typography can be hard to target with a standard cursor. As you move across the canvas, a magnified 11×11 pixel loupe highlights the exact pixel under your pointer. Click anywhere to lock a sample, then use the keyboard arrow keys to nudge your selection one pixel at a time until you capture the exact shade you need.
+        </p>
+      </div>
+
+      <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+        <h3 class="text-base font-semibold text-ink">HEX image color picker &amp; RGB image color picker</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every click updates four developer-ready color formats at once. Use it as a HEX image color picker to copy clean 6-digit codes like <code class="font-mono text-xs text-ink">#FF5733</code> for stylesheets and design systems, or as an RGB image color picker when you need exact 0–255 Red, Green, and Blue channel values for canvas rendering, shaders, or photo editing. You also get HSL for intuitive lightness tweaks and perceptually uniform OKLCH for modern CSS themes.
+        </p>
+      </div>
+
+      <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+        <h3 class="text-base font-semibold text-ink">Dominant palette extraction and exports</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Building a full color scheme takes seconds. Enable Auto-add to collect every pixel you click into your palette strip, or click Extract to pull five dominant colors from the loaded image automatically. You can remove individual swatches, clear the full palette with Delete, and export your finished palette as CSS custom properties, Tailwind v4 <code class="font-mono text-xs text-ink">@theme</code> tokens, a scalable SVG, or a shareable PNG swatch card.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- c. Other free color tools -->
 <section class="border-t border-hairline bg-canvas">
   <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
     <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
@@ -127,7 +174,7 @@ const faqSchema = {
   </div>
 </section>
 
-<!-- c. FAQ Accordion -->
+<!-- d. FAQ Accordion -->
 <section class="border-t border-hairline bg-canvas">
   <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
     <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
