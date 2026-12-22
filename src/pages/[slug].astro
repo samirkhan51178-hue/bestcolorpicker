@@ -1,11 +1,11 @@
 ---
-import ToolLayout from '../../layouts/ToolLayout.astro';
-import { COLOR_CODE_PAGES, type ColorCodePage } from '../../data/colorCodes';
-import { hexToRgb, rgbToHsl } from '../../lib/color';
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { COLOR_CODE_PAGES, type ColorCodePage } from '../data/colorCodes';
+import { hexToRgb, rgbToHsl } from '../lib/color';
 
 export function getStaticPaths() {
   return COLOR_CODE_PAGES.map((page) => ({
-    params: { slug: page.slug },
+    params: { slug: `${page.slug}-color-codes` },
     props: { page },
   }));
 }
@@ -33,7 +33,7 @@ const badges = [`${page.colors.length} colors`, page.badge, 'One-click copy'];
   subtitle={page.subtitle}
   badges={badges}
   centeredHero
-  slug={`color-codes/${page.slug}`}
+  slug={`${page.slug}-color-codes`}
   breadcrumb={[
     { label: 'Color Codes', href: '/color-codes' },
     { label: crumbLabel },
@@ -185,7 +185,7 @@ const badges = [`${page.colors.length} colors`, page.badge, 'One-click copy'];
 </style>
 
 <script>
-  import { hexToRgb, rgbToHsl } from '../../lib/color';
+  import { hexToRgb, rgbToHsl } from '../lib/color';
 
   const tiles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-color-tile]'));
   const preview = document.getElementById('selected-preview');
