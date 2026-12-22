@@ -2,6 +2,26 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FormatConverter from '../components/FormatConverter.astro';
 
+const pageTitle = 'RGBA to HEX Converter — Convert RGBA Colors to 6- & 8-Digit HEX';
+const pageDescription =
+  'Free online RGBA to HEX converter. Convert Red, Green, Blue, and Alpha values into 6-digit or 8-digit HEX color codes instantly with live preview and CSS copy.';
+const canonicalUrl = 'https://thecolorpicker.com/rgba-to-hex';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'RGBA to HEX Converter',
+  url: canonicalUrl,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+};
+
 const paragraphs = [
   'RGBA to HEX converts 0–255 Red, Green, and Blue channels into two-digit hexadecimal pairs, then maps alpha to an optional final pair. When alpha is 1, the result is a compact six-digit code like #FF5733. When alpha is below 1, the result is an eight-digit code like #FF573380.',
   'Worked example: rgba(255, 87, 51, 1) becomes #FF5733 because FF = 255, 57 = 87, and 33 = 51. For rgba(255, 87, 51, 0.5), alpha 0.5 × 255 = 128, which is 80 in hexadecimal, producing #FF573380.',
@@ -10,32 +30,90 @@ const paragraphs = [
 const faqs = [
   {
     question: 'Does RGBA to HEX include the alpha channel in the output?',
-    answer: 'Yes. Fully opaque colors use six-digit #RRGGBB, while colors with alpha below 1 output eight-digit #RRGGBBAA so transparency is preserved.',
+    answer:
+      'Yes. When alpha is below 1, the converter outputs an 8-digit #RRGGBBAA code so transparency is preserved. When alpha is 1, it outputs a clean 6-digit #RRGGBB code.',
+  },
+  {
+    question: 'How do I get RGBA to HEX without opacity (6-digit HEX)?',
+    answer:
+      'Set the A (alpha) input to 1 to output a standard 6-digit HEX code without opacity, or copy the first six characters after # from any 8-digit output.',
   },
   {
     question: 'What ranges are valid for RGBA inputs?',
-    answer: 'Red, Green, and Blue range from 0 to 255. Alpha ranges from 0 (fully transparent) to 1 (fully opaque), with decimals such as 0.5 allowed.',
+    answer:
+      'Red, Green, and Blue range from 0 to 255. Alpha ranges from 0 (fully transparent) to 1 (fully opaque), with decimals such as 0.5 or 0.75 allowed.',
   },
   {
     question: 'Why does alpha become two HEX characters?',
-    answer: 'Alpha is multiplied by 255 and rounded to the nearest integer, then converted to two base-16 digits. For example, alpha 0.5 becomes 128, which is 80 in HEX.',
+    answer:
+      'Alpha is multiplied by 255 and rounded to the nearest integer, then converted to two base-16 digits. For example, alpha 0.5 becomes 128, which is 80 in HEX.',
   },
   {
     question: 'Are eight-digit HEX codes supported in CSS?',
-    answer: 'Yes. Modern browsers support #RRGGBBAA in CSS colors, alongside rgba() and space-separated rgb(r g b / a) syntax.',
+    answer:
+      'Yes. Every modern browser supports #RRGGBBAA in CSS stylesheets, alongside rgba() and space-separated rgb(r g b / a) syntax.',
+  },
+  {
+    question: 'Is this RGBA to HEX color converter free and private?',
+    answer:
+      'Yes. All calculations run locally in your browser with no server uploads, no signup, and unlimited conversions.',
   },
 ];
 ---
 
 <ToolLayout
-  title="RGBA to HEX Converter — The Color Picker"
-  description="Convert RGBA colors and alpha transparency to HEX codes in real time. Edit R, G, B, and A channels with live preview and instant copy."
-  h1="RGBA to HEX"
-  subtitle="Convert RGBA values with transparency to HEX color codes in real time."
+  title={pageTitle}
+  description={pageDescription}
+  h1="RGBA to HEX Converter"
+  subtitle="Convert RGBA values with transparency into 6-digit or 8-digit HEX color codes in real time."
   centeredHero
   slug="rgba-to-hex"
+  ogImageAlt="RGBA to HEX Converter — convert RGBA colors to 6-digit and 8-digit HEX online"
   intro={paragraphs}
   faqs={faqs}
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
   <FormatConverter from="rgba" to="hex" initialChannels={[255, 87, 51, 1]} />
+
+  <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+    <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      About this online RGBA to HEX color converter
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+      Our <strong>RGBA to HEX converter</strong> lets you <strong>convert RGBA to HEX</strong> instantly—whether you need a transparent 8-digit <code class="font-mono text-xs text-ink">#RRGGBBAA</code> value or a standard <strong>RGBA to HEX 6-digit</strong> string. Enter Red, Green, Blue, and Alpha values into the channel fields above, inspect the live color preview, and copy your <strong>RGBA to HEX code</strong> in one click. Everything runs locally in your browser so you can <strong>change RGBA to HEX</strong> quickly for CSS, Figma, SVG, and design systems.
+    </p>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">6-digit vs. 8-digit RGBA to HEX color</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          When Alpha (<code class="font-mono text-xs text-ink">A</code>) is set to <code class="font-mono text-xs text-ink">1</code>, our <strong>RGBA to HEX color converter</strong> outputs a compact 6-digit code like <code class="font-mono text-xs text-ink">#FF5733</code>—ideal when you want <strong>RGBA to HEX without opacity</strong>. When Alpha is less than <code class="font-mono text-xs text-ink">1</code>, the tool appends two extra hexadecimal digits for transparency, producing an 8-digit <strong>RGBA to HEX color</strong> such as <code class="font-mono text-xs text-ink">#FF573380</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Why use a color converter RGBA to HEX?</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Browser DevTools, CSS animations, and JavaScript canvas APIs frequently output <code class="font-mono text-xs text-ink">rgba(r, g, b, a)</code> strings, while design tokens, JSON theme files, and SVG attributes prefer compact hex notation. Using a dedicated <strong>color code converter RGBA to HEX</strong> eliminates manual base-16 arithmetic and prevents rounding mistakes. A fast <strong>color converter RGBA to HEX</strong> is also handy when standardizing opaque and semi-transparent palette tokens across a codebase.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">How RGBA to HEX math works</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          To <strong>convert RGBA to HEX</strong> by hand, divide each 0–255 RGB channel by 16: the integer quotient gives the first hex digit, and the remainder gives the second (using A–F for 10–15). Next, multiply Alpha (<code class="font-mono text-xs text-ink">0</code>–<code class="font-mono text-xs text-ink">1</code>) by <code class="font-mono text-xs text-ink">255</code>, round to the nearest whole number, and convert that byte to two hex characters. Common alpha values include <code class="font-mono text-xs text-ink">0.25</code> → <code class="font-mono text-xs text-ink">40</code>, <code class="font-mono text-xs text-ink">0.5</code> → <code class="font-mono text-xs text-ink">80</code>, <code class="font-mono text-xs text-ink">0.75</code> → <code class="font-mono text-xs text-ink">BF</code>, and <code class="font-mono text-xs text-ink">1</code> → omitted for a clean 6-digit code. For example, <code class="font-mono text-xs text-ink">rgba(0, 112, 243, 0.5)</code> maps 0 to <code class="font-mono text-xs text-ink">00</code>, 112 to <code class="font-mono text-xs text-ink">70</code>, 243 to <code class="font-mono text-xs text-ink">F3</code>, and 0.5 to <code class="font-mono text-xs text-ink">80</code>, yielding <code class="font-mono text-xs text-ink">#0070F380</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Explore shades and related converters</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every time you update R, G, B, or A in this <strong>RGBA to HEX</strong> tool, a seven-step strip of lighter tints and darker shades updates automatically underneath. Hover over any swatch to view its HEX code and click to copy it. Need the reverse direction or another color model? Try our <a href="/hex-to-rgba" class="text-link hover:underline">HEX to RGBA</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, or <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a> converters below.
+        </p>
+      </div>
+    </div>
+  </section>
 </ToolLayout>
