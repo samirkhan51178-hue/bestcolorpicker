@@ -2,6 +2,26 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FormatConverter from '../components/FormatConverter.astro';
 
+const pageTitle = 'RGB to HSL Converter — Convert RGB Colors to HSL Online';
+const pageDescription =
+  'Free online RGB to HSL converter. Convert 0–255 Red, Green, and Blue channel values into Hue, Saturation, and Lightness (HSL) with live preview and CSS copy.';
+const canonicalUrl = 'https://thecolorpicker.com/rgb-to-hsl';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'RGB to HSL Converter',
+  url: canonicalUrl,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+};
+
 const paragraphs = [
   'To convert RGB to HSL, divide each 0–255 channel by 255 to get values between 0 and 1, then find the maximum (M) and minimum (m). Lightness is (M + m) / 2. If M equals m, the color is gray with 0% saturation; otherwise Saturation scales the spread (M − m) relative to Lightness, and Hue maps the dominant channel onto 0°–360°.',
   'Worked example: Take rgb(0, 112, 243). Normalized values are (0, 0.439, 0.953). Lightness is (0.953 + 0) / 2 ≈ 48%. Since the range is large around mid-lightness, Saturation is 100%, and Blue is dominant shifted slightly toward Green, giving hsl(212, 100%, 48%).',
@@ -10,32 +30,90 @@ const paragraphs = [
 const faqs = [
   {
     question: 'Can I edit individual R, G, and B channels?',
-    answer: 'Yes. Use the three numeric inputs below the main field to step Red, Green, or Blue up and down and watch the HSL angle update live.',
+    answer:
+      'Yes. Use the three numeric inputs for R, G, and B (0–255) to step Red, Green, or Blue up and down and watch the HSL angle, saturation, and lightness update live.',
   },
   {
     question: 'What do the three numbers in hsl(212, 100%, 48%) mean?',
-    answer: '212 is the Hue angle in degrees (0° red, 120° green, 240° blue), 100% is full Saturation, and 48% is medium Lightness.',
+    answer:
+      '212 is the Hue angle in degrees (0° red, 120° green, 240° blue), 100% is full Saturation, and 48% is medium Lightness.',
   },
   {
     question: 'Is HSL supported in all modern browsers?',
-    answer: 'Yes. Both classic hsl(h, s%, l%) and modern space-separated hsl(h s% l% / alpha) syntax are supported across all major browsers.',
+    answer:
+      'Yes. Both classic hsl(h, s%, l%) and modern space-separated hsl(h s% l% / alpha) syntax are supported across all major browsers.',
   },
   {
     question: 'Why might two different RGB values round to the same integer HSL?',
-    answer: 'Integer HSL has 360 × 101 × 101 steps, which is slightly coarser than 16.7 million RGB combinations, so nearby RGB values can round to the same integer HSL.',
+    answer:
+      'Integer HSL has 360 × 101 × 101 steps, which is slightly coarser than 16.7 million RGB combinations, so nearby RGB values can round to the same integer HSL.',
+  },
+  {
+    question: 'What happens when R, G, and B are all equal?',
+    answer:
+      'When Red, Green, and Blue have the same value (for example 128, 128, 128), the color is a neutral gray with 0% Saturation and Hue 0°.',
+  },
+  {
+    question: 'Is this RGB to HSL converter online free and private?',
+    answer:
+      'Yes. All color calculations run locally inside your browser with no server uploads, no signup, and unlimited conversions.',
   },
 ];
 ---
 
 <ToolLayout
-  title="RGB to HSL Converter — The Color Picker"
-  description="Convert RGB channels into HSL (Hue, Saturation, Lightness) with live channel sliders, native color picker sync, and one-click copy."
-  h1="RGB to HSL"
-  subtitle="Convert RGB values to HSL values in real time."
+  title={pageTitle}
+  description={pageDescription}
+  h1="RGB to HSL Converter"
+  subtitle="Convert RGB channel values to HSL (Hue, Saturation, Lightness) online in real time."
   centeredHero
   slug="rgb-to-hsl"
+  ogImageAlt="RGB to HSL Converter — convert RGB colors to HSL online"
   intro={paragraphs}
   faqs={faqs}
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
   <FormatConverter from="rgb" to="hsl" initialChannels={[255, 87, 51]} />
+
+  <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+    <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      About this online RGB to HSL color converter
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+      Our <strong>RGB to HSL converter online</strong> translates 0–255 Red, Green, and Blue channel values into intuitive Hue, Saturation, and Lightness coordinates in real time. Whether you are fine-tuning a UI palette from an image sample, building CSS design tokens, or adjusting brightness programmatically, you can <strong>convert RGB to HSL</strong> instantly without manual formulas. Enter your R, G, and B numbers above, inspect the live preview, and copy the ready-to-use <strong>RGB to HSL code</strong> (<code class="font-mono text-xs text-ink">hsl(h, s%, l%)</code>) in one click.
+    </p>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Understanding RGB to HSL color</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          RGB is an additive hardware model that mixes Red, Green, and Blue light, whereas an <strong>RGB to HSL color</strong> arranges the same sRGB gamut on a human-friendly cylinder: Hue (<code class="font-mono text-xs text-ink">0°</code>–<code class="font-mono text-xs text-ink">360°</code>) selects the base pigment on the wheel, Saturation (<code class="font-mono text-xs text-ink">0%</code>–<code class="font-mono text-xs text-ink">100%</code>) controls vividness, and Lightness (<code class="font-mono text-xs text-ink">0%</code>–<code class="font-mono text-xs text-ink">100%</code>) controls brightness from black to white. Using an <strong>RGB to HSL converter</strong> makes it much easier to reason about contrast, tints, and shades than editing raw RGB integers.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Why convert RGB to HSL in CSS and UI design?</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          When you sample a pixel from a screenshot or receive RGB values from a design spec, darkening or lightening that color in RGB requires changing all three channels proportionally. Once you <strong>convert RGB to HSL</strong>, creating a hover state, active border, or subtle background surface takes a single Lightness adjustment while keeping Hue and Saturation intact. Front-end teams also rely on <strong>RGB to HSL</strong> values inside CSS custom properties to generate consistent light and dark themes from a single brand hue.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">How RGB to HSL conversion works</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every <strong>RGB to HSL conversion</strong> starts by normalizing R, G, and B from <code class="font-mono text-xs text-ink">0–255</code> to <code class="font-mono text-xs text-ink">0–1</code>. Find <code class="font-mono text-xs text-ink">max</code> and <code class="font-mono text-xs text-ink">min</code> among the three channels, and compute <code class="font-mono text-xs text-ink">delta = max - min</code>. Lightness is the midpoint <code class="font-mono text-xs text-ink">(max + min) / 2</code>. If <code class="font-mono text-xs text-ink">delta === 0</code>, the color is achromatic gray (<code class="font-mono text-xs text-ink">H = 0°</code>, <code class="font-mono text-xs text-ink">S = 0%</code>). Otherwise, Saturation is <code class="font-mono text-xs text-ink">delta / (1 - |2L - 1|)</code>, and Hue is calculated from the dominant channel’s 60° sector. For example, <code class="font-mono text-xs text-ink">rgb(255, 87, 51)</code> converts to <code class="font-mono text-xs text-ink">hsl(11, 100%, 60%)</code>, and <code class="font-mono text-xs text-ink">rgb(16, 185, 129)</code> converts to <code class="font-mono text-xs text-ink">hsl(160, 84%, 39%)</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Shades, tints, and related converters</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every time you edit R, G, or B in this <strong>RGB to HSL converter</strong>, a seven-step strip of lighter tints and darker shades updates automatically underneath the preview. Hover over any swatch to reveal its HEX code and click to copy it. Need the reverse calculation or another format? Jump to our <a href="/hsl-to-rgb" class="text-link hover:underline">HSL to RGB</a>, <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, or <a href="/rgb-to-hsv" class="text-link hover:underline">RGB to HSV</a> converters linked below.
+        </p>
+      </div>
+    </div>
+  </section>
 </ToolLayout>
