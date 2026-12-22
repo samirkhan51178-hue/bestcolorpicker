@@ -2,6 +2,26 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FormatConverter from '../components/FormatConverter.astro';
 
+const pageTitle = 'HEX to HSL Converter — Convert HEX Color Codes to HSL Online';
+const pageDescription =
+  'Free online HEX to HSL converter. Convert 3-digit and 6-digit HEX color codes into Hue, Saturation, and Lightness (HSL) values with live preview and CSS copy.';
+const canonicalUrl = 'https://thecolorpicker.com/hex-to-hsl';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'HEX to HSL Converter',
+  url: canonicalUrl,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+};
+
 const paragraphs = [
   'HEX to HSL conversion first decodes the HEX pairs into normalized RGB fractions (0 to 1). Lightness (L) is the average of the highest and lowest channel, Saturation (S) measures how far apart those channels are, and Hue (H) locates the dominant color angle on a 360° wheel.',
   'Worked example: For #FFFFFF, Red, Green, and Blue are all 255 (1.0). The maximum and minimum are both 1.0, so the average Lightness is 100%, the difference is 0 (making Saturation 0%), and Hue defaults to 0°, giving hsl(0, 0%, 100%).',
@@ -10,32 +30,90 @@ const paragraphs = [
 const faqs = [
   {
     question: 'Why is HSL easier to tweak than HEX?',
-    answer: 'HSL separates Hue (color family), Saturation (vividness), and Lightness (brightness), so you can make a button darker on hover simply by lowering L.',
+    answer:
+      'HSL separates Hue (color family), Saturation (vividness), and Lightness (brightness), so you can make a button darker on hover or lighter for a badge simply by adjusting L.',
   },
   {
     question: 'Why does #FFFFFF or #000000 show Hue 0°?',
-    answer: 'Pure white, black, and neutral grays have zero saturation, meaning they sit on the center axis of the color cylinder where hue angle has no visible effect.',
+    answer:
+      'Pure white, black, and neutral grays have zero saturation, meaning they sit on the center axis of the color cylinder where hue angle has no visible effect.',
   },
   {
     question: 'Are 3-digit HEX codes supported here?',
-    answer: 'Yes. Shorthand codes like #0F8 are expanded to #00FF88 before computing Hue, Saturation, and Lightness.',
+    answer:
+      'Yes. Shorthand codes like #0F8 are expanded to #00FF88 before computing Hue, Saturation, and Lightness.',
   },
   {
     question: 'How does HSL differ from HSV/HSB?',
-    answer: 'In HSL, 100% Lightness is always pure white regardless of saturation. In HSV/HSB, 100% Value with 100% Saturation gives the purest vivid hue.',
+    answer:
+      'In HSL, 100% Lightness is always pure white regardless of saturation. In HSV/HSB, 100% Value with 100% Saturation gives the purest vivid hue.',
+  },
+  {
+    question: 'Can I use the converted hsl() output directly in CSS?',
+    answer:
+      'Yes. Both hsl(11, 100%, 60%) and modern space-separated hsl(11 100% 60%) are supported in every modern web browser.',
+  },
+  {
+    question: 'Is this online HEX to HSL converter free and private?',
+    answer:
+      'Yes. All color calculations run locally in your browser with no server uploads, no signup, and unlimited conversions.',
   },
 ];
 ---
 
 <ToolLayout
-  title="HEX to HSL Converter — The Color Picker"
-  description="Translate HEX color codes into Hue, Saturation, and Lightness (HSL) values. Ideal for building CSS themes, hover states, and color scales."
-  h1="HEX to HSL"
-  subtitle="Convert HEX color codes to HSL values in real time."
+  title={pageTitle}
+  description={pageDescription}
+  h1="HEX to HSL Converter"
+  subtitle="Convert HEX to HSL color codes online in real time — ideal for CSS themes and design systems."
   centeredHero
   slug="hex-to-hsl"
+  ogImageAlt="HEX to HSL Converter — convert HEX color codes to HSL online"
   intro={paragraphs}
   faqs={faqs}
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
   <FormatConverter from="hex" to="hsl" initialValue="#FF5733" />
+
+  <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+    <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      About this online HEX to HSL color converter
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+      Our <strong>HEX to HSL converter online</strong> lets you translate hexadecimal web colors into human-readable Hue, Saturation, and Lightness values in real time. Whether you are building a dark mode theme, generating accessible hover states, or organizing CSS custom properties, you can <strong>convert HEX to HSL</strong> without manual trigonometry or spreadsheet formulas. Enter any 3-, 6-, or 8-digit HEX string—or click <em>Pick</em> to choose a shade visually—and copy the clean <code class="font-mono text-xs text-ink">hsl(h, s%, l%)</code> code in one click with this <strong>online HEX to HSL converter</strong>.
+    </p>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Understanding color HEX to HSL</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          HEX encodes Red, Green, and Blue light levels as base-16 pairs, which is compact for computers but hard for humans to adjust by eye. A <strong>HEX to HSL color</strong> maps that same sRGB shade onto an intuitive cylindrical model: Hue (<code class="font-mono text-xs text-ink">0°</code>–<code class="font-mono text-xs text-ink">360°</code>) picks the base color on the wheel, Saturation (<code class="font-mono text-xs text-ink">0%</code>–<code class="font-mono text-xs text-ink">100%</code>) controls richness, and Lightness (<code class="font-mono text-xs text-ink">0%</code>–<code class="font-mono text-xs text-ink">100%</code>) sets brightness. Translating a <strong>color HEX to HSL</strong> keeps the exact screen appearance while unlocking predictable adjustments.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Why convert HEX to HSL color for CSS?</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Designers and front-end engineers <strong>convert HEX to HSL color</strong> tokens whenever they need systematic color scales. Instead of guessing a darker HEX code for a button hover state or a softer tint for an alert banner, you can keep Hue and Saturation fixed and simply shift Lightness up or down by 8–12%. Using a dedicated <strong>HEX to HSL converter</strong> also pairs naturally with CSS custom properties (for example, storing <code class="font-mono text-xs text-ink">--brand-h</code>, <code class="font-mono text-xs text-ink">--brand-s</code>, and <code class="font-mono text-xs text-ink">--brand-l</code>) to power dynamic light and dark themes.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">How HEX to HSL math works</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          To compute <strong>HEX to HSL</strong> manually, first convert the HEX pairs to normalized RGB values <code class="font-mono text-xs text-ink">r</code>, <code class="font-mono text-xs text-ink">g</code>, and <code class="font-mono text-xs text-ink">b</code> between <code class="font-mono text-xs text-ink">0</code> and <code class="font-mono text-xs text-ink">1</code>. Let <code class="font-mono text-xs text-ink">max</code> and <code class="font-mono text-xs text-ink">min</code> be the largest and smallest channels, and <code class="font-mono text-xs text-ink">d = max - min</code>. Lightness is <code class="font-mono text-xs text-ink">L = (max + min) / 2</code>. If <code class="font-mono text-xs text-ink">d === 0</code>, Saturation and Hue are <code class="font-mono text-xs text-ink">0</code>; otherwise <code class="font-mono text-xs text-ink">S = d / (1 - |2L - 1|)</code>, and Hue depends on which channel is largest. For example, <code class="font-mono text-xs text-ink">#FF5733</code> maps to <code class="font-mono text-xs text-ink">hsl(11, 100%, 60%)</code>, while <code class="font-mono text-xs text-ink">#0070F3</code> maps to <code class="font-mono text-xs text-ink">hsl(212, 100%, 48%)</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Shades, tints, and related converters</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every conversion in this <strong>HEX to HSL</strong> tool also updates a seven-step strip of lighter tints and darker shades below the preview. Hover over any swatch to reveal its HEX code and click to copy it. Need to go the other direction or target another color model? Switch to our <a href="/hsl-to-hex" class="text-link hover:underline">HSL to HEX</a>, <a href="/rgb-to-hsl" class="text-link hover:underline">RGB to HSL</a>, <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, or <a href="/oklch-converter" class="text-link hover:underline">OKLCH Converter</a> tools linked below.
+        </p>
+      </div>
+    </div>
+  </section>
 </ToolLayout>
