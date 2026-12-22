@@ -24,6 +24,23 @@ const firstCodeValue = first.code ? `${first.code} · &${first.code.replace('§'
 const crumbLabel = page.name.replace(/ Color Codes$/, '');
 const pickerHref = `/?color=${first.hex.replace('#', '')}`;
 const badges = [`${page.colors.length} colors`, page.badge, 'One-click copy'];
+const webAppSchema =
+  page.slug === 'minecraft'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: page.name,
+        url: `https://thecolorpicker.com/${page.slug}-color-codes`,
+        applicationCategory: 'DesignApplication',
+        operatingSystem: 'Any',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+        description: page.description,
+      }
+    : null;
 ---
 
 <ToolLayout
@@ -34,6 +51,7 @@ const badges = [`${page.colors.length} colors`, page.badge, 'One-click copy'];
   badges={badges}
   centeredHero
   slug={`${page.slug}-color-codes`}
+  ogImageAlt={page.title}
   breadcrumb={[
     { label: 'Color Codes', href: '/color-codes' },
     { label: crumbLabel },
@@ -42,6 +60,11 @@ const badges = [`${page.colors.length} colors`, page.badge, 'One-click copy'];
   faqs={page.faqs}
   disclaimer={page.disclaimer}
 >
+  {webAppSchema && (
+    <Fragment slot="head">
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+    </Fragment>
+  )}
   <div class="rounded-[16px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <section class="order-2 lg:order-1" aria-label={`${page.name} swatches`}>
@@ -175,6 +198,47 @@ const badges = [`${page.colors.length} colors`, page.badge, 'One-click copy'];
       </aside>
     </div>
   </div>
+
+  {page.slug === 'minecraft' && (
+    <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+        Complete guide to all Minecraft color codes
+      </h2>
+      <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        Whether you are customizing a multiplayer server MOTD, styling a scoreboard, or formatting readable signs in survival mode, having a reliable <strong>Minecraft color codes</strong> reference saves time. Above, you have an interactive <strong>Minecraft color codes generator</strong> and swatch board featuring <strong>all Minecraft color codes</strong> from <code class="font-mono text-xs text-ink">§0</code> (Black) to <code class="font-mono text-xs text-ink">§f</code> (White). Select any tile to inspect its preview and copy the exact section sign (<code class="font-mono text-xs text-ink">§</code>), ampersand (<code class="font-mono text-xs text-ink">&amp;</code>), HEX, RGB, or HSL value.
+      </p>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">How the Minecraft color codes list works</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            The classic <strong>Minecraft color codes list</strong> uses 16 hexadecimal digits—<code class="font-mono text-xs text-ink">0</code> through <code class="font-mono text-xs text-ink">9</code> and <code class="font-mono text-xs text-ink">a</code> through <code class="font-mono text-xs text-ink">f</code>—prefixed by the section sign (<code class="font-mono text-xs text-ink">§</code>). Place the two-character code directly before the text you want to style, such as <code class="font-mono text-xs text-ink">§6Welcome!</code> for Gold or <code class="font-mono text-xs text-ink">§bDiamond</code> for Aqua. The color stays active until you insert another color code, a reset code (<code class="font-mono text-xs text-ink">§r</code>), or a new line.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Section sign (§) vs. ampersand (&amp;) codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            In vanilla Minecraft (Java and Bedrock), signs, written books, and raw MOTD strings expect the section sign (<code class="font-mono text-xs text-ink">§</code>). Because <code class="font-mono text-xs text-ink">§</code> is not on most standard keyboards, server plugins like EssentialsX, LuckPerms, and ChatControl accept the ampersand (<code class="font-mono text-xs text-ink">&amp;</code>) instead—for example, <code class="font-mono text-xs text-ink">&amp;aVIP</code>. Clicking <em>Copy</em> on the CODE row above copies both formats so you can paste whichever syntax your server or world requires.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Using Minecraft color codes in chat, MOTD, and commands</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            You can apply <strong>Minecraft color codes</strong> almost anywhere text appears: server <code class="font-mono text-xs text-ink">server.properties</code> MOTDs (using <code class="font-mono text-xs text-ink">\u00A7</code> for <code class="font-mono text-xs text-ink">§</code>), rank prefixes, NPC names, and command blocks. In Java Edition 1.16 and newer, commands such as <code class="font-mono text-xs text-ink">/tellraw</code>, <code class="font-mono text-xs text-ink">/title</code>, and item lore also accept JSON text components with full 6-digit HEX codes—which you can copy straight from this <strong>Minecraft color codes generator</strong>.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Combine colors with text formatting &amp; web tools</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            In Java Edition, always place the color code <em>before</em> any formatting code—for example, <code class="font-mono text-xs text-ink">§c§lWarning</code> renders bold Red text, whereas putting <code class="font-mono text-xs text-ink">§l</code> first gets overridden by the color. Need custom shades beyond the 16 classic colors? Click <em>Open in Color Picker</em> on any swatch to tweak it visually, or use our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a> and <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub for more palettes.
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
 </ToolLayout>
 
 <style>

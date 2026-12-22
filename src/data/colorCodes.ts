@@ -32,36 +32,46 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     name: 'Minecraft Color Codes',
     label: '16 COLORS',
     badge: '§ and & codes',
-    title: 'Minecraft Color Codes: 16 Chat Colors with HEX & RGB | The Color Picker',
+    title: 'Minecraft Color Codes: All 16 § & & Codes List, HEX & RGB',
     description:
-      'All 16 Minecraft chat color codes with their section symbols, HEX values, RGB and HSL. Copy any color code for chat, signs, and commands.',
-    subtitle: 'All 16 chat color codes with HEX, RGB and HSL values.',
+      'Complete Minecraft color codes list with all 16 § and & chat codes, HEX, RGB, and HSL values. Interactive Minecraft color codes generator for chat, signs, MOTD, and commands.',
+    subtitle: 'All 16 Minecraft color codes (§ and &) with HEX, RGB, and HSL values — click any swatch to copy.',
     showCode: true,
     disclaimer: PLATFORM_DISCLAIMER,
     intro: [
-      'Minecraft uses a section sign followed by a letter or number to color text in chat, signs, and commands. This page lists all 16 classic chat colors with their HEX, RGB, and HSL values.',
-      'Click any tile to preview a color, then copy the HEX, RGB, HSL, or the section sign and ampersand versions of its code.',
+      'Minecraft uses a section sign (§) or ampersand (&) followed by a single hex character (0–9 or a–f) to style text in chat, signs, books, item names, and server MOTDs. This interactive Minecraft color codes list includes all 16 classic chat colors alongside their exact HEX, RGB, and HSL values.',
+      'Click any color tile above to preview it live and copy the section sign (§), ampersand (&), HEX, RGB, or HSL value in one click—making this page a fast, browser-based Minecraft color codes generator for builders, server admins, and plugin developers.',
     ],
     faqs: [
       {
-        question: 'What does the section sign mean in Minecraft?',
+        question: 'What does the section sign (§) mean in Minecraft?',
         answer:
-          'The section sign starts a formatting code. The character after it selects a color, such as the code for green. Some servers and tools also accept an ampersand in place of the section sign.',
+          'The section sign (§) starts a formatting code in Minecraft. The character immediately after it selects a color from the 16-color palette, such as §a for Green or §6 for Gold.',
       },
       {
-        question: 'Can I use an ampersand instead of the section sign?',
+        question: 'Can I use an ampersand (&) instead of the section sign?',
         answer:
-          'On many servers and plugins an ampersand works as a stand-in for the section sign. Vanilla commands and signs usually need the section sign, which you can paste from this page.',
+          'Yes, on most multiplayer servers, plugins (like EssentialsX or LuckPerms), and MOTD configs, an ampersand (&) works in place of §. Vanilla signs, books, and Bedrock Edition typically require the § symbol, which you can copy directly from this tool.',
       },
       {
-        question: 'Do these codes work on signs?',
+        question: 'Do these Minecraft color codes work on signs and books?',
         answer:
-          'Yes. The 16 colors here are the classic chat and sign colors. Newer versions add more formatting options, but these remain the standard set.',
+          'Yes. All 16 colors here work on signs, written books, anvils (with plugins or commands), and chat across Java and Bedrock editions.',
       },
       {
-        question: 'Are Minecraft color codes the same as HEX?',
+        question: 'How do I use HEX colors in Minecraft 1.16 and newer?',
         answer:
-          'No. The section code is a game formatting code, while HEX, RGB, and HSL describe the same color for web and design tools.',
+          'Since Minecraft Java Edition 1.16, JSON text components (like /tellraw, /title, and sign NBT) support full 24-bit HEX colors via {"text":"Hello","color":"#FF5555"}. You can copy the exact HEX code for any swatch above.',
+      },
+      {
+        question: 'What are the Minecraft text formatting codes besides colors?',
+        answer:
+          'Alongside the 16 color codes, Minecraft supports §k (obfuscated), §l (bold), §m (strikethrough), §n (underline), §o (italic), and §r (reset all formatting).',
+      },
+      {
+        question: 'Are Minecraft color codes the same as web HEX codes?',
+        answer:
+          'No. The § or & code is Minecraft’s in-game formatting syntax, while HEX, RGB, and HSL describe the exact sRGB color for CSS, Discord embeds, resource packs, and web design tools.',
       },
     ],
     colors: [
