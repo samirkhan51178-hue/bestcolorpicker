@@ -50,7 +50,7 @@ const strips = [
               </div>
             </div>
           </div>
-          <div id={`sp-var-${strip.key}`} class="variation-strip" role="group" aria-label={`${strip.label} color variations`}></div>
+          <div id={`sp-var-${strip.key}`} class="swatch-strip" role="group" aria-label={`${strip.label} color variations`}></div>
         </div>
       ))}
     </div>
@@ -62,6 +62,7 @@ const strips = [
 
 <script>
   import { getColorVariations, hexToRgb, rgbToHex, type ColorVariations } from '../lib/color';
+  import { renderSwatchStrip } from '../lib/swatchStrip';
 
   type StripKey = keyof ColorVariations;
   const STRIP_KEYS: StripKey[] = ['tailwind', 'shades', 'tints', 'tones'];
@@ -112,43 +113,12 @@ const strips = [
   function renderStrip(key: StripKey, colors: string[], selectedHex: string) {
     const container = document.getElementById(`sp-var-${key}`);
     if (!container) return;
-    container.innerHTML = '';
-
-    colors.forEach((hex) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'variation-swatch';
-      btn.style.backgroundColor = hex;
-      btn.dataset.hex = hex;
-      btn.setAttribute('aria-label', `Copy ${hex}`);
-
-      if (hex === selectedHex) {
-        const dot = document.createElement('span');
-        dot.className = 'variation-dot';
-        dot.setAttribute('aria-hidden', 'true');
-        btn.appendChild(dot);
-      }
-
-      const feedback = document.createElement('span');
-      feedback.className = 'variation-feedback';
-      feedback.textContent = 'Copied';
-      feedback.setAttribute('aria-hidden', 'true');
-      btn.appendChild(feedback);
-
-      let copyTimeout: number | undefined;
-      btn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(hex);
-        } catch {
-          // ignore clipboard errors
-        }
-        btn.classList.add('is-copied');
-        if (copyTimeout !== undefined) window.clearTimeout(copyTimeout);
-        copyTimeout = window.setTimeout(() => btn.classList.remove('is-copied'), 900);
-        setStatus(`Copied ${hex}`);
-      });
-
-      container.appendChild(btn);
+    renderSwatchStrip(container, {
+      colors,
+      selectedHex,
+      dotColor: '#FFFFFF',
+      containerClass: 'swatch-strip-variations',
+      onSelect: (hex) => setStatus(`Copied ${hex}`),
     });
   }
 

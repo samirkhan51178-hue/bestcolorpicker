@@ -5,6 +5,8 @@ export interface SwatchStripOptions {
   selectedHex?: string;
   isPalette?: boolean;
   animateInHex?: string;
+  dotColor?: string;
+  containerClass?: string;
   onSelect?: (hex: string) => void;
   onRemove?: (hex: string) => void;
 }
@@ -16,10 +18,13 @@ export function getContrastTextColor(rgb: RGB): '#000000' | '#FFFFFF' {
 }
 
 export function renderSwatchStrip(container: HTMLElement, options: SwatchStripOptions): void {
-  const { colors, selectedHex, isPalette = false, animateInHex, onSelect, onRemove } = options;
+  const { colors, selectedHex, isPalette = false, animateInHex, dotColor, containerClass, onSelect, onRemove } = options;
   const wasEmpty = container.classList.contains('swatch-strip-empty');
   container.innerHTML = '';
   container.className = isPalette ? 'swatch-strip swatch-strip-palette' : 'swatch-strip';
+  if (containerClass) {
+    containerClass.split(/\s+/).filter(Boolean).forEach((cls) => container.classList.add(cls));
+  }
   container.style.opacity = '';
 
   if (isPalette && colors.length === 0) {
@@ -62,8 +67,8 @@ export function renderSwatchStrip(container: HTMLElement, options: SwatchStripOp
     if (isSelected) {
       const dot = document.createElement('span');
       dot.setAttribute('aria-hidden', 'true');
-      dot.className = 'absolute top-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full';
-      dot.style.backgroundColor = textColor;
+      dot.className = 'swatch-strip-dot absolute top-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full';
+      dot.style.backgroundColor = dotColor ?? textColor;
       btn.appendChild(dot);
     }
 
