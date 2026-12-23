@@ -98,14 +98,15 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     name: 'Roblox Color Codes',
     label: 'BRICKCOLORS',
     badge: 'BrickColor names',
-    title: 'Roblox BrickColor Codes: Names, HEX & RGB Values | The Color Picker',
+    title: 'Roblox Color Codes: BrickColor HEX & RGB Values List',
     description:
-      'Browse official Roblox BrickColor names with their HEX, RGB and HSL values. Copy any color for your Roblox Studio builds and scripts.',
-    subtitle: 'Official Roblox BrickColor names with HEX, RGB and HSL values.',
+      'Complete Roblox color codes list with BrickColor names, HEX and RGB values. Copy any Roblox color code for Roblox Studio builds, scripts, and UI.',
+    subtitle:
+      'Browse the full Roblox color codes list with BrickColor names, HEX and RGB values — click any swatch to copy.',
     disclaimer: PLATFORM_DISCLAIMER,
     intro: [
-      'Roblox parts use BrickColor names, while scripts and the web use HEX, RGB, or HSL. This page pairs official BrickColor names with their exact color values.',
-      'Click a tile to preview a color, then copy the HEX, RGB, or HSL value for your build or script.',
+      'This Roblox color codes list pairs 43 popular BrickColor names with their exact HEX and RGB values. Roblox parts normally use BrickColor names in Studio, while scripts, interfaces, and design tools prefer numeric values. Having every Roblox color code in one visual reference makes it easy to match colors across a build and your game UI.',
+      'Select any swatch to preview the color and view its Roblox color codes hex, rgb, and hsl values side by side. Copy a value with one click for Roblox Studio properties, Color3 scripts, CSS, or design files. This browser-based reference works on desktop and mobile. Open any color in the full Color Picker to fine-tune it.',
     ],
     faqs: [
       {
@@ -116,17 +117,32 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       {
         question: 'Are these the same as Color3 values?',
         answer:
-          'The colors match, but Color3 uses 0 to 1 channel values in code. The HEX, RGB, and HSL values on this page convert directly to Color3.',
+          'The colors match, but Color3 uses 0 to 1 channel values in code. The HEX, RGB, and HSL values on this page convert directly to Color3 using Color3.fromRGB or Color3.fromHex.',
       },
       {
         question: 'Can I use HEX codes in Roblox Studio?',
         answer:
-          'Yes. Roblox supports Color3.fromHex and the color picker, so you can paste a HEX value from this page into your scripts or properties.',
+          'Yes. Roblox supports Color3.fromHex and the color picker, so you can paste a HEX value from this Roblox color codes list into your scripts or properties.',
       },
       {
-        question: 'Why are some BrickColor names missing?',
+        question: 'How do I convert Roblox color codes to Color3?',
         answer:
-          'Only colors with a confirmed official name and value are listed. The full BrickColor table is large, and this page focuses on the most useful entries.',
+          'Take the RGB values from the selected color panel and divide each channel by 255, then pass them to Color3.fromRGB. Alternatively, copy the HEX value and use Color3.fromHex("#RRGGBB") directly in Luau.',
+      },
+      {
+        question: 'What are the HEX and RGB values for Really Red?',
+        answer:
+          'Really Red has the HEX code #FF0000 and the RGB value rgb(255, 0, 0). In Roblox scripts that becomes Color3.fromRGB(255, 0, 0) or Color3.fromHex("#FF0000").',
+      },
+      {
+        question: 'How do I find the RGB value of a Roblox BrickColor?',
+        answer:
+          'Click any swatch in the Roblox color codes RGB table above. The selected color panel displays the BrickColor name, HEX code, RGB channels, and HSL values, each with a one-click copy button.',
+      },
+      {
+        question: 'Is this list of Roblox color codes official and complete?',
+        answer:
+          'This page is a practical reference of 43 commonly used BrickColors with confirmed values, not an official Roblox publication. It is not affiliated with or endorsed by Roblox.',
       },
     ],
     colors: [

@@ -24,8 +24,12 @@ const firstCodeValue = first.code ? `${first.code} · &${first.code.replace('§'
 const crumbLabel = page.name.replace(/ Color Codes$/, '');
 const pickerHref = `/?color=${first.hex.replace('#', '')}`;
 const badges = [`${page.colors.length} colors`, page.badge, 'One-click copy'];
+const ogImageAlt =
+  page.slug === 'roblox'
+    ? 'Roblox color codes: all BrickColor names with HEX and RGB values'
+    : page.title;
 const webAppSchema =
-  page.slug === 'minecraft'
+  page.slug === 'minecraft' || page.slug === 'roblox'
     ? {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -51,7 +55,7 @@ const webAppSchema =
   badges={badges}
   centeredHero
   slug={`${page.slug}-color-codes`}
-  ogImageAlt={page.title}
+  ogImageAlt={ogImageAlt}
   breadcrumb={[
     { label: 'Color Codes', href: '/color-codes' },
     { label: crumbLabel },
@@ -234,6 +238,54 @@ const webAppSchema =
           <h3 class="text-base font-semibold text-ink">Combine colors with text formatting &amp; web tools</h3>
           <p class="mt-2 text-sm leading-6 text-body">
             In Java Edition, always place the color code <em>before</em> any formatting code—for example, <code class="font-mono text-xs text-ink">§c§lWarning</code> renders bold Red text, whereas putting <code class="font-mono text-xs text-ink">§l</code> first gets overridden by the color. Need custom shades beyond the 16 classic colors? Click <em>Open in Color Picker</em> on any swatch to tweak it visually, or use our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a> and <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub for more palettes.
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.slug === 'roblox' && (
+    <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+        Complete guide to Roblox color codes
+      </h2>
+      <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        Roblox uses BrickColor names in Studio and Color3 values in Luau scripts, while HEX and RGB codes communicate the same colors to web tools. The interactive <strong>Roblox color codes list</strong> above puts those formats together: pick a tile to preview a shade, copy <strong>Roblox color codes HEX</strong> or <strong>Roblox color codes RGB</strong> values, or open it in the Color Picker. Use this guide to see how <strong>all Roblox color codes</strong> in the table relate to BrickColor, Color3, and your game interface.
+      </p>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Roblox color codes list and BrickColor names</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Every entry in this <strong>Roblox color codes list</strong> begins with a BrickColor name such as Really Red, Bright Blue, or Medium Stone Grey. BrickColor is a convenient abstraction in Roblox Studio: choose a name from the dropdown and Roblox applies the matching RGB color. The HEX and RGB values beside each swatch let you reproduce the same <strong>Roblox color codes hex</strong> values in scripts, UI designs, and websites.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Roblox color codes RGB and Color3 scripts</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Scripts define colors with <code class="font-mono text-xs text-ink">Color3.fromRGB</code> (0–255 channels) or <code class="font-mono text-xs text-ink">Color3.fromHex</code>. Really Red is <code class="font-mono text-xs text-ink">rgb(255, 0, 0)</code>, written as <code class="font-mono text-xs text-ink">Color3.fromRGB(255, 0, 0)</code> or <code class="font-mono text-xs text-ink">Color3.fromHex("#FF0000")</code>. Bright Blue is <code class="font-mono text-xs text-ink">#0D69AC</code> or <code class="font-mono text-xs text-ink">rgb(13, 105, 172)</code>, and Bright Yellow is <code class="font-mono text-xs text-ink">#F5CD30</code>. Copy a value from the color panel and paste it into your script.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Using all Roblox color codes in Studio properties</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            In Roblox Studio, select a Part and open its Properties window to set Color or BrickColor directly. Use the BrickColor name for a standard palette entry, or switch to Color3 to paste an exact HEX or RGB value. The preview panel also shows HSL values for building light and dark UI palettes or hover states. For a quick start, try Really Black (<code class="font-mono text-xs text-ink">#111111</code>) for dark surfaces, Institutional White (<code class="font-mono text-xs text-ink">#F8F8F8</code>) for panels, and Bright Orange (<code class="font-mono text-xs text-ink">#DA8541</code>) for accents.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Using this Roblox color codes project for UI and branding</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Developers often need a <strong>list of Roblox color codes</strong> that looks cohesive across thumbnails, menus, and store pages. Start from a BrickColor such as Bright Blue or Bright Violet and open it in the Color Picker to generate Tailwind scales, shades, tints, tones, and contrast checks. That keeps in-game colors and web colors aligned, and each swatch previews the exact color so you can compare options before committing to a palette.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
+          <h3 class="text-base font-semibold text-ink">Related color converters for Roblox color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Need to translate a Roblox color code? Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters handle any value from the Roblox color codes RGB table. You can also browse the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub for Minecraft codes and named palettes. For custom shades beyond the standard BrickColor set, click <em>Open in Color Picker</em> to adjust a color visually and copy the final HEX, RGB, HSL, or OKLCH code.
           </p>
         </div>
       </div>
