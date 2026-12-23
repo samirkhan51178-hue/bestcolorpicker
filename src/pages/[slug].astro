@@ -35,14 +35,17 @@ const ogImageAlt =
           ? 'Yellow color codes: light, butter, bright and neon yellow HEX and RGB values'
           : page.slug === 'blue'
             ? 'Blue color codes: light, baby, royal, sky and dark blue HEX and RGB values'
-            : page.title;
+            : page.slug === 'green'
+              ? 'Green color codes: light, sage, mint, forest and dark green HEX and RGB values'
+              : page.title;
 const webAppSchema =
   page.slug === 'minecraft' ||
   page.slug === 'roblox' ||
   page.slug === 'pink' ||
   page.slug === 'red' ||
   page.slug === 'yellow' ||
-  page.slug === 'blue'
+  page.slug === 'blue' ||
+  page.slug === 'green'
     ? {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -491,6 +494,54 @@ const webAppSchema =
           <h3 class="text-base font-semibold text-ink">Using different blue color codes in CSS and design</h3>
           <p class="mt-2 text-sm leading-6 text-body">
             To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #ADD8E6</code> or <code class="font-mono text-xs text-ink">color: rgb(65, 105, 225)</code>. <strong>Different blue color codes</strong> can share a palette: pair a light blue background with a royal blue action and a navy heading. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate blue color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker and export the finished value.
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.slug === 'green' && (
+    <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+        Complete guide to green color codes
+      </h2>
+      <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        Green ranges from pale mint and sage to deep forest and vivid lime. The interactive <strong>green color codes</strong> list above collects 29 shades so you can compare swatches, check <strong>green color codes hex</strong> and <strong>green color codes rgb</strong> values, and copy the right color in one click. Use this guide to explore <strong>shades of green color codes</strong>, from dark and sage green to light, olive, forest, lime, mint, and pretty green.
+      </p>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Green color codes HEX and RGB explained</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Each swatch pairs a color name with its hex and rgb values. Standard Green is <code class="font-mono text-xs text-ink">#008000</code> or <code class="font-mono text-xs text-ink">rgb(0, 128, 0)</code>, Dark Green is <code class="font-mono text-xs text-ink">#006400</code> or <code class="font-mono text-xs text-ink">rgb(0, 100, 0)</code>, Light Green is <code class="font-mono text-xs text-ink">#90EE90</code> or <code class="font-mono text-xs text-ink">rgb(144, 238, 144)</code>, Forest Green is <code class="font-mono text-xs text-ink">#228B22</code> or <code class="font-mono text-xs text-ink">rgb(34, 139, 34)</code>, Sage Green is <code class="font-mono text-xs text-ink">#9CAF88</code> or <code class="font-mono text-xs text-ink">rgb(156, 175, 136)</code>, and Mint Green is <code class="font-mono text-xs text-ink">#98FF98</code> or <code class="font-mono text-xs text-ink">rgb(152, 255, 152)</code>. Select a tile to copy the <strong>green color codes HEX</strong> or RGB values for CSS.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Dark green and forest green color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Dark green color codes</strong> add depth for headings, navbars, borders, and nature-inspired branding. Dark Green (<code class="font-mono text-xs text-ink">#006400</code>), Forest Green (<code class="font-mono text-xs text-ink">#228B22</code>), Sea Green (<code class="font-mono text-xs text-ink">#2E8B57</code>), Dark Sea Green (<code class="font-mono text-xs text-ink">#8FBC8F</code>), and Dark Olive Green (<code class="font-mono text-xs text-ink">#556B2F</code>) range from rich forest to muted moss. <strong>Forest green color codes</strong> pair well with cream and warm wood tones; test white text on darker shades before using them on buttons.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Light, mint, and sage green color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Light green color codes</strong> and <strong>mint green color codes</strong> create calm, fresh surfaces. Light Green (<code class="font-mono text-xs text-ink">#90EE90</code>), Pale Green (<code class="font-mono text-xs text-ink">#98FB98</code>), Mint Green (<code class="font-mono text-xs text-ink">#98FF98</code>), Mint Cream (<code class="font-mono text-xs text-ink">#F5FFFA</code>), and Honeydew (<code class="font-mono text-xs text-ink">#F0FFF0</code>) suit backgrounds, cards, and wellness or finance branding. <strong>Sage green color codes</strong>, led by Sage Green (<code class="font-mono text-xs text-ink">#9CAF88</code>), add a muted earthy option that pairs with dark green text and beige. Use dark text on pale greens for readability.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Lime, olive, and pretty green color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Lime green color codes</strong> bring high energy: Lime (<code class="font-mono text-xs text-ink">#00FF00</code>), Lime Green (<code class="font-mono text-xs text-ink">#32CD32</code>), Chartreuse (<code class="font-mono text-xs text-ink">#7FFF00</code>), Lawn Green (<code class="font-mono text-xs text-ink">#7CFC00</code>), and Green Yellow (<code class="font-mono text-xs text-ink">#ADFF2F</code>) stand out for highlights and playful accents. <strong>Olive green color codes</strong> move toward earthy tones: Olive (<code class="font-mono text-xs text-ink">#808000</code>), Olive Green (<code class="font-mono text-xs text-ink">#708238</code>), Olive Drab (<code class="font-mono text-xs text-ink">#6B8E23</code>), and Yellow Green (<code class="font-mono text-xs text-ink">#9ACD32</code>). <strong>Pretty green color codes</strong> such as Pretty Green (<code class="font-mono text-xs text-ink">#88D8B0</code>) and Aquamarine (<code class="font-mono text-xs text-ink">#7FFFD4</code>) add soft, friendly accents.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
+          <h3 class="text-base font-semibold text-ink">Using shades of green color codes in CSS and design</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #90EE90</code> or <code class="font-mono text-xs text-ink">color: rgb(34, 139, 34)</code>. <strong>Shades of green color codes</strong> work together when you assign roles: a mint or sage background, a bright lime accent, and a forest green heading. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate green color codes, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker.
           </p>
         </div>
       </div>

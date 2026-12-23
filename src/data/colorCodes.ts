@@ -525,35 +525,56 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     slug: 'green',
     name: 'Green Color Codes',
     label: 'FRESH GREENS',
-    badge: 'CSS color names',
-    title: 'Green Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    badge: 'CSS + popular names',
+    title: 'Green Color Codes: HEX, RGB, Sage & Mint Green Shades',
     description:
-      'Explore green shades with standard CSS names, HEX codes, RGB and HSL values. Copy lime, mint, forest, olive, and teal greens instantly.',
-    subtitle: 'All 25 green shades with HEX, RGB and HSL values.',
+      'Browse green color codes from light green and sage green to dark green, forest green, lime green and olive green. Copy any HEX or RGB value in one click.',
+    subtitle:
+      'Shades of green color codes with HEX, RGB and HSL values, from light green and sage green to dark green, forest green and lime green.',
     intro: [
-      'Green moves from fresh lime and mint to forest, olive, and teal-leaning shades. These standard CSS colors work well for nature, health, and finance themes.',
-      'Pick a tile to see its RGB and HSL values, then copy the code you need.',
+      'This green color codes list brings together 29 green shades with their exact HEX, RGB, and HSL values. From light green and sage green to dark green, forest green, lime green, mint green, and olive green, the palette covers soft pastels, fresh accents, and deep natural tones for websites, branding, UI, and digital art. Use the swatches above to compare shades of green color codes side by side and find the best green for your project.',
+      'Click any tile to preview the color and view its green color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any green in the Color Picker to generate matching shades, tints, and tones.',
     ],
     faqs: [
       {
         question: 'What is the HEX code for green?',
         answer:
-          'Standard CSS green is #008000. Lime is #00FF00, and dark green is #006400.',
+          'Standard CSS Green is #008000, while pure full-brightness green is Lime #00FF00. Common options include Light Green #90EE90, Dark Green #006400, and Forest Green #228B22.',
       },
       {
-        question: 'Why are there so many green names?',
+        question: 'What are dark green color codes?',
         answer:
-          'CSS includes light, dark, sea, forest, olive, and spring greens, each with a fixed HEX value.',
+          'Dark Green is #006400. Deeper natural options include Forest Green #228B22, Sea Green #2E8B57, and Dark Olive Green #556B2F.',
       },
       {
-        question: 'Which green is best for a button?',
+        question: 'What are sage green color codes?',
         answer:
-          'Medium greens such as #2E8B57 or #3CB371 are easy to pair with white text. Check contrast for your exact shade.',
+          'Sage Green is #9CAF88, a muted gray-green. Related shades include Dark Sea Green #8FBC8F and Olive Drab #6B8E23 for earthy sage green color codes.',
       },
       {
-        question: 'Can I use green for success messages?',
+        question: 'What are light green color codes and mint green color codes?',
         answer:
-          'Yes. A medium green with dark or white text is a common choice for success states.',
+          'Light Green is #90EE90 and Pale Green is #98FB98. Mint green color codes include Mint Green #98FF98 and Mint Cream #F5FFFA.',
+      },
+      {
+        question: 'What are lime green color codes?',
+        answer:
+          'Lime is #00FF00 and Lime Green is #32CD32. Brighter lime green color codes include Chartreuse #7FFF00, Lawn Green #7CFC00, and Green Yellow #ADFF2F.',
+      },
+      {
+        question: 'What are forest green and olive green color codes?',
+        answer:
+          'Forest Green is #228B22 and Dark Green is #006400. Olive green color codes include Olive #808000, Olive Green #708238, Olive Drab #6B8E23, and Dark Olive Green #556B2F.',
+      },
+      {
+        question: 'What are pretty green color codes for designs?',
+        answer:
+          'Pretty Green is #88D8B0. Other pretty green color codes include Mint Green #98FF98, Aquamarine #7FFFD4, Medium Aquamarine #66CDAA, and Light Green #90EE90.',
+      },
+      {
+        question: 'How do I read green color codes HEX and RGB values?',
+        answer:
+          'Select any swatch to see green color codes HEX and RGB values together, plus HSL. Copy either format or open it in the Color Picker to adjust the shade.',
       },
     ],
     colors: [
@@ -563,6 +584,8 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       { name: 'Lime Green', hex: '#32CD32' },
       { name: 'Light Green', hex: '#90EE90' },
       { name: 'Pale Green', hex: '#98FB98' },
+      { name: 'Mint Green', hex: '#98FF98' },
+      { name: 'Pretty Green', hex: '#88D8B0' },
       { name: 'Spring Green', hex: '#00FF7F' },
       { name: 'Medium Spring Green', hex: '#00FA9A' },
       { name: 'Sea Green', hex: '#2E8B57' },
@@ -573,7 +596,9 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       { name: 'Green Yellow', hex: '#ADFF2F' },
       { name: 'Chartreuse', hex: '#7FFF00' },
       { name: 'Lawn Green', hex: '#7CFC00' },
+      { name: 'Sage Green', hex: '#9CAF88' },
       { name: 'Olive', hex: '#808000' },
+      { name: 'Olive Green', hex: '#708238' },
       { name: 'Olive Drab', hex: '#6B8E23' },
       { name: 'Dark Olive Green', hex: '#556B2F' },
       { name: 'Medium Aquamarine', hex: '#66CDAA' },
