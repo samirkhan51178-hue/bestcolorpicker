@@ -2,36 +2,129 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FormatConverter from '../components/FormatConverter.astro';
 
+const pageTitle = 'HSV to RGB Converter — Convert HSV to RGB Online Free';
+const pageDescription =
+  'Free online HSV to RGB converter. Convert Hue, Saturation, and Value (HSV / HSB) coordinates into 0–255 RGB channel values instantly with live preview and shades.';
+const canonicalUrl = 'https://thecolorpicker.com/hsv-to-rgb';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'HSV to RGB Converter',
+  url: canonicalUrl,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+};
+
 const paragraphs = [
   'Converting HSV (Hue, Saturation, Value) to RGB maps cylindrical color-picker coordinates back into 0–255 Red, Green, and Blue screen channels. Given Hue (0°–360°), Saturation (0%–100%), and Value (0%–100%), compute chroma C = V × S, find the intermediate value X for the 60° hue sector, and shift by m = V - C before scaling by 255.',
-  'Worked example: Take hsv(11, 80%, 100%). With V = 1.0 and S = 0.8, chroma C = 0.8 and m = 0.2. In the 0°–60° sector, scaling by 255 yields rgb(255, 88, 51).',
+  'Worked example: Take hsv(11, 80%, 100%). With V = 1.0 and S = 0.8, chroma C = 0.8, X = 0.147, and m = 0.2. In the 0°–60° sector, scaling by 255 yields rgb(255, 88, 51).',
+  'Use the HSV to RGB converter above to turn any Hue, Saturation, and Value coordinates into screen-ready RGB channels instantly—no signup, no uploads, and every calculation runs privately in your browser.',
 ];
 
 const faqs = [
   {
     question: 'What are the valid input ranges for HSV?',
-    answer: 'Hue (H) ranges from 0 to 360 degrees, while Saturation (S) and Value (V) each range from 0 to 100 percent.',
+    answer:
+      'Hue (H) ranges from 0 to 360 degrees, while Saturation (S) and Value (V) each range from 0 to 100 percent.',
   },
   {
     question: 'What happens when Value (V) is 0%?',
-    answer: 'When Value is 0%, all RGB channels are 0 (pure black) regardless of Hue or Saturation.',
+    answer:
+      'When Value is 0%, all RGB channels are 0 (pure black) regardless of Hue or Saturation, because there is no light being emitted.',
   },
   {
     question: 'Can I use this for HSB values from Figma or Photoshop?',
-    answer: 'Yes. HSB and HSV are identical, so you can enter HSB values directly into the H, S, and V fields.',
+    answer:
+      'Yes. HSB and HSV are identical color models, so you can enter HSB values from Figma, Photoshop, Illustrator, or Affinity straight into the H, S, and V fields.',
+  },
+  {
+    question: 'How do I convert HSV to RGB manually?',
+    answer:
+      'Convert S and V to decimals and set chroma C = V × S. Find X = C × (1 - |(H / 60) mod 2 - 1|) and choose the channel triple for the hue sector: (C, X, 0) for 0°–60°, (X, C, 0) for 60°–120°, and so on. Add m = V - C to each channel and multiply by 255.',
+  },
+  {
+    question: 'Why is HSV to RGB conversion useful for code?',
+    answer:
+      'Screens, CSS rgb() colors, canvas drawing APIs, and shaders all consume Red, Green, and Blue channels. HSV is easier to adjust by hand for hue, vividness, and brightness, so converting HSV to RGB bridges visual editing and device-ready color values.',
+  },
+  {
+    question: 'What is the RGB code for pure colors in HSV?',
+    answer:
+      'Pure red hsv(0, 100%, 100%) becomes rgb(255, 0, 0), pure green hsv(120, 100%, 100%) becomes rgb(0, 255, 0), and pure blue hsv(240, 100%, 100%) becomes rgb(0, 0, 255).',
+  },
+  {
+    question: 'Can I use the RGB output directly in CSS?',
+    answer:
+      'Yes. Click Copy to copy the formatted rgb(r, g, b) string straight to your clipboard and paste it into CSS properties such as color, background-color, border-color, or box-shadow.',
+  },
+  {
+    question: 'Is this HSV to RGB converter online free and private?',
+    answer:
+      'Yes. This HSV to RGB converter is completely free, requires no account, and runs every calculation locally in your browser without sending values to a server.',
   },
 ];
 ---
 
 <ToolLayout
-  title="HSV to RGB Converter — The Color Picker"
-  description="Convert HSV / HSB (Hue, Saturation, Value) coordinates into 0–255 RGB channel values instantly with live preview."
-  h1="HSV to RGB"
-  subtitle="Translate HSV (HSB) values into 0–255 RGB channels."
+  title={pageTitle}
+  description={pageDescription}
+  h1="HSV to RGB Converter"
+  subtitle="Convert HSV (HSB) color coordinates into 0–255 RGB channel values online in real time."
   centeredHero
   slug="hsv-to-rgb"
+  ogImageAlt="HSV to RGB Converter — convert HSV / HSB values to RGB channels online"
   intro={paragraphs}
   faqs={faqs}
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
   <FormatConverter from="hsv" to="rgb" initialChannels={[11, 80, 100]} />
+
+  <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+    <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      About this online HSV to RGB color converter
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+      Our <strong>HSV to RGB converter</strong> translates Hue, Saturation, and Value (also known as HSB) coordinates into Red, Green, and Blue channels in real time. Whether you are wiring up a custom color picker, porting values from Figma or Photoshop into CSS, or generating pixel data for a canvas or game, this <strong>HSV to RGB converter</strong> saves you from manual trigonometry. Enter any valid <code class="font-mono text-xs text-ink">hsv(h, s%, v%)</code> values—or drag the sliders—and copy the formatted <code class="font-mono text-xs text-ink">rgb(r, g, b)</code> output in one click.
+    </p>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Understanding HSV to RGB conversion</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          HSV is a cylindrical model built around human perception: Hue (<code class="font-mono text-xs text-ink">0°</code>–<code class="font-mono text-xs text-ink">360°</code>) chooses the angle on the color wheel, Saturation (<code class="font-mono text-xs text-ink">0%</code>–<code class="font-mono text-xs text-ink">100%</code>) sets how pure the hue is, and Value (<code class="font-mono text-xs text-ink">0%</code>–<code class="font-mono text-xs text-ink">100%</code>) controls overall brightness. RGB instead expresses light directly as additive Red, Green, and Blue intensities from <code class="font-mono text-xs text-ink">0</code> to <code class="font-mono text-xs text-ink">255</code>. The <strong>HSV to RGB conversion</strong> reshapes those intuitive controls into device channels so browsers, canvases, shaders, and image editors render the exact shade you intended.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Why convert HSV to RGB for code and design?</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          HSV is the natural language of color pickers because shifting Hue rotates around the wheel while lowering Saturation or Value produces predictable tints, tones, and shades. Hardware and web APIs, however, demand RGB. When you <strong>convert HSV to RGB</strong>, you can take a color selected with intuitive sliders and feed it directly into CSS <code class="font-mono text-xs text-ink">rgb()</code>, the Canvas 2D API, WebGL uniforms, or design tokens. Using this <strong>HSV to RGB color converter</strong> also lets you verify results instantly—for example, confirming that <code class="font-mono text-xs text-ink">hsv(11, 80%, 100%)</code> produces the <strong>HSV to RGB code</strong> <code class="font-mono text-xs text-ink">rgb(255, 88, 51)</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">How to convert HSV to RGB step by step</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          To <strong>convert HSV to RGB</strong> manually, divide S and V by 100 to get decimals and compute chroma <code class="font-mono text-xs text-ink">C = V × S</code>. Next find <code class="font-mono text-xs text-ink">X = C × (1 - |(H / 60) mod 2 - 1|)</code> and pick the channel triple for the hue sector: <code class="font-mono text-xs text-ink">(C, X, 0)</code> for 0°–60°, <code class="font-mono text-xs text-ink">(X, C, 0)</code> for 60°–120°, <code class="font-mono text-xs text-ink">(0, C, X)</code> for 120°–180°, and so on around the wheel. Add <code class="font-mono text-xs text-ink">m = V - C</code> to each channel, multiply by 255, and round. For example, <code class="font-mono text-xs text-ink">hsv(240, 100%, 100%)</code> becomes <code class="font-mono text-xs text-ink">rgb(0, 0, 255)</code>, while <code class="font-mono text-xs text-ink">hsv(0, 0%, 50%)</code> becomes a neutral gray of <code class="font-mono text-xs text-ink">rgb(128, 128, 128)</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Shades, tints, and related converters</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every conversion in this <strong>HSV to RGB</strong> tool also updates a seven-step strip of lighter tints and darker shades below the preview. Hover over any swatch to reveal its HEX value and click to copy it. Need to go the other direction or target another color model? Use our <a href="/rgb-to-hsv" class="text-link hover:underline">RGB to HSV</a>, <a href="/rgb-to-hsl" class="text-link hover:underline">RGB to HSL</a>, or <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a> converters for equally instant results.
+        </p>
+      </div>
+    </div>
+  </section>
 </ToolLayout>
