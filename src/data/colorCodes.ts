@@ -196,34 +196,55 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     name: 'Pink Color Codes',
     label: 'ROSE TONES',
     badge: 'CSS color names',
-    title: 'Pink Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    title: 'Pink Color Codes: HEX, RGB, Light & Hot Pink Shades',
     description:
-      'Explore pink shades with standard CSS names, HEX codes, RGB and HSL values. Copy your favorite pink for CSS, design, or art projects.',
-    subtitle: 'All 18 pink shades with HEX, RGB and HSL values.',
+      'Browse pink color codes with HEX and RGB values, from light pink and baby pink to hot pink and cute pink shades. Copy any pretty pink color in one click.',
+    subtitle:
+      'Shades of pink color codes with HEX, RGB and HSL values, from light pink and baby pink to hot pink and cute pink.',
     intro: [
-      'Pink spans soft blush tones, vivid hot pinks, and deeper rose shades. The colors below use standard CSS names, so every HEX value works directly in web projects.',
-      'Select a tile to see its exact RGB and HSL values, then copy the code you need.',
+      'This pink color codes list brings together 18 named pink shades with their exact HEX, RGB, and HSL values. From light pink and baby pink to hot pink and deep pink, the palette covers soft pastels, warm blush tones, and vivid pinks for websites, branding, and digital art. Use the swatches above to compare shades of pink color codes side by side and find the right pretty pink for your project.',
+      'Click any tile to preview the color and view its pink color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any pink in the Color Picker to fine-tune it and generate matching shades, tints, and tones.',
     ],
     faqs: [
       {
         question: 'What is the HEX code for pink?',
         answer:
-          'The standard CSS pink is #FFC0CB. Brighter options include hot pink at #FF69B4 and deep pink at #FF1493.',
+          'The standard CSS pink is #FFC0CB. Lighter options include Light Pink at #FFB6C1, Hot Pink at #FF69B4, and Deep Pink at #FF1493.',
       },
       {
-        question: 'Are these official CSS colors?',
+        question: 'What are light pink color codes?',
         answer:
-          'Yes. Every color on this page is a standard CSS named color, and the HEX values match the CSS specification.',
+          'Light Pink is #FFB6C1. For an even softer look, try Misty Rose at #FFE4E1, Lavender Blush at #FFF0F5, or Pale Violet Red at #DB7093.',
       },
       {
-        question: 'How do I choose a pink for a website?',
+        question: 'What is the best baby pink color code?',
         answer:
-          'Use light pinks for backgrounds, medium pinks for buttons, and deep pinks for text or accents. Check contrast before using pink behind text.',
+          'The closest standard shade on this page is Light Pink at #FFB6C1. For a paler baby pink, open Light Pink in the Color Picker and lighten it to create a custom baby pink color code.',
       },
       {
-        question: 'Can I convert these pinks to RGB or HSL?',
+        question: 'What are the hot pink color codes?',
         answer:
-          'Yes. Select any tile and the panel shows the RGB and HSL values, each with its own copy button.',
+          'Hot Pink is #FF69B4, Deep Pink is #FF1493, and Magenta is #FF00FF. Medium Violet Red at #C71585 is a deeper, cooler option for hot pink color codes.',
+      },
+      {
+        question: 'What are cute pink color codes for designs?',
+        answer:
+          'Cute pink color codes lean toward soft pastels: Light Pink #FFB6C1, Misty Rose #FFE4E1, and Lavender Blush #FFF0F5 work well for cards, backgrounds, and illustrations.',
+      },
+      {
+        question: 'What are pretty pink color codes for a palette?',
+        answer:
+          'Pretty pink color codes pair soft pinks with Orchid #DA70D6, Thistle #D8BFD8, or Plum #DDA0DD. Add Hot Pink #FF69B4 when you need a brighter accent.',
+      },
+      {
+        question: 'How do I convert pink color codes RGB to HEX?',
+        answer:
+          'Select any swatch to see its HEX and RGB values together. You can also paste an RGB value into our RGB to HEX converter to get the matching HEX code instantly.',
+      },
+      {
+        question: 'Are these all the shades of pink color codes?',
+        answer:
+          'This page lists 18 standard CSS pink and pink-adjacent color codes. CSS defines more named colors, and the Color Picker can generate custom shades, tints, and tones beyond this list.',
       },
     ],
     colors: [
