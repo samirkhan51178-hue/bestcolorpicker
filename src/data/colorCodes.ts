@@ -781,34 +781,55 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     name: 'Pastel Color Codes',
     label: 'SOFT PALETTES',
     badge: 'Soft pastel shades',
-    title: 'Pastel Color Codes: Soft HEX, RGB and HSL Values | The Color Picker',
+    title: 'Pastel Color Codes: Aesthetic, Cute & Rainbow Pastel Shades',
     description:
-      'Find soft pastel colors with simple names, HEX codes, RGB and HSL values. Copy mint, peach, lavender, and other gentle shades.',
-    subtitle: 'All 26 soft pastel colors with HEX, RGB and HSL values.',
+      'Browse pastel color codes with HEX and RGB values, from light and cute pastel to aesthetic, canvas, dark and rainbow pastel shades. Copy any color in one click.',
+    subtitle:
+      'Soft pastel color codes with HEX, RGB and HSL values, from light and cute pastel to aesthetic, canvas, dark and rainbow pastel shades.',
     intro: [
-      'Pastels are light, low-saturation colors that feel calm and gentle. This collection uses simple names like Mint, Peach, and Lavender with exact HEX values.',
-      'Click any tile to preview the color, then copy its HEX, RGB, or HSL code.',
+      'This pastel color codes list brings together 31 soft pastel shades with their exact HEX, RGB, and HSL values. From light pastel and cute pastel to aesthetic pastel, canvas pastel, dark pastel, and rainbow pastel palettes, the collection covers gentle pinks, mints, blues, and warm neutrals for websites, branding, UI, and digital art. Use the swatches above to compare pastel shades side by side and build a soft, cohesive palette.',
+      'Click any tile to preview the color and view its pastel color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any pastel in the Color Picker to generate matching shades, tints, and tones.',
     ],
     faqs: [
       {
-        question: 'What makes a color pastel?',
+        question: 'What is a pastel color code?',
         answer:
-          'Pastels usually have high lightness and low to medium saturation, which makes them look soft rather than vivid.',
+          'Pastel colors have high lightness and low to medium saturation, so they look soft rather than vivid. Common examples include Mint #A8E6CF, Peach #FFDAB9, Lavender #E6E6FA, Soft Pink #FFD1DC, and Baby Blue #AEE1F9.',
       },
       {
-        question: 'Are pastel colors good for websites?',
+        question: 'What are light pastel color codes?',
         answer:
-          'Yes, especially for backgrounds and cards. Keep text dark enough to maintain contrast.',
+          'Light pastel color codes include Light Pastel #F3E8FF, Cream #FFF8E7, Blush #FFE0E6, Cloud #F2F4F8, Ice Blue #D9F1F7, and Cotton Candy #FFD4E5.',
       },
       {
-        question: 'Can I use these pastel HEX codes in CSS?',
+        question: 'What are dark pastel color codes?',
         answer:
-          'Yes. Every HEX value on this page can be used directly in CSS, design tools, or image editors.',
+          'Dark pastel color codes are muted mid-tones rather than truly dark. Examples include Dark Pastel #B39EB5, Mauve #E3C9E3, Sage #C9DABF, Periwinkle #C7D2FE, Apricot #FFD8B1, and Sand #F4E4C8.',
       },
       {
-        question: 'What is the difference between pastel and neon?',
+        question: 'What are cute pastel color codes for designs?',
         answer:
-          'Pastels are muted and light, while neon colors are highly saturated and bright.',
+          'Cute pastel color codes include Cute Pastel #FFE5EC, Soft Pink #FFD1DC, Cotton Candy #FFD4E5, Peach #FFDAB9, Buttercream #FFF0C9, and Mint #A8E6CF.',
+      },
+      {
+        question: 'What are aesthetic pastel color codes?',
+        answer:
+          'Aesthetic pastel color codes use muted, dusty tones such as Aesthetic Pastel #E8D7E8, Lilac #D8C8F0, Sage #C9DABF, Mauve #E3C9E3, Seafoam #B2F2E4, and Canvas Pastel #F3E5D0.',
+      },
+      {
+        question: 'What are canvas pastel color codes?',
+        answer:
+          'Canvas pastel color codes are warm, neutral tones that look like painted canvas: Canvas Pastel #F3E5D0, Sand #F4E4C8, Cream #FFF8E7, Buttercream #FFF0C9, and Butter #FFF1A8.',
+      },
+      {
+        question: 'How do I build rainbow pastel color codes?',
+        answer:
+          'Combine Mint #A8E6CF, Sky #CDEBFF, Lavender #E6E6FA, Soft Pink #FFD1DC, Lemon #FFFACD, and Peach #FFDAB9. These rainbow pastel color codes keep the full spectrum soft and gentle.',
+      },
+      {
+        question: 'Can I use these pastel color codes in CSS?',
+        answer:
+          'Yes. Every HEX value on this page works directly in CSS, design tools, or image editors. Select any tile to copy its pastel color codes HEX, RGB, or HSL value, and use dark text for contrast on pale backgrounds.',
       },
     ],
     colors: [
@@ -838,6 +859,11 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       { name: 'Sand', hex: '#F4E4C8' },
       { name: 'Cloud', hex: '#F2F4F8' },
       { name: 'Buttercream', hex: '#FFF0C9' },
+      { name: 'Light Pastel', hex: '#F3E8FF' },
+      { name: 'Aesthetic Pastel', hex: '#E8D7E8' },
+      { name: 'Canvas Pastel', hex: '#F3E5D0' },
+      { name: 'Cute Pastel', hex: '#FFE5EC' },
+      { name: 'Dark Pastel', hex: '#B39EB5' },
     ],
   },
 ];

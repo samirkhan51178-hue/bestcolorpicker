@@ -41,7 +41,9 @@ const ogImageAlt =
                 ? 'Purple color codes: light, cute, aesthetic, dark and deep purple HEX and RGB values'
                 : page.slug === 'orange'
                   ? 'Orange color codes: light, burnt, neon, bright and dark orange HEX and RGB values'
-                  : page.title;
+                  : page.slug === 'pastel'
+                    ? 'Pastel color codes: aesthetic, cute, canvas, light, dark and rainbow pastel HEX and RGB values'
+                    : page.title;
 const webAppSchema =
   page.slug === 'minecraft' ||
   page.slug === 'roblox' ||
@@ -51,7 +53,8 @@ const webAppSchema =
   page.slug === 'blue' ||
   page.slug === 'green' ||
   page.slug === 'purple' ||
-  page.slug === 'orange'
+  page.slug === 'orange' ||
+  page.slug === 'pastel'
     ? {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -644,6 +647,54 @@ const webAppSchema =
           <h3 class="text-base font-semibold text-ink">Using all orange color codes in CSS and design</h3>
           <p class="mt-2 text-sm leading-6 text-body">
             To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #FFB347</code> or <code class="font-mono text-xs text-ink">color: rgb(204, 85, 0)</code>. There is no single answer for the <strong>best orange color codes</strong>: use light or cute orange for backgrounds, burnt orange for headings, and bright or neon orange for accents. Pair one soft shade with one deep shade and a single vivid highlight, then check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate orange color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker.
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.slug === 'pastel' && (
+    <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+        Complete guide to pastel color codes
+      </h2>
+      <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        Pastels are light, low-saturation colors that feel calm and gentle. The interactive <strong>pastel color codes</strong> list above collects 31 shades so you can compare swatches, check <strong>pastel color codes hex</strong> and <strong>pastel color codes rgb</strong> values, and copy any color in one click. Use this guide to explore <strong>aesthetic pastel color codes</strong>, <strong>canvas pastel color codes</strong>, <strong>cute pastel color codes</strong>, <strong>light pastel color codes</strong>, <strong>dark pastel color codes</strong>, and <strong>rainbow pastel color codes</strong>.
+      </p>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Pastel color codes HEX and RGB explained</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Each swatch pairs a color name with its hex and rgb values. Mint is <code class="font-mono text-xs text-ink">#A8E6CF</code> or <code class="font-mono text-xs text-ink">rgb(168, 230, 207)</code>, Peach is <code class="font-mono text-xs text-ink">#FFDAB9</code> or <code class="font-mono text-xs text-ink">rgb(255, 218, 185)</code>, Lavender is <code class="font-mono text-xs text-ink">#E6E6FA</code> or <code class="font-mono text-xs text-ink">rgb(230, 230, 250)</code>, Soft Pink is <code class="font-mono text-xs text-ink">#FFD1DC</code> or <code class="font-mono text-xs text-ink">rgb(255, 209, 220)</code>, Baby Blue is <code class="font-mono text-xs text-ink">#AEE1F9</code> or <code class="font-mono text-xs text-ink">rgb(174, 225, 249)</code>, and Cute Pastel is <code class="font-mono text-xs text-ink">#FFE5EC</code> or <code class="font-mono text-xs text-ink">rgb(255, 229, 236)</code>. Select a tile to copy the <strong>pastel color codes HEX</strong> or RGB values for CSS.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Light and cute pastel color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Light pastel color codes</strong> and <strong>cute pastel color codes</strong> create soft, friendly surfaces. Light Pastel (<code class="font-mono text-xs text-ink">#F3E8FF</code>), Cute Pastel (<code class="font-mono text-xs text-ink">#FFE5EC</code>), Soft Pink (<code class="font-mono text-xs text-ink">#FFD1DC</code>), Cotton Candy (<code class="font-mono text-xs text-ink">#FFD4E5</code>), Cream (<code class="font-mono text-xs text-ink">#FFF8E7</code>), and Blush (<code class="font-mono text-xs text-ink">#FFE0E6</code>) suit backgrounds, cards, and gentle illustrations. Pair these pale colors with dark grey or warm brown text for readable contrast.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Aesthetic and canvas pastel color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Aesthetic pastel color codes</strong> use muted, dusty tones for calm layouts. Aesthetic Pastel (<code class="font-mono text-xs text-ink">#E8D7E8</code>), Lilac (<code class="font-mono text-xs text-ink">#D8C8F0</code>), Sage (<code class="font-mono text-xs text-ink">#C9DABF</code>), Mauve (<code class="font-mono text-xs text-ink">#E3C9E3</code>), and Seafoam (<code class="font-mono text-xs text-ink">#B2F2E4</code>) sit between pink, purple, and green. <strong>Canvas pastel color codes</strong> add warm neutrals such as Canvas Pastel (<code class="font-mono text-xs text-ink">#F3E5D0</code>) and Sand (<code class="font-mono text-xs text-ink">#F4E4C8</code>) for branding, packaging, and editorial layouts.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Dark and rainbow pastel color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Dark pastel color codes</strong> are muted mid-tones that add depth without becoming harsh. Try Dark Pastel (<code class="font-mono text-xs text-ink">#B39EB5</code>), Mauve (<code class="font-mono text-xs text-ink">#E3C9E3</code>), Sage (<code class="font-mono text-xs text-ink">#C9DABF</code>), Periwinkle (<code class="font-mono text-xs text-ink">#C7D2FE</code>), or Apricot (<code class="font-mono text-xs text-ink">#FFD8B1</code>). For <strong>rainbow pastel color codes</strong>, combine Mint (<code class="font-mono text-xs text-ink">#A8E6CF</code>), Sky (<code class="font-mono text-xs text-ink">#CDEBFF</code>), Lavender (<code class="font-mono text-xs text-ink">#E6E6FA</code>), Soft Pink (<code class="font-mono text-xs text-ink">#FFD1DC</code>), Lemon (<code class="font-mono text-xs text-ink">#FFFACD</code>), and Peach (<code class="font-mono text-xs text-ink">#FFDAB9</code>).
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
+          <h3 class="text-base font-semibold text-ink">Using pastel color codes in CSS and design</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #A8E6CF</code> or <code class="font-mono text-xs text-ink">color: rgb(255, 209, 220)</code>. Assign roles to your pastel shades: Cream or Light Pastel for backgrounds, Aesthetic Pastel or Canvas Pastel for sections, Dark Pastel for borders, and Cute Pastel or rainbow pastel accents for highlights. Keep body text dark and check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate pastel color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker.
           </p>
         </div>
       </div>
