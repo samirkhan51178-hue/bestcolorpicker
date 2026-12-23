@@ -2,36 +2,129 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FormatConverter from '../components/FormatConverter.astro';
 
+const pageTitle = 'RGB to HSV Converter — Convert RGB to HSV Online Free';
+const pageDescription =
+  'Free online RGB to HSV converter. Convert 0–255 Red, Green, and Blue channels into Hue, Saturation, and Value (HSV / HSB) values instantly with live preview.';
+const canonicalUrl = 'https://thecolorpicker.com/rgb-to-hsv';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'RGB to HSV Converter',
+  url: canonicalUrl,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+};
+
 const paragraphs = [
   'HSV (Hue, Saturation, Value), also known as HSB (Hue, Saturation, Brightness), models colors the way artists mix paint and light—separating the pure hue angle (0°–360°) from color intensity (Saturation, 0%–100%) and brightness (Value, 0%–100%). To convert RGB to HSV, normalize R, G, and B to 0–1, set Value V = max(R, G, B), compute Saturation S = (V - min) / V, and derive Hue from the dominant channel.',
   'Worked example: Take rgb(255, 87, 51). Normalized values are 1.0, 0.341, and 0.2. Maximum is 1.0 (V = 100%), minimum is 0.2, delta is 0.8, so S = 80% and H = 11°, giving hsv(11, 80%, 100%).',
+  'Use the RGB to HSV converter above to turn any Red, Green, and Blue channel values into Hue, Saturation, and Value coordinates instantly—no signup, no uploads, and every calculation runs privately in your browser.',
 ];
 
 const faqs = [
   {
     question: 'Is HSV the same as HSB?',
-    answer: 'Yes. HSV (Hue, Saturation, Value) and HSB (Hue, Saturation, Brightness) are two names for the exact same color model.',
+    answer:
+      'Yes. HSV (Hue, Saturation, Value) and HSB (Hue, Saturation, Brightness) are two names for the exact same color model. Adobe and design tools often label it HSB, while CSS, OpenCV, and color-picker libraries usually call it HSV.',
   },
   {
     question: 'How is HSV different from HSL?',
-    answer: 'In HSV, 100% Value with 100% Saturation gives a pure vivid hue, whereas in HSL pure vivid hues sit at 50% Lightness and 100% Lightness is always white.',
+    answer:
+      'In HSV, 100% Value with 100% Saturation gives a pure vivid hue, and adding white paint reduces Saturation. In HSL, pure vivid hues sit at 50% Lightness and 100% Lightness is always white regardless of Saturation.',
   },
   {
     question: 'What are the valid RGB input ranges?',
-    answer: 'Enter integer values from 0 to 255 for Red (R), Green (G), and Blue (B).',
+    answer:
+      'Enter integer values from 0 to 255 for Red (R), Green (G), and Blue (B). The converter clamps out-of-range values and normalizes each channel by dividing by 255 before computing HSV.',
+  },
+  {
+    question: 'How do I convert RGB to HSV manually?',
+    answer:
+      'Divide R, G, and B by 255 to get 0–1 values. Set Value to the largest channel. Compute delta = max - min; if max is 0, Saturation and Hue are 0. Otherwise Saturation = delta / max, and Hue depends on which channel is largest: 60 × ((G - B) / delta) for Red, 60 × (2 + (B - R) / delta) for Green, or 60 × (4 + (R - G) / delta) for Blue, adjusted modulo 360 if negative.',
+  },
+  {
+    question: 'What happens for black, white, and grays?',
+    answer:
+      'For black rgb(0, 0, 0), Value is 0% and Hue and Saturation are 0°. For white and neutral grays, the maximum and minimum channels are equal, so delta is 0, making Saturation 0% while Value reflects the channel brightness (for example white is 100%).',
+  },
+  {
+    question: 'Why use RGB to HSV conversion in programming?',
+    answer:
+      'HSV separates hue from brightness and saturation, which makes color thresholding, object tracking, color sliders, and generating harmonious palettes far easier than manipulating raw RGB channels. It is widely used in OpenCV, image editing, games, and UI color pickers.',
+  },
+  {
+    question: 'Can I use the HSV output directly in CSS?',
+    answer:
+      'CSS does not natively accept hsv() colors in most browsers. Use the HSV value for editing and sliders, then convert it to HSL, HEX, or RGB before pasting it into production stylesheets.',
+  },
+  {
+    question: 'Is this RGB to HSV converter online free and private?',
+    answer:
+      'Yes. This RGB to HSV converter is completely free, requires no account, and performs every conversion locally in your browser without sending any values to a server.',
   },
 ];
 ---
 
 <ToolLayout
-  title="RGB to HSV Converter — The Color Picker"
-  description="Convert 0–255 RGB channels into Hue, Saturation, and Value (HSV / HSB) coordinates instantly with live preview."
-  h1="RGB to HSV"
-  subtitle="Convert RGB channel values into HSV (HSB) coordinates."
+  title={pageTitle}
+  description={pageDescription}
+  h1="RGB to HSV Converter"
+  subtitle="Convert 0–255 RGB channel values into HSV (HSB) color coordinates online in real time."
   centeredHero
   slug="rgb-to-hsv"
+  ogImageAlt="RGB to HSV Converter — convert RGB channels to HSV / HSB values online"
   intro={paragraphs}
   faqs={faqs}
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
   <FormatConverter from="rgb" to="hsv" initialChannels={[255, 87, 51]} />
+
+  <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+    <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      About this online RGB to HSV color converter
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+      Our <strong>RGB to HSV converter</strong> translates Red, Green, and Blue channel values into Hue, Saturation, and Value (also called HSB) coordinates in real time. Whether you are tuning color sliders for a paint app, writing OpenCV masks, or building shader uniforms that respond to brightness, this <strong>RGB to HSV converter online</strong> removes the guesswork. Enter any valid <code class="font-mono text-xs text-ink">rgb(r, g, b)</code> values—or drag the sliders—and copy the formatted <code class="font-mono text-xs text-ink">hsv(h, s%, v%)</code> result in one click.
+    </p>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Understanding RGB to HSV conversion</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          RGB describes light directly as additive Red, Green, and Blue intensities from <code class="font-mono text-xs text-ink">0</code> to <code class="font-mono text-xs text-ink">255</code>. HSV reshapes those numbers into a cylindrical model built for human perception: Hue (<code class="font-mono text-xs text-ink">0°</code>–<code class="font-mono text-xs text-ink">360°</code>) identifies the color family on the wheel, Saturation (<code class="font-mono text-xs text-ink">0%</code>–<code class="font-mono text-xs text-ink">100%</code>) measures how pure that hue is, and Value (<code class="font-mono text-xs text-ink">0%</code>–<code class="font-mono text-xs text-ink">100%</code>) tracks overall brightness. Performing an <strong>RGB to HSV conversion</strong> lets you adjust brightness and purity without disturbing the underlying hue angle.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Why convert RGB to HSV for code and design?</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Raw RGB channels couple color and brightness tightly: darkening a blue by lowering its channels also changes how developers read the numbers. When you <strong>convert RGB to HSV</strong>, brightness becomes a single independent value, which makes tasks like recoloring sprites, tracking colored objects in video, or generating highlight and shadow variants much simpler. A dedicated <strong>color converter RGB to HSV</strong> is especially useful when inspecting a brand token such as <code class="font-mono text-xs text-ink">rgb(255, 87, 51)</code> and discovering it equals <code class="font-mono text-xs text-ink">hsv(11, 80%, 100%)</code>—a vivid orange-red at full brightness.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">How to convert RGB to HSV step by step</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          To <strong>convert RGB to HSV</strong> manually, normalize each channel by dividing by 255, then let <code class="font-mono text-xs text-ink">max</code> and <code class="font-mono text-xs text-ink">min</code> be the largest and smallest channel values. Value is V = max, Saturation is S = (max - min) / max when max is above 0, and <code class="font-mono text-xs text-ink">delta = max - min</code> drives Hue. Depending on which channel equals max, Hue is <code class="font-mono text-xs text-ink">60 × ((G - B) / delta)</code>, <code class="font-mono text-xs text-ink">60 × (2 + (B - R) / delta)</code>, or <code class="font-mono text-xs text-ink">60 × (4 + (R - G) / delta)</code>; add 360 if the result is negative. Pure red <code class="font-mono text-xs text-ink">rgb(255, 0, 0)</code> is <code class="font-mono text-xs text-ink">hsv(0, 100%, 100%)</code>, while white is <code class="font-mono text-xs text-ink">hsv(0, 0%, 100%)</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">HSV scales, additions, and related converters</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every conversion in this <strong>RGB to HSV</strong> tool also updates a seven-step strip of lighter tints and darker shades below the preview. Hover over any swatch to reveal its HEX value and click to copy it. Need to go the other direction or target another color model? Use our <a href="/hsv-to-rgb" class="text-link hover:underline">HSV to RGB</a>, <a href="/rgb-to-hsl" class="text-link hover:underline">RGB to HSL</a>, or <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a> converters for equally instant results.
+        </p>
+      </div>
+    </div>
+  </section>
 </ToolLayout>
