@@ -1,31 +1,88 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import { CONVERTER_TOOLS } from '../data/tools';
+
+const pageTitle = 'Color Converter: HEX, RGB, HSL, CMYK & HSV';
+const pageDescription =
+  'Free online color converter for HEX, RGB, HSL, HSV, CMYK and RGBA. Convert colors in your browser with formulas, examples and one-click copy.';
+const canonicalUrl = 'https://thecolorpicker.com/color-converter';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Color Converter',
+  url: canonicalUrl,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+};
 ---
 
 <ToolLayout
-  title="Color Converter — HEX, RGB, HSL, CMYK & OKLCH | The Color Picker"
-  description="Convert colors between HEX, RGB, HSL, CMYK, and OKLCH formats. Access dedicated converters with formulas, worked examples, and instant copy."
+  title={pageTitle}
+  description={pageDescription}
   h1="Color Converter"
-  subtitle="Convert colors between HEX, RGB, HSL, CMYK, and OKLCH in one place."
+  subtitle="Convert colors between HEX, RGB, HSL, HSV, CMYK, and RGBA in one place."
   badges={['Free', 'No signup', 'Works in your browser']}
   centeredHero
   slug="color-converter"
+  ogImageAlt="Color converter for HEX, RGB, HSL, HSV, CMYK and RGBA color codes"
   intro={[
-    'Convert any color between web and print formats in one place, or open a dedicated converter below for step-by-step formulas and worked examples.',
-    'All conversions run client-side in your browser with automatic clamping for out-of-range inputs and support for 3-digit shorthand HEX.',
+    'This free color converter brings every color format you need into one place. Convert colors between HEX, RGB, HSL, HSV, CMYK, and RGBA with dedicated tools for each direction, including HEX to RGB, RGB to HEX, HEX to HSL, HSL to HEX, RGB to HSL, HEX to CMYK, CMYK to RGB, RGB to HSV, RGBA to HEX, and more. Each converter runs instantly in your browser and shows a live preview alongside copy-ready values.',
+    'Color formats serve different jobs: HEX and RGB for screens and CSS, HSL and HSV for picking and adjusting shades, CMYK for print, and RGBA when you need transparency. Use this color converter hub to jump to the right conversion, check the formula, and copy the result for your design tool, stylesheet, or script without installing anything.',
   ]}
   faqs={[
     {
       question: 'Which color conversions are available?',
-      answer: 'Dedicated pages are available for HEX to RGB, RGB to HEX, HEX to HSL, RGB to HSL, HEX to CMYK, and OKLCH.',
+      answer:
+        'You can convert between HEX, RGB, RGBA, HSL, HSV, and CMYK. Dedicated pages include HEX to RGB, RGB to HEX, HEX to HSL, HSL to HEX, HEX to CMYK, CMYK to RGB, HEX to RGBA, RGBA to HEX, RGB to HSV, and HSV to RGB.',
     },
     {
-      question: 'Are 3-digit HEX codes and lowercase inputs supported?',
-      answer: 'Yes. Shorthand codes like #F53, uppercase or lowercase letters, and optional # prefixes are all supported.',
+      question: 'Is this color converter free and private?',
+      answer:
+        'Yes. Every color converter on this page runs locally in your browser with no signup, no uploads, and unlimited conversions. Your color values stay on your device.',
+    },
+    {
+      question: 'Which color format should I use for web and print?',
+      answer:
+        'Use HEX, RGB, or RGBA for screens, CSS, and digital design. Use HSL or HSV when you want to adjust lightness, saturation, or brightness. Use CMYK when preparing artwork for print, where colors are mixed with ink rather than light.',
+    },
+    {
+      question: 'Does the color converter support 3-digit HEX and alpha transparency?',
+      answer:
+        'Yes. Shorthand codes such as #F53 are expanded automatically, and alpha formats are supported through HEX to RGBA, RGBA to HEX, and 8-digit HEX values.',
+    },
+    {
+      question: 'What is the difference between HSL and HSV?',
+      answer:
+        'Both describe hue and saturation. HSL adds lightness, which ranges from black to white, while HSV adds value or brightness, which ranges from black to the pure hue. HSL is convenient for tint and shade scales, and HSV is common in color pickers.',
+    },
+    {
+      question: 'Can I convert CMYK back to RGB or HEX?',
+      answer:
+        'Yes. Use CMYK to RGB for screen channels or CMYK to HEX for web colors. Keep in mind that print CMYK and screen RGB use different color spaces, so very bright colors may shift slightly between them.',
+    },
+    {
+      question: 'How do I convert a color in CSS?',
+      answer:
+        'HEX and RGB values work directly in CSS, for example color: #FF5733 or background-color: rgb(255, 87, 51). Our converter pages show the formulas and worked examples, such as #FF5733 becoming rgb(255, 87, 51).',
+    },
+    {
+      question: 'Do the color converter tools work on mobile?',
+      answer:
+        'Yes. All converters are browser-based and work on desktop and mobile. Open any converter, enter a value, and copy the result without installing an app.',
     },
   ]}
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {CONVERTER_TOOLS.map((tool) => (
       <a
@@ -37,4 +94,50 @@ import { CONVERTER_TOOLS } from '../data/tools';
       </a>
     ))}
   </div>
+
+  <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+    <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      How to use this color converter
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+      A <strong>color converter</strong> translates one color model into another while keeping the same visual color. Use this hub to choose the right conversion for web, print, or transparency, open the dedicated page, and copy the result. Every tool on this color converter page is free, works on mobile, and runs entirely in your browser.
+    </p>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">HEX and RGB color converter</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          HEX and RGB describe screen colors with different notation. A HEX code packs three base-16 pairs into one string, while RGB lists red, green, and blue channels from 0 to 255. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a> converter splits #FF5733 into rgb(255, 87, 51), and the <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a> converter reverses the process for CSS and design tools.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">HSL and HSV color converter</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          HSL and HSV describe colors with hue and saturation plus a third channel for lightness or value. Use <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a>, <a href="/hsl-to-hex" class="text-link hover:underline">HSL to HEX</a>, <a href="/rgb-to-hsl" class="text-link hover:underline">RGB to HSL</a>, <a href="/hsl-to-rgb" class="text-link hover:underline">HSL to RGB</a>, <a href="/rgb-to-hsv" class="text-link hover:underline">RGB to HSV</a>, and <a href="/hsv-to-rgb" class="text-link hover:underline">HSV to RGB</a> when building palettes, dark modes, or color pickers.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">CMYK and print color converter</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          CMYK uses cyan, magenta, yellow, and black ink percentages for print work, while RGB and HEX use light for screens. Convert between them with <a href="/hex-to-cmyk" class="text-link hover:underline">HEX to CMYK</a>, <a href="/rgb-to-cmyk" class="text-link hover:underline">RGB to CMYK</a>, <a href="/cmyk-to-rgb" class="text-link hover:underline">CMYK to RGB</a>, and <a href="/cmyk-to-hex" class="text-link hover:underline">CMYK to HEX</a>. Screen colors can look brighter than the printed result, so preview before sending artwork to press.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">RGBA and transparency color converter</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          RGBA adds an alpha channel to RGB so a color can be partly transparent. Use <a href="/hex-to-rgba" class="text-link hover:underline">HEX to RGBA</a> and <a href="/rgba-to-hex" class="text-link hover:underline">RGBA to HEX</a> for overlays, shadows, glass effects, and CSS backgrounds. The converters accept 3-digit shorthand, 6-digit HEX, 8-digit HEX with alpha, and RGBA values with alpha decimals.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
+        <h3 class="text-base font-semibold text-ink">Tips for accurate color converter results</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Enter values with or without a leading # and use uppercase or lowercase letters; the color converter handles both. Out-of-range channels are clamped automatically, and every conversion shows a live preview so you can verify the result. For quick CSS, paste a HEX or RGB value directly, such as <code class="font-mono text-xs text-ink">background-color: #FF5733</code> or <code class="font-mono text-xs text-ink">color: rgb(255, 87, 51)</code>. For manual math, each converter page includes the formula and a worked example.
+        </p>
+      </div>
+    </div>
+  </section>
 </ToolLayout>
