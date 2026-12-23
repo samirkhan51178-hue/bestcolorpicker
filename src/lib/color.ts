@@ -488,6 +488,54 @@ export function getShadesAndTints(r: number, g: number, b: number): string[] {
   });
 }
 
+export interface ColorVariations {
+  tailwind: string[];
+  shades: string[];
+  tints: string[];
+  tones: string[];
+}
+
+function mixRgb(a: RGB, b: RGB, t: number): RGB {
+  const amount = clamp(t, 0, 1);
+  return {
+    r: Math.round(a.r + (b.r - a.r) * amount),
+    g: Math.round(a.g + (b.g - a.g) * amount),
+    b: Math.round(a.b + (b.b - a.b) * amount),
+  };
+}
+
+export function getColorVariations(r: number, g: number, b: number): ColorVariations {
+  const base: RGB = { r: clamp(Math.round(r), 0, 255), g: clamp(Math.round(g), 0, 255), b: clamp(Math.round(b), 0, 255) };
+  const white: RGB = { r: 255, g: 255, b: 255 };
+  const black: RGB = { r: 0, g: 0, b: 0 };
+  const toHex = (c: RGB) => rgbToHex(c.r, c.g, c.b);
+
+  const tailwind = [
+    mixRgb(base, white, 0.95),
+    mixRgb(base, white, 0.88),
+    mixRgb(base, white, 0.76),
+    mixRgb(base, white, 0.62),
+    mixRgb(base, white, 0.42),
+    base,
+    mixRgb(base, black, 0.15),
+    mixRgb(base, black, 0.3),
+    mixRgb(base, black, 0.45),
+    mixRgb(base, black, 0.6),
+    mixRgb(base, black, 0.72),
+  ].map(toHex);
+
+  const shades = Array.from({ length: 10 }, (_, i) => toHex(mixRgb(base, black, i / 9)));
+  const tints = Array.from({ length: 10 }, (_, i) => toHex(mixRgb(base, white, 0.9 * (9 - i) / 9)));
+
+  const { h, s, l } = rgbToHsl(base.r, base.g, base.b);
+  const tones = Array.from({ length: 10 }, (_, i) => {
+    const rgb = hslToRgb(h, s * (1 - i / 9), l);
+    return toHex(rgb);
+  });
+
+  return { tailwind, shades, tints, tones };
+}
+
 /**
  * Extracts a diverse dominant palette from raw Canvas ImageData using
  * quantized bucketing + perceptual Euclidean distance filtering.
