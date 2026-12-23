@@ -136,6 +136,11 @@
   flex-grow: 1.8;
 }
 
+.swatch-strip-palette .swatch-strip-item:hover,
+.swatch-strip-palette .swatch-strip-item:focus-within {
+  flex-grow: 1;
+}
+
 .swatch-strip-label {
   opacity: 0;
   transform: translateY(4px);
