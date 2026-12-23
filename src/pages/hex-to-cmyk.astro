@@ -2,6 +2,26 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FormatConverter from '../components/FormatConverter.astro';
 
+const pageTitle = 'HEX to CMYK Converter — Convert HEX Color Codes to CMYK Online';
+const pageDescription =
+  'Free online HEX to CMYK converter. Convert 3-digit and 6-digit HEX color codes into print-ready CMYK ink percentages instantly with live preview and formula.';
+const canonicalUrl = 'https://thecolorpicker.com/hex-to-cmyk';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'HEX to CMYK Converter',
+  url: canonicalUrl,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+};
+
 const paragraphs = [
   'HEX represents additive screen light (Red, Green, Blue), whereas CMYK represents subtractive print ink (Cyan, Magenta, Yellow, Key/Black). First convert HEX to 0–1 RGB fractions; Black (K) is 1 minus the brightest RGB channel, and Cyan, Magenta, and Yellow are calculated from the remaining ink needed after subtracting K.',
   'Worked example: For #FF5733, RGB is (255, 87, 51) or (1.0, 0.341, 0.2). The brightest channel is 1.0, so K = 1 − 1.0 = 0%. Cyan is (1 − 1.0) = 0%, Magenta is (1 − 0.341) ≈ 66%, and Yellow is (1 − 0.2) = 80%, giving cmyk(0%, 66%, 80%, 0%).',
@@ -10,32 +30,90 @@ const paragraphs = [
 const faqs = [
   {
     question: 'Why do bright neon HEX colors look duller when printed in CMYK?',
-    answer: 'Screens emit light and can display vibrant RGB colors (like #00FF88) that fall outside the physical ink gamut of standard CMYK printers.',
+    answer:
+      'Screens emit light and can display vibrant RGB colors (like #00FF88) that fall outside the physical ink gamut of standard CMYK printers.',
   },
   {
     question: 'What does the K stand for in CMYK?',
-    answer: 'K stands for Key (black ink), which is added separately to produce deep shadows and crisp text without mixing heavy layers of cyan, magenta, and yellow.',
+    answer:
+      'K stands for Key (black ink), which is added separately to produce deep shadows and crisp text without mixing heavy layers of cyan, magenta, and yellow.',
   },
   {
     question: 'What CMYK value does pure black #000000 produce?',
-    answer: 'Pure black #000000 converts to cmyk(0%, 0%, 0%, 100%) — 100% Key black ink and 0% of the other three inks.',
+    answer:
+      'Pure black #000000 converts to cmyk(0%, 0%, 0%, 100%) — 100% Key black ink and 0% of the other three inks.',
   },
   {
     question: 'Is this mathematical conversion enough for professional offset printing?',
-    answer: 'This tool gives an accurate sRGB-to-CMYK baseline. For commercial press runs, always confirm final swatches against your printer’s ICC profile (such as Coated FOGRA39 or SWOP).',
+    answer:
+      'This tool gives an accurate sRGB-to-CMYK baseline. For commercial press runs, always confirm final swatches against your printer’s ICC profile (such as Coated FOGRA39 or SWOP).',
+  },
+  {
+    question: 'Are 3-digit shorthand HEX codes supported?',
+    answer:
+      'Yes. Shorthand codes like #F53 expand automatically to #FF5533 before calculating Cyan, Magenta, Yellow, and Key percentages.',
+  },
+  {
+    question: 'Is this HEX to CMYK converter online free and private?',
+    answer:
+      'Yes. All color calculations run locally in your browser with no server uploads, no signup, and unlimited conversions.',
   },
 ];
 ---
 
 <ToolLayout
-  title="HEX to CMYK Converter — The Color Picker"
-  description="Convert web HEX codes to print-ready CMYK percentages instantly. Includes formula breakdown, live preview swatch, and all color formats."
-  h1="HEX to CMYK"
-  subtitle="Convert HEX color codes to CMYK percentages in real time."
+  title={pageTitle}
+  description={pageDescription}
+  h1="HEX to CMYK Converter"
+  subtitle="Convert HEX to CMYK ink percentages online in real time for print and brand design."
   centeredHero
   slug="hex-to-cmyk"
+  ogImageAlt="HEX to CMYK Converter — convert HEX color codes to CMYK online"
   intro={paragraphs}
   faqs={faqs}
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
   <FormatConverter from="hex" to="cmyk" initialValue="#FF5733" />
+
+  <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+    <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      About this online HEX to CMYK color converter
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+      Our <strong>HEX to CMYK converter online</strong> translates digital hexadecimal web colors into print-ready Cyan, Magenta, Yellow, and Key (Black) ink percentages in real time. Designed to be the <strong>best HEX to CMYK converter</strong> for fast daily workflows, it lets you <strong>convert HEX to CMYK</strong> without opening heavy desktop publishing software. Paste any 3- or 6-digit HEX code—or click <em>Pick</em> to choose a shade visually—and copy the formatted <code class="font-mono text-xs text-ink">cmyk(c%, m%, y%, k%)</code> output in one click with this <strong>HEX to CMYK color converter</strong>.
+    </p>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Understanding color HEX to CMYK</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Web browsers mix additive light (Red, Green, and Blue), whereas printing presses layer subtractive inks (Cyan, Magenta, Yellow, and Black) onto paper. Translating a <strong>color HEX to CMYK</strong> bridges those two worlds so your brochures, business cards, and packaging stay true to your digital brand palette. Whenever you need to match a website button to a printed flyer, a reliable <strong>HEX to CMYK color</strong> calculation gives you an accurate starting ink mix before press proofing.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Converting HEX to CMYK and RGB workflows</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Because HEX is simply a base-16 shorthand for RGB, <strong>converting HEX to CMYK</strong> always passes through RGB channels under the hood. Designers frequently compare <strong>HEX to CMYK and RGB</strong> values side by side when preparing multi-channel brand guidelines for both web and print teams. Using a dedicated <strong>color converter HEX to CMYK</strong> ensures everyone on your team works from consistent percentages rather than eyeballing swatches on different monitors.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">How HEX to CMYK conversion works</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every <strong>HEX to CMYK conversion</strong> follows a clean four-step formula. First, decode the HEX code into 0–255 Red, Green, and Blue integers and divide each by <code class="font-mono text-xs text-ink">255</code> to get <code class="font-mono text-xs text-ink">r</code>, <code class="font-mono text-xs text-ink">g</code>, and <code class="font-mono text-xs text-ink">b</code> between <code class="font-mono text-xs text-ink">0</code> and <code class="font-mono text-xs text-ink">1</code>. Next, find Key (Black) as <code class="font-mono text-xs text-ink">K = 1 - max(r, g, b)</code>. If <code class="font-mono text-xs text-ink">K === 1</code>, Cyan, Magenta, and Yellow are <code class="font-mono text-xs text-ink">0%</code>; otherwise <code class="font-mono text-xs text-ink">C = (1 - r - K) / (1 - K)</code>, <code class="font-mono text-xs text-ink">M = (1 - g - K) / (1 - K)</code>, and <code class="font-mono text-xs text-ink">Y = (1 - b - K) / (1 - K)</code>. For example, <code class="font-mono text-xs text-ink">#0070F3</code> converts to <code class="font-mono text-xs text-ink">cmyk(100%, 54%, 0%, 5%)</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Shades, tints, and related converters</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every time you enter a code in this <strong>HEX to CMYK</strong> tool, a seven-step strip of lighter tints and darker shades updates automatically underneath the preview. Hover over any swatch to reveal its HEX code and click to copy it. Need to go the other way or work in another color space? Try our <a href="/cmyk-to-hex" class="text-link hover:underline">CMYK to HEX</a>, <a href="/cmyk-to-rgb" class="text-link hover:underline">CMYK to RGB</a>, <a href="/rgb-to-cmyk" class="text-link hover:underline">RGB to CMYK</a>, or <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a> converters linked below.
+        </p>
+      </div>
+    </div>
+  </section>
 </ToolLayout>
