@@ -39,7 +39,9 @@ const ogImageAlt =
               ? 'Green color codes: light, sage, mint, forest and dark green HEX and RGB values'
               : page.slug === 'purple'
                 ? 'Purple color codes: light, cute, aesthetic, dark and deep purple HEX and RGB values'
-                : page.title;
+                : page.slug === 'orange'
+                  ? 'Orange color codes: light, burnt, neon, bright and dark orange HEX and RGB values'
+                  : page.title;
 const webAppSchema =
   page.slug === 'minecraft' ||
   page.slug === 'roblox' ||
@@ -48,7 +50,8 @@ const webAppSchema =
   page.slug === 'yellow' ||
   page.slug === 'blue' ||
   page.slug === 'green' ||
-  page.slug === 'purple'
+  page.slug === 'purple' ||
+  page.slug === 'orange'
     ? {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -593,6 +596,54 @@ const webAppSchema =
           <h3 class="text-base font-semibold text-ink">Using all purple color codes in CSS and design</h3>
           <p class="mt-2 text-sm leading-6 text-body">
             There is no single answer for the <strong>best purple color codes</strong>, because <strong>good purple color codes</strong> depend on contrast and mood. Use Light Purple for backgrounds, Deep Purple for headings, and Rebecca Purple or Medium Purple for actions. Pair a light purple with a deep purple heading and one vivid accent, then check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate purple color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker.
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.slug === 'orange' && (
+    <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+        Complete guide to orange color codes
+      </h2>
+      <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        Orange ranges from pale peach to vivid neon and deep rust. The interactive <strong>orange color codes</strong> list above collects 26 shades so you can compare swatches, check <strong>orange color codes hex</strong> and <strong>orange color codes rgb</strong> values, and copy any color in one click. Use this guide to explore <strong>shades of orange color codes</strong>, from <strong>light orange color codes</strong> and <strong>burnt orange color codes</strong> to <strong>dark orange color codes</strong>, <strong>neon orange color codes</strong>, <strong>bright orange color codes</strong>, and <strong>cute orange color codes</strong>.
+      </p>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Orange color codes HEX and RGB explained</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Each swatch pairs a color name with its hex and rgb values. Standard Orange is <code class="font-mono text-xs text-ink">#FFA500</code> or <code class="font-mono text-xs text-ink">rgb(255, 165, 0)</code>, Light Orange is <code class="font-mono text-xs text-ink">#FFB347</code> or <code class="font-mono text-xs text-ink">rgb(255, 179, 71)</code>, Burnt Orange is <code class="font-mono text-xs text-ink">#CC5500</code> or <code class="font-mono text-xs text-ink">rgb(204, 85, 0)</code>, Neon Orange is <code class="font-mono text-xs text-ink">#FF5F1F</code> or <code class="font-mono text-xs text-ink">rgb(255, 95, 31)</code>, Bright Orange is <code class="font-mono text-xs text-ink">#FF7F11</code> or <code class="font-mono text-xs text-ink">rgb(255, 127, 17)</code>, and Cute Orange is <code class="font-mono text-xs text-ink">#FFB07C</code> or <code class="font-mono text-xs text-ink">rgb(255, 176, 124)</code>. Select a tile to copy the <strong>orange color codes HEX</strong> or RGB values for CSS.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Light, cute, and pretty orange color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Light orange color codes</strong> and <strong>cute orange color codes</strong> create warm, friendly surfaces. Light Orange (<code class="font-mono text-xs text-ink">#FFB347</code>), Cute Orange (<code class="font-mono text-xs text-ink">#FFB07C</code>), Pretty Orange (<code class="font-mono text-xs text-ink">#FF9E80</code>), Peach Puff (<code class="font-mono text-xs text-ink">#FFDAB9</code>), Moccasin (<code class="font-mono text-xs text-ink">#FFE4B5</code>), and Navajo White (<code class="font-mono text-xs text-ink">#FFDEAD</code>) suit backgrounds, cards, and gentle illustrations. Pair these pale oranges with dark brown or charcoal text for readable contrast.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Burnt and dark orange color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Burnt orange color codes</strong> and <strong>dark orange color codes</strong> add depth for headings, borders, and autumn palettes. Burnt Orange (<code class="font-mono text-xs text-ink">#CC5500</code>), Dark Orange (<code class="font-mono text-xs text-ink">#FF8C00</code>), Chocolate (<code class="font-mono text-xs text-ink">#D2691E</code>), Sienna (<code class="font-mono text-xs text-ink">#A0522D</code>), Saddle Brown (<code class="font-mono text-xs text-ink">#8B4513</code>), and Peru (<code class="font-mono text-xs text-ink">#CD853F</code>) range from rust to warm brown. Test white text on the darkest shades before using them for buttons or navigation.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Neon and bright orange color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Neon orange color codes</strong> and <strong>bright orange color codes</strong> bring high energy to buttons, badges, and highlights. Neon Orange (<code class="font-mono text-xs text-ink">#FF5F1F</code>), Bright Orange (<code class="font-mono text-xs text-ink">#FF7F11</code>), Orange (<code class="font-mono text-xs text-ink">#FFA500</code>), Orange Red (<code class="font-mono text-xs text-ink">#FF4500</code>), Tomato (<code class="font-mono text-xs text-ink">#FF6347</code>), and Coral (<code class="font-mono text-xs text-ink">#FF7F50</code>) stand out for calls to action. Because these shades are vivid, use them in small areas and check contrast with dark or white text.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
+          <h3 class="text-base font-semibold text-ink">Using all orange color codes in CSS and design</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #FFB347</code> or <code class="font-mono text-xs text-ink">color: rgb(204, 85, 0)</code>. There is no single answer for the <strong>best orange color codes</strong>: use light or cute orange for backgrounds, burnt orange for headings, and bright or neon orange for accents. Pair one soft shade with one deep shade and a single vivid highlight, then check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate orange color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker.
           </p>
         </div>
       </div>

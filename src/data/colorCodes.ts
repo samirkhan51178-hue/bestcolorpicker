@@ -695,40 +695,67 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     slug: 'orange',
     name: 'Orange Color Codes',
     label: 'CITRUS ORANGES',
-    badge: 'CSS color names',
-    title: 'Orange Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    badge: 'CSS + popular names',
+    title: 'Orange Color Codes: HEX, RGB, Burnt & Neon Orange Shades',
     description:
-      'Discover orange shades with standard CSS names, HEX codes, RGB and HSL values. Copy citrus, coral, and warm brown-orange tones instantly.',
-    subtitle: 'All 20 orange shades with HEX, RGB and HSL values.',
+      'Browse orange color codes from light orange and burnt orange to dark orange, neon orange, bright orange and cute orange. Copy any HEX or RGB value in one click.',
+    subtitle:
+      'Shades of orange color codes with HEX, RGB and HSL values, from light orange and burnt orange to dark orange, neon orange and bright orange.',
     intro: [
-      'Orange covers bright citrus, warm coral, and earthy brown-orange tones. These standard CSS colors are ready for buttons, highlights, and warm palettes.',
-      'Select a tile to preview it and copy the HEX, RGB, or HSL value.',
+      'This orange color codes list brings together 26 orange shades with their exact HEX, RGB, and HSL values. From light orange and burnt orange to dark orange, neon orange, bright orange, and cute orange, the palette covers soft peach, warm citrus, and rich rust tones for websites, branding, UI, and digital art. Use the swatches above to compare shades of orange color codes side by side and find the best orange for your project.',
+      'Click any tile to preview the color and view its orange color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any orange in the Color Picker to generate matching shades, tints, and tones.',
     ],
     faqs: [
       {
         question: 'What is the HEX code for orange?',
         answer:
-          'Standard CSS orange is #FFA500. Dark orange is #FF8C00, and coral is #FF7F50.',
+          'Standard CSS Orange is #FFA500. Dark Orange is #FF8C00, Coral is #FF7F50, Burnt Orange is #CC5500, and Light Orange is #FFB347.',
       },
       {
-        question: 'Are brown and orange related?',
+        question: 'What are light orange color codes?',
         answer:
-          'Yes. Brown is essentially a dark, muted orange. Shades like chocolate and sienna sit between the two.',
+          'Light Orange is #FFB347. Other light orange color codes include Peach Puff #FFDAB9, Moccasin #FFE4B5, Navajo White #FFDEAD, and Bisque #FFE4C4.',
       },
       {
-        question: 'Which orange is best for buttons?',
+        question: 'What are burnt orange color codes?',
         answer:
-          'Medium oranges such as #FF8C00 work well with dark text. Test contrast before using white text.',
+          'Burnt Orange is #CC5500. Related burnt orange color codes include Chocolate #D2691E, Sienna #A0522D, Peru #CD853F, and Dark Orange #FF8C00.',
       },
       {
-        question: 'Can I use orange for warnings?',
+        question: 'What are dark orange color codes?',
         answer:
-          'Yes. Orange is a common warning color because it stands out without looking as urgent as red.',
+          'Dark Orange is #FF8C00. Deeper options include Burnt Orange #CC5500, Chocolate #D2691E, Sienna #A0522D, and Saddle Brown #8B4513.',
+      },
+      {
+        question: 'What are neon orange color codes?',
+        answer:
+          'Neon Orange is #FF5F1F, a vivid red-orange. Bright neon orange color codes also include Orange Red #FF4500, Tomato #FF6347, and Bright Orange #FF7F11.',
+      },
+      {
+        question: 'What are cute orange color codes for designs?',
+        answer:
+          'Cute Orange is #FFB07C. Other cute orange color codes include Pretty Orange #FF9E80, Light Orange #FFB347, Peach Puff #FFDAB9, and Sandy Brown #F4A460.',
+      },
+      {
+        question: 'What are bright orange color codes?',
+        answer:
+          'Bright Orange is #FF7F11. For more bright orange color codes, try Orange #FFA500, Dark Orange #FF8C00, Neon Orange #FF5F1F, or Coral #FF7F50.',
+      },
+      {
+        question: 'How do I read orange color codes RGB and HEX values?',
+        answer:
+          'Select any swatch to see orange color codes HEX and RGB values together, plus HSL. For example, Orange is #FFA500 or rgb(255, 165, 0); copy either format or open it in the Color Picker.',
       },
     ],
     colors: [
       { name: 'Orange', hex: '#FFA500' },
+      { name: 'Light Orange', hex: '#FFB347' },
+      { name: 'Burnt Orange', hex: '#CC5500' },
       { name: 'Dark Orange', hex: '#FF8C00' },
+      { name: 'Neon Orange', hex: '#FF5F1F' },
+      { name: 'Bright Orange', hex: '#FF7F11' },
+      { name: 'Cute Orange', hex: '#FFB07C' },
+      { name: 'Pretty Orange', hex: '#FF9E80' },
       { name: 'Coral', hex: '#FF7F50' },
       { name: 'Tomato', hex: '#FF6347' },
       { name: 'Orange Red', hex: '#FF4500' },
