@@ -37,7 +37,9 @@ const ogImageAlt =
             ? 'Blue color codes: light, baby, royal, sky and dark blue HEX and RGB values'
             : page.slug === 'green'
               ? 'Green color codes: light, sage, mint, forest and dark green HEX and RGB values'
-              : page.title;
+              : page.slug === 'purple'
+                ? 'Purple color codes: light, cute, aesthetic, dark and deep purple HEX and RGB values'
+                : page.title;
 const webAppSchema =
   page.slug === 'minecraft' ||
   page.slug === 'roblox' ||
@@ -45,7 +47,8 @@ const webAppSchema =
   page.slug === 'red' ||
   page.slug === 'yellow' ||
   page.slug === 'blue' ||
-  page.slug === 'green'
+  page.slug === 'green' ||
+  page.slug === 'purple'
     ? {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -542,6 +545,54 @@ const webAppSchema =
           <h3 class="text-base font-semibold text-ink">Using shades of green color codes in CSS and design</h3>
           <p class="mt-2 text-sm leading-6 text-body">
             To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #90EE90</code> or <code class="font-mono text-xs text-ink">color: rgb(34, 139, 34)</code>. <strong>Shades of green color codes</strong> work together when you assign roles: a mint or sage background, a bright lime accent, and a forest green heading. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate green color codes, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker.
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.slug === 'purple' && (
+    <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+        Complete guide to purple color codes
+      </h2>
+      <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        Purple ranges from pale lavender to near-black plum and electric magenta. The interactive <strong>purple color codes</strong> list above collects 23 shades so you can compare swatches, check <strong>purple color codes hex</strong> and <strong>purple color codes rgb</strong> values, and copy any color in one click. Use this guide to explore <strong>shades of purple color codes</strong>, from <strong>light purple color codes</strong> and <strong>cute purple color codes</strong> to <strong>dark purple color codes</strong>, <strong>deep purple color codes</strong>, and <strong>aesthetic purple color codes</strong>.
+      </p>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Purple color codes HEX and RGB explained</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Each swatch pairs a color name with its hex and rgb values. Standard Purple is <code class="font-mono text-xs text-ink">#800080</code> or <code class="font-mono text-xs text-ink">rgb(128, 0, 128)</code>, Light Purple is <code class="font-mono text-xs text-ink">#CBC3E3</code> or <code class="font-mono text-xs text-ink">rgb(203, 195, 227)</code>, Dark Purple is <code class="font-mono text-xs text-ink">#301934</code> or <code class="font-mono text-xs text-ink">rgb(48, 25, 52)</code>, Deep Purple is <code class="font-mono text-xs text-ink">#36013F</code> or <code class="font-mono text-xs text-ink">rgb(54, 1, 63)</code>, Cute Purple is <code class="font-mono text-xs text-ink">#E0B0FF</code> or <code class="font-mono text-xs text-ink">rgb(224, 176, 255)</code>, and Aesthetic Purple is <code class="font-mono text-xs text-ink">#9D8EC7</code> or <code class="font-mono text-xs text-ink">rgb(157, 142, 199)</code>. Select a tile to copy the <strong>purple color codes HEX</strong> or RGB values for CSS.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Light and cute purple color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Light purple color codes</strong> and <strong>cute purple color codes</strong> create soft, friendly surfaces. Light Purple (<code class="font-mono text-xs text-ink">#CBC3E3</code>), Lavender (<code class="font-mono text-xs text-ink">#E6E6FA</code>), Thistle (<code class="font-mono text-xs text-ink">#D8BFD8</code>), Plum (<code class="font-mono text-xs text-ink">#DDA0DD</code>), Cute Purple (<code class="font-mono text-xs text-ink">#E0B0FF</code>), and Violet (<code class="font-mono text-xs text-ink">#EE82EE</code>) suit backgrounds, cards, and gentle illustrations. Pair these pale purples with Deep Purple or dark grey text for readable contrast, and use them as a base for pastel or aesthetic palettes.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Dark and deep purple color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Dark purple color codes</strong> and <strong>deep purple color codes</strong> add depth for headings, navbars, borders, and premium branding. Dark Purple (<code class="font-mono text-xs text-ink">#301934</code>), Deep Purple (<code class="font-mono text-xs text-ink">#36013F</code>), Indigo (<code class="font-mono text-xs text-ink">#4B0082</code>), Dark Violet (<code class="font-mono text-xs text-ink">#9400D3</code>), Dark Magenta (<code class="font-mono text-xs text-ink">#8B008B</code>), and Dark Slate Blue (<code class="font-mono text-xs text-ink">#483D8B</code>) range from near-black plum to vivid violet. Test white text on these darker shades before using them for buttons or navigation.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Aesthetic and shades of purple color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Aesthetic purple color codes</strong> use muted, dusty tones for calm layouts. Aesthetic Purple (<code class="font-mono text-xs text-ink">#9D8EC7</code>), Rebecca Purple (<code class="font-mono text-xs text-ink">#663399</code>), Medium Purple (<code class="font-mono text-xs text-ink">#9370DB</code>), Slate Blue (<code class="font-mono text-xs text-ink">#6A5ACD</code>), and Medium Slate Blue (<code class="font-mono text-xs text-ink">#7B68EE</code>) sit between pastel and deep purple. Pair them with Orchid (<code class="font-mono text-xs text-ink">#DA70D6</code>) or Blue Violet (<code class="font-mono text-xs text-ink">#8A2BE2</code>) to build a palette across different <strong>shades of purple color codes</strong>, and use HSL values to tune saturation.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
+          <h3 class="text-base font-semibold text-ink">Using all purple color codes in CSS and design</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            There is no single answer for the <strong>best purple color codes</strong>, because <strong>good purple color codes</strong> depend on contrast and mood. Use Light Purple for backgrounds, Deep Purple for headings, and Rebecca Purple or Medium Purple for actions. Pair a light purple with a deep purple heading and one vivid accent, then check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate purple color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker.
           </p>
         </div>
       </div>
