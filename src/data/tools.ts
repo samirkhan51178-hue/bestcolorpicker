@@ -138,13 +138,6 @@ export const CONVERTER_TOOLS: ToolItem[] = [
     shortDescription: 'Translate Hue, Saturation, and Value (HSB) into 0–255 RGB channels.',
     category: 'Convert',
   },
-  {
-    slug: 'oklch-converter',
-    href: '/oklch-converter',
-    name: 'OKLCH Converter',
-    shortDescription: 'Convert modern perceptual CSS OKLCH values to HEX, RGB, and HSL.',
-    category: 'Convert',
-  },
 ];
 
 export const TOOLS: ToolItem[] = [...MAIN_TOOLS, ...CONVERTER_TOOLS];

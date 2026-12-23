@@ -2,40 +2,129 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FormatConverter from '../components/FormatConverter.astro';
 
+const pageTitle = 'HSL to HEX Converter — Convert HSL to HEX Online Free';
+const pageDescription =
+  'Free online HSL to HEX converter. Convert HSL color values to 6-digit HEX codes instantly with live preview, shades, and copy-ready CSS.';
+const canonicalUrl = 'https://thecolorpicker.com/hsl-to-hex';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'HSL to HEX Converter',
+  url: canonicalUrl,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+};
+
 const paragraphs = [
   'HSL (Hue, Saturation, Lightness) describes colors in human-friendly terms—hue angle on the 0°–360° color wheel, saturation percentage, and lightness percentage—while HEX encodes the same sRGB color as a compact 6-digit hexadecimal string. Converting HSL to HEX first maps HSL to 0–255 Red, Green, and Blue channels and then converts each channel to a two-digit base-16 pair.',
   'Worked example: Take hsl(11, 100%, 60%). With H = 11°, S = 100%, and L = 60%, converting to RGB produces rgb(255, 89, 51), which encodes in base-16 as FF (255), 59 (89), and 33 (51), giving #FF5933.',
+  'Use the HSL to HEX converter above to turn any Hue, Saturation, and Lightness value into a web-ready HEX color code instantly—no signup, no uploads, and every calculation runs privately in your browser.',
 ];
 
 const faqs = [
   {
     question: 'What are the valid input ranges for HSL?',
-    answer: 'Hue (H) ranges from 0 to 360 degrees, while Saturation (S) and Lightness (L) each range from 0 to 100 percent.',
+    answer:
+      'Hue (H) ranges from 0 to 360 degrees, while Saturation (S) and Lightness (L) each range from 0 to 100 percent.',
   },
   {
     question: 'What happens when Saturation is 0%?',
-    answer: 'When Saturation is 0%, the hue angle has no effect and the output HEX code is a neutral shade of gray determined solely by Lightness (from #000000 at 0% to #FFFFFF at 100%).',
+    answer:
+      'When Saturation is 0%, the hue angle has no effect and the HSL to HEX output is a neutral shade of gray determined solely by Lightness, from #000000 at 0% to #FFFFFF at 100%.',
   },
   {
     question: 'Why convert HSL to HEX?',
-    answer: 'Designers often tweak colors in HSL to adjust brightness or vibrancy, then export the final 6-digit HEX code for CSS, design tokens, or legacy tools.',
+    answer:
+      'Designers often tweak colors in HSL to adjust brightness or vibrancy, then export the final HSL to HEX code for CSS, design tokens, brand guidelines, or legacy tools that only accept hex values.',
   },
   {
     question: 'Is the HSL to HEX conversion exact?',
-    answer: 'Yes, within 8-bit sRGB precision. RGB channels are rounded to integers from 0 to 255 before formatting as hexadecimal.',
+    answer:
+      'Yes, within 8-bit sRGB precision. RGB channels are rounded to integers from 0 to 255 before formatting each channel as a two-digit hexadecimal pair.',
+  },
+  {
+    question: 'How do I convert HSL to HEX manually?',
+    answer:
+      'Convert H, S, and L to decimals, compute chroma C = (1 - |2L - 1|) × S, find the hue-sector intermediate X, add the lightness offset m = L - C / 2, multiply each channel by 255, then write each rounded value as a two-digit hex number.',
+  },
+  {
+    question: 'Can I use the HSL to HEX code directly in CSS?',
+    answer:
+      'Yes. Copy the generated #RRGGBB value and paste it into CSS properties such as color, background-color, border-color, or into any design tool that accepts hexadecimal colors.',
+  },
+  {
+    question: 'Is this online HSL to HEX converter free and private?',
+    answer:
+      'Yes. This HSL to HEX converter online tool is completely free, requires no account, and performs all color conversions locally in your browser without sending data to a server.',
+  },
+  {
+    question: 'Does uppercase or lowercase HEX matter?',
+    answer:
+      'No. #FF5933 and #ff5933 represent the same color and are treated identically by browsers, CSS, and image editors.',
   },
 ];
 ---
 
 <ToolLayout
-  title="HSL to HEX Converter — The Color Picker"
-  description="Convert HSL (Hue, Saturation, Lightness) values to 6-digit HEX color codes instantly with live preview and shades."
-  h1="HSL to HEX"
-  subtitle="Convert HSL color values to 6-digit HEX codes in real time."
+  title={pageTitle}
+  description={pageDescription}
+  h1="HSL to HEX Converter"
+  subtitle="Convert HSL to HEX color codes online in real time — perfect for CSS themes and design systems."
   centeredHero
   slug="hsl-to-hex"
+  ogImageAlt="HSL to HEX Converter — convert HSL color values to HEX codes online"
   intro={paragraphs}
   faqs={faqs}
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
   <FormatConverter from="hsl" to="hex" initialChannels={[11, 100, 60]} />
+
+  <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+    <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      About this online HSL to HEX color converter
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+      Our <strong>HSL to HEX converter</strong> lets you translate Hue, Saturation, and Lightness values into a compact six-digit hexadecimal color in real time. Whether you are building a dark mode palette, defining hover states, or documenting brand colors, this <strong>HSL to HEX converter online</strong> removes the need for manual formulas or spreadsheet lookups. Enter any valid <code class="font-mono text-xs text-ink">hsl(h, s%, l%)</code> values—or use the sliders—and copy the ready-to-use <strong>HSL to HEX code</strong> with one click from this free <strong>online HSL to HEX converter</strong>.
+    </p>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Understanding color HSL to HEX conversion</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          HSL is a cylindrical model built for people: Hue picks the angle on the color wheel (<code class="font-mono text-xs text-ink">0°</code>–<code class="font-mono text-xs text-ink">360°</code>), Saturation controls how vivid or muted the color is (<code class="font-mono text-xs text-ink">0%</code>–<code class="font-mono text-xs text-ink">100%</code>), and Lightness sets how dark or bright it appears (<code class="font-mono text-xs text-ink">0%</code>–<code class="font-mono text-xs text-ink">100%</code>). HEX, by contrast, stores the same sRGB color as three base-16 channel pairs. Converting a <strong>HSL to HEX color</strong> means mapping those cylindrical coordinates back to Red, Green, and Blue intensities, rounding each channel to <code class="font-mono text-xs text-ink">0</code>–<code class="font-mono text-xs text-ink">255</code>, and formatting the result as <code class="font-mono text-xs text-ink">#RRGGBB</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Why convert HSL to HEX color for CSS?</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Designers love HSL for generating tints and shades because shifting Lightness produces predictable results without changing the hue family. Yet many CSS frameworks, inline SVG attributes, email templates, and legacy tools still expect hex values. When you <strong>convert HSL to HEX</strong>, you keep the exact appearance you tuned while producing a portable color code that works everywhere. This <strong>color converter HSL to HEX</strong> tool is especially handy when moving a token like <code class="font-mono text-xs text-ink">hsl(212, 100%, 48%)</code> into a stylesheet as <code class="font-mono text-xs text-ink">#0070F3</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">How HSL to HEX math works</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          To <strong>convert HSL to HEX</strong> manually, convert S and L to decimals (<code class="font-mono text-xs text-ink">s = S / 100</code>, <code class="font-mono text-xs text-ink">l = L / 100</code>) and compute chroma <code class="font-mono text-xs text-ink">C = (1 - |2l - 1|) × s</code>. Then find <code class="font-mono text-xs text-ink">X = C × (1 - |(H / 60) mod 2 - 1|)</code> and select the channel triple for the hue sector: <code class="font-mono text-xs text-ink">(C, X, 0)</code> for 0°–60°, <code class="font-mono text-xs text-ink">(X, C, 0)</code> for 60°–120°, and so on around the wheel. Add the offset <code class="font-mono text-xs text-ink">m = l - C / 2</code> to each channel, multiply by 255, round, and convert to two-digit hex. For example, <code class="font-mono text-xs text-ink">hsl(11, 100%, 60%)</code> becomes <code class="font-mono text-xs text-ink">#FF5933</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Shades, tints, and related converters</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every conversion in this <strong>HSL to HEX</strong> tool also updates a seven-step strip of lighter tints and darker shades below the preview. Hover over any swatch to reveal its HEX value and click to copy it. Need to go the other direction or target another color model? Use our <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a>, <a href="/hsl-to-rgb" class="text-link hover:underline">HSL to RGB</a>, or <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a> tools for equally instant results.
+        </p>
+      </div>
+    </div>
+  </section>
 </ToolLayout>
