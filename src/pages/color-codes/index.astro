@@ -12,31 +12,57 @@ function pickSix(colors: ColorCode[]): string[] {
 ---
 
 <ToolLayout
-  title="Color Codes — Named Color Palettes with HEX, RGB & HSL | The Color Picker"
-  description="Browse Minecraft, Roblox, pink, red, yellow, blue, green, purple, orange and pastel color codes with HEX, RGB and HSL values."
+  title="Color Codes: HEX, RGB & HSL Color Palettes"
+  description="Browse color codes for Minecraft, Roblox, and popular color families, with copy-ready HEX, RGB and HSL values for CSS, design and scripts."
   h1="Color Codes"
   subtitle="Pick a collection and copy HEX, RGB and HSL in one click."
   centeredHero
   slug="color-codes"
+  ogImageAlt="Color codes: HEX, RGB and HSL palettes for Minecraft, Roblox and popular color families"
   intro={[
-    'Color codes give you ready-to-use names and values for common palettes. Browse Minecraft chat colors, Roblox BrickColors, and popular hue families in one place.',
-    'Each collection opens a page with clickable tiles, a live selected-color panel, and copy-ready HEX, RGB, and HSL values.',
+    'Color codes give you ready-to-use names and exact values for the palettes people search for most. This hub collects every color codes collection on The Color Picker in one place, from game-specific sets like Minecraft color codes and Roblox color codes to popular hue families such as pink color codes, red color codes, yellow color codes, blue color codes, green color codes, purple color codes, orange color codes, and pastel color codes.',
+    'Each collection opens a dedicated page with clickable color tiles, a live preview panel, and copy-ready HEX, RGB, and HSL values. Use the hub to compare palettes, jump to the collection you need, and copy a color code in one click for CSS, design tools, game scripts, or digital art.',
   ]}
   faqs={[
     {
-      question: 'What can I find in Color Codes?',
+      question: 'What are color codes?',
       answer:
-        'You can browse Minecraft and Roblox color sets plus pink, red, yellow, blue, green, purple, orange, and pastel palettes.',
+        'Color codes are names or numeric values that identify a specific color. Common formats include HEX, RGB, and HSL, while games such as Minecraft and Roblox use their own named or coded color systems.',
     },
     {
-      question: 'Do the pages show RGB and HSL?',
+      question: 'What can I find on this color codes page?',
       answer:
-        'Yes. Select any color tile and the panel shows its HEX, RGB, and HSL values with copy buttons.',
+        'You can browse Minecraft color codes, Roblox color codes, and collections for pink, red, yellow, blue, green, purple, orange, and pastel color codes. Each card opens a full palette page with HEX, RGB, and HSL values.',
     },
     {
-      question: 'Are the color values free to use?',
+      question: 'How do I use a color codes collection?',
       answer:
-        'Yes. The values are standard color codes you can use in CSS, design tools, games, and scripts.',
+        'Open any collection and click a swatch to select it. The preview panel shows the color name, HEX, RGB, and HSL values with one-click copy buttons, plus a link to open the color in the Color Picker.',
+    },
+    {
+      question: 'Are these color codes free to use?',
+      answer:
+        'Yes. HEX, RGB, and HSL values on these pages are standard color codes you can use in CSS, design tools, games, and scripts. Minecraft and Roblox names and trademarks belong to their respective owners.',
+    },
+    {
+      question: 'What is the difference between HEX and RGB color codes?',
+      answer:
+        'HEX writes a color as a six-digit code such as #FF69B4, while RGB lists red, green, and blue channels from 0 to 255, such as rgb(255, 105, 180). Both represent the same color, and every collection shows both values.',
+    },
+    {
+      question: 'Can I use color codes in CSS?',
+      answer:
+        'Yes. Paste a HEX value directly into CSS, for example background-color: #A8E6CF, or use an RGB value such as color: rgb(255, 209, 220). HSL values work in CSS too when you want to adjust lightness or saturation.',
+    },
+    {
+      question: 'Which color codes page should I choose?',
+      answer:
+        'Choose Minecraft color codes for chat and server text, Roblox color codes for BrickColor parts and Color3 scripts, or the hue collections for web design, branding, and illustration. Start with the palette that matches your project.',
+    },
+    {
+      question: 'How do I convert a color code to another format?',
+      answer:
+        'Select any swatch to see its HEX, RGB, and HSL values together, or use our HEX to RGB, RGB to HEX, and HEX to HSL converters to translate a color code for a different tool.',
     },
   ]}
 >
@@ -63,4 +89,50 @@ function pickSix(colors: ColorCode[]): string[] {
       </a>
     ))}
   </div>
+
+  <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+    <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      How to use this color codes hub
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+      This <strong>color codes</strong> library is organized by the way people search for colors. Start with <a href="/minecraft-color-codes" class="text-link hover:underline">Minecraft color codes</a> for chat and server text, or <a href="/roblox-color-codes" class="text-link hover:underline">Roblox color codes</a> for BrickColor parts and Color3 scripts. For everyday design work, browse <a href="/pink-color-codes" class="text-link hover:underline">pink color codes</a>, <a href="/red-color-codes" class="text-link hover:underline">red color codes</a>, <a href="/yellow-color-codes" class="text-link hover:underline">yellow color codes</a>, <a href="/blue-color-codes" class="text-link hover:underline">blue color codes</a>, <a href="/green-color-codes" class="text-link hover:underline">green color codes</a>, <a href="/purple-color-codes" class="text-link hover:underline">purple color codes</a>, <a href="/orange-color-codes" class="text-link hover:underline">orange color codes</a>, and <a href="/pastel-color-codes" class="text-link hover:underline">pastel color codes</a> to find a shade that fits your project.
+    </p>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Minecraft color codes for chat and servers</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          The <a href="/minecraft-color-codes" class="text-link hover:underline">Minecraft color codes</a> collection lists the 16 chat colors from <code class="font-mono text-xs text-ink">§0</code> (Black) to <code class="font-mono text-xs text-ink">§f</code> (White), with section sign and ampersand versions plus HEX, RGB, and HSL values. Use it for server MOTDs, scoreboards, signs, NPC names, and command text. Each swatch copies the exact code so you can paste it directly into your server or world.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Roblox color codes for Studio and scripts</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          The <a href="/roblox-color-codes" class="text-link hover:underline">Roblox color codes</a> collection pairs popular BrickColor names with exact HEX and RGB values. Use the BrickColor names for Part properties in Roblox Studio, or copy the RGB and HEX values for <code class="font-mono text-xs text-ink">Color3.fromRGB</code> and <code class="font-mono text-xs text-ink">Color3.fromHex</code> in Luau scripts. The page includes 43 commonly used colors, from Really Red to Medium Stone Grey.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Warm palettes: pink, red, orange, and yellow</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Warm collections help you build inviting and energetic interfaces. <a href="/pink-color-codes" class="text-link hover:underline">Pink color codes</a> include light, baby, cute, and hot pinks; <a href="/red-color-codes" class="text-link hover:underline">red color codes</a> cover bright, dark, and deep reds; <a href="/orange-color-codes" class="text-link hover:underline">orange color codes</a> add burnt and neon tones; and <a href="/yellow-color-codes" class="text-link hover:underline">yellow color codes</a> provide light, butter, lemon, and neon shades for highlights. Open any collection to compare swatches and copy values.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Cool and soft palettes: blue, green, purple, and pastel</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          For calmer interfaces, explore <a href="/blue-color-codes" class="text-link hover:underline">blue color codes</a> from baby blue to navy, <a href="/green-color-codes" class="text-link hover:underline">green color codes</a> from mint to forest, and <a href="/purple-color-codes" class="text-link hover:underline">purple color codes</a> from light lavender to deep plum. The <a href="/pastel-color-codes" class="text-link hover:underline">pastel color codes</a> collection brings soft pinks, mints, creams, and rainbow pastels together for backgrounds, cards, and gentle branding.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
+        <h3 class="text-base font-semibold text-ink">Using color codes in CSS, games, and design tools</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every collection on this hub shows HEX, RGB, and HSL values. In CSS, apply them as <code class="font-mono text-xs text-ink">background-color: #A8E6CF</code> or <code class="font-mono text-xs text-ink">color: rgb(255, 209, 220)</code>; in games, use HEX and RGB values for scripts and properties; in design tools, paste the same values into color fields. If you need another format, our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters handle the math. Click <em>Open in Color Picker</em> on any swatch to create custom shades.
+        </p>
+      </div>
+    </div>
+  </section>
 </ToolLayout>
