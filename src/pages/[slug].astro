@@ -29,9 +29,14 @@ const ogImageAlt =
     ? 'Roblox color codes: all BrickColor names with HEX and RGB values'
     : page.slug === 'pink'
       ? 'Pink color codes: light, baby, cute and hot pink HEX and RGB values'
-      : page.title;
+      : page.slug === 'red'
+        ? 'Red color codes: bright, light, dark and deep red HEX and RGB values'
+        : page.title;
 const webAppSchema =
-  page.slug === 'minecraft' || page.slug === 'roblox' || page.slug === 'pink'
+  page.slug === 'minecraft' ||
+  page.slug === 'roblox' ||
+  page.slug === 'pink' ||
+  page.slug === 'red'
     ? {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -336,6 +341,54 @@ const webAppSchema =
           <h3 class="text-base font-semibold text-ink">Using pink color codes in CSS and design tools</h3>
           <p class="mt-2 text-sm leading-6 text-body">
             To apply a shade in CSS, use <code class="font-mono text-xs text-ink">background-color: #FFC0CB</code> or <code class="font-mono text-xs text-ink">color: rgb(255, 105, 180)</code>. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate pink color codes for any workflow, while the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related hue and platform palettes. For custom shades beyond these 18 standard names, click <em>Open in Color Picker</em> to adjust a pink visually and export the finished value.
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.slug === 'red' && (
+    <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+        Complete guide to red color codes
+      </h2>
+      <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        Red is one of the most visible colors on the web, ranging from soft coral to deep maroon. The interactive <strong>red color codes</strong> list above collects 18 standard CSS shades so you can compare swatches, check <strong>red color codes hex</strong> and <strong>red color codes rgb</strong> values, and copy the right color in one click. Use this guide to explore <strong>shades of red color codes</strong>, including <strong>bright red color codes</strong>, <strong>dark red color codes</strong>, <strong>light red color codes</strong>, and <strong>all red color codes</strong> in the table.
+      </p>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Red color codes HEX and RGB explained</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Each swatch pairs a standard CSS name with its exact hex and rgb values. Pure Red is <code class="font-mono text-xs text-ink">#FF0000</code> or <code class="font-mono text-xs text-ink">rgb(255, 0, 0)</code>, Crimson is <code class="font-mono text-xs text-ink">#DC143C</code> or <code class="font-mono text-xs text-ink">rgb(220, 20, 60)</code>, Fire Brick is <code class="font-mono text-xs text-ink">#B22222</code> or <code class="font-mono text-xs text-ink">rgb(178, 34, 34)</code>, and Dark Red is <code class="font-mono text-xs text-ink">#8B0000</code> or <code class="font-mono text-xs text-ink">rgb(139, 0, 0)</code>. Select a tile to see HEX, RGB, and HSL, then copy the <strong>red color codes HEX</strong> or RGB string for CSS or a design file.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Bright red color codes for attention and CTAs</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Bright red color codes</strong> bring urgency and energy to calls to action, sale badges, notifications, and error states. Red (<code class="font-mono text-xs text-ink">#FF0000</code>), Orange Red (<code class="font-mono text-xs text-ink">#FF4500</code>), Crimson (<code class="font-mono text-xs text-ink">#DC143C</code>), and Tomato (<code class="font-mono text-xs text-ink">#FF6347</code>) range from pure signal red to warm coral-red. Because these shades are intense, use them in small areas such as buttons, links, and icons, and test text contrast carefully before placing white or dark text on top.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Dark red and deep red color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Dark red color codes</strong> convey depth, warmth, and a more premium tone. Dark Red (<code class="font-mono text-xs text-ink">#8B0000</code>), Maroon (<code class="font-mono text-xs text-ink">#800000</code>), Fire Brick (<code class="font-mono text-xs text-ink">#B22222</code>), Brown (<code class="font-mono text-xs text-ink">#A52A2A</code>), and Saddle Brown (<code class="font-mono text-xs text-ink">#8B4513</code>) work well for headings, borders, gradients, and dark-mode surfaces. Pair <strong>deep red color codes</strong> with cream, soft grey, or muted gold for readable contrast, and use HSL values from the preview panel to fine-tune lightness without losing the red character.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Light red and cute red color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Light red color codes</strong> and <strong>cute red color codes</strong> soften the intensity of pure red. Light Coral (<code class="font-mono text-xs text-ink">#F08080</code>), Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), Salmon (<code class="font-mono text-xs text-ink">#FA8072</code>), Light Salmon (<code class="font-mono text-xs text-ink">#FFA07A</code>), and Rosy Brown (<code class="font-mono text-xs text-ink">#BC8F8F</code>) suit cards, backgrounds, illustrations, and friendly branding. These shades also pair naturally with warm neutrals and soft pinks. Open any swatch in the Color Picker to create matching tints and hover states.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
+          <h3 class="text-base font-semibold text-ink">Choosing good and best red color codes for design</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            There is no single <strong>best red color code</strong> for every project. Bright red works for decisive actions, deep red fits premium brands, and light red keeps interfaces gentle. When comparing <strong>good red color codes</strong>, check contrast, test the color in context, and limit yourself to two or three red shades per palette. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate red color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, click <em>Open in Color Picker</em> and export the finished value.
           </p>
         </div>
       </div>
