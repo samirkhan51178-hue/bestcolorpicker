@@ -434,39 +434,61 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     slug: 'blue',
     name: 'Blue Color Codes',
     label: 'COOL BLUES',
-    badge: 'CSS color names',
-    title: 'Blue Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    badge: 'CSS + popular names',
+    title: 'Blue Color Codes: HEX, RGB, Baby & Royal Blue Shades',
     description:
-      'Browse blue shades with standard CSS names, HEX codes, RGB and HSL values. Copy sky, navy, royal, and turquoise blues in one click.',
-    subtitle: 'All 29 blue shades with HEX, RGB and HSL values.',
+      'Browse blue color codes from light blue and baby blue to dark blue, royal blue, sky blue and bright blue. Copy any HEX or RGB value in one click.',
+    subtitle:
+      'Shades of blue color codes with HEX, RGB and HSL values, from light blue and baby blue to royal blue, sky blue and dark blue.',
     intro: [
-      'Blue ranges from pale sky tones to deep navy and vivid royal blue. These standard CSS colors cover calm backgrounds and strong accents alike.',
-      'Select any tile to preview it and copy the HEX, RGB, or HSL value.',
+      'This blue color codes list brings together 32 blue shades with their exact HEX, RGB, and HSL values. From light blue and baby blue to dark blue, royal blue, sky blue, and bright blue, the palette covers soft pastels, vivid primaries, and deep navy tones for websites, branding, UI, and digital art. Use the swatches above to compare different blue color codes side by side and find the best blue for your project.',
+      'Click any tile to preview the color and view its blue color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any blue in the Color Picker to generate matching shades, tints, and tones.',
     ],
     faqs: [
       {
         question: 'What is the HEX code for blue?',
         answer:
-          'Pure blue is #0000FF. Common alternatives include navy at #000080 and royal blue at #4169E1.',
+          'Pure blue is #0000FF. Common alternatives include Light Blue #ADD8E6, Dark Blue #00008B, Sky Blue #87CEEB, and Royal Blue #4169E1.',
       },
       {
-        question: 'Which blue is best for links?',
+        question: 'What are light blue color codes?',
         answer:
-          'A medium blue such as #0070F3 is common for links, but always check contrast against your page background.',
+          'Light blue color codes include Light Blue #ADD8E6, Light Sky Blue #87CEFA, Powder Blue #B0E0E6, Alice Blue #F0F8FF, and Baby Blue #89CFF0.',
       },
       {
-        question: 'Are these CSS named colors?',
+        question: 'What are dark blue color codes?',
         answer:
-          'Yes. Each color on this page uses a standard CSS name and its exact HEX value.',
+          'Dark Blue is #00008B. Deeper options include Navy #000080, Midnight Blue #191970, and Dark Slate Blue #483D8B.',
       },
       {
-        question: 'How do I make a blue palette?',
+        question: 'What are baby blue and cute blue color codes?',
         answer:
-          'Mix a light blue for backgrounds, a medium blue for actions, and a dark blue for text or borders.',
+          'Baby Blue is #89CFF0, a soft classic pastel. Cute Blue is #A7C7E7, a gentle muted blue; Light Blue #ADD8E6 and Powder Blue #B0E0E6 also work for cute blue color codes.',
+      },
+      {
+        question: 'What are royal blue color codes?',
+        answer:
+          'Royal Blue is #4169E1. Related royal blue color codes include Medium Blue #0000CD, Dodger Blue #1E90FF, and Cornflower Blue #6495ED.',
+      },
+      {
+        question: 'What are sky blue color codes?',
+        answer:
+          'Sky Blue is #87CEEB. Lighter and brighter sky tones include Light Sky Blue #87CEFA, Deep Sky Blue #00BFFF, and Cadet Blue #5F9EA0.',
+      },
+      {
+        question: 'What are bright blue color codes?',
+        answer:
+          'Bright Blue is #0096FF. For more vivid bright blue color codes, try Blue #0000FF, Dodger Blue #1E90FF, Deep Sky Blue #00BFFF, or Aqua #00FFFF.',
+      },
+      {
+        question: 'How do I read blue color codes RGB and HEX values?',
+        answer:
+          'Select any swatch to see blue color codes HEX and RGB values together, plus HSL. Copy either format or open it in the Color Picker to adjust the shade.',
       },
     ],
     colors: [
       { name: 'Blue', hex: '#0000FF' },
+      { name: 'Bright Blue', hex: '#0096FF' },
       { name: 'Medium Blue', hex: '#0000CD' },
       { name: 'Dark Blue', hex: '#00008B' },
       { name: 'Navy', hex: '#000080' },
@@ -477,6 +499,8 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       { name: 'Sky Blue', hex: '#87CEEB' },
       { name: 'Light Sky Blue', hex: '#87CEFA' },
       { name: 'Light Blue', hex: '#ADD8E6' },
+      { name: 'Baby Blue', hex: '#89CFF0' },
+      { name: 'Cute Blue', hex: '#A7C7E7' },
       { name: 'Powder Blue', hex: '#B0E0E6' },
       { name: 'Steel Blue', hex: '#4682B4' },
       { name: 'Cornflower Blue', hex: '#6495ED' },

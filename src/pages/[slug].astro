@@ -33,13 +33,16 @@ const ogImageAlt =
         ? 'Red color codes: bright, light, dark and deep red HEX and RGB values'
         : page.slug === 'yellow'
           ? 'Yellow color codes: light, butter, bright and neon yellow HEX and RGB values'
-          : page.title;
+          : page.slug === 'blue'
+            ? 'Blue color codes: light, baby, royal, sky and dark blue HEX and RGB values'
+            : page.title;
 const webAppSchema =
   page.slug === 'minecraft' ||
   page.slug === 'roblox' ||
   page.slug === 'pink' ||
   page.slug === 'red' ||
-  page.slug === 'yellow'
+  page.slug === 'yellow' ||
+  page.slug === 'blue'
     ? {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -440,6 +443,54 @@ const webAppSchema =
           <h3 class="text-base font-semibold text-ink">Choosing good and best yellow color codes for design</h3>
           <p class="mt-2 text-sm leading-6 text-body">
             There is no single <strong>best yellow color code</strong> for every project. <strong>Good yellow color codes</strong> balance brightness with readability: Butter Yellow for backgrounds, Bright Yellow for highlights, and Dark Goldenrod or Olive for text and borders. Check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate yellow color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker and export the finished value.
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.slug === 'blue' && (
+    <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+        Complete guide to blue color codes
+      </h2>
+      <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        Blue ranges from pale sky tints to deep navy and vivid royal tones. The interactive <strong>blue color codes</strong> list above collects 32 shades so you can compare swatches, check <strong>blue color codes hex</strong> and <strong>blue color codes rgb</strong> values, and copy the right color in one click. Use this guide to explore <strong>shades of blue color codes</strong>, including <strong>light blue color codes</strong>, <strong>dark blue color codes</strong>, <strong>baby blue color codes</strong>, <strong>cute blue color codes</strong>, <strong>bright blue color codes</strong>, <strong>royal blue color codes</strong>, and <strong>sky blue color codes</strong>.
+      </p>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Blue color codes HEX and RGB explained</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Each swatch pairs a color name with its hex and rgb values. Pure Blue is <code class="font-mono text-xs text-ink">#0000FF</code> or <code class="font-mono text-xs text-ink">rgb(0, 0, 255)</code>, Bright Blue is <code class="font-mono text-xs text-ink">#0096FF</code> or <code class="font-mono text-xs text-ink">rgb(0, 150, 255)</code>, Baby Blue is <code class="font-mono text-xs text-ink">#89CFF0</code> or <code class="font-mono text-xs text-ink">rgb(137, 207, 240)</code>, Royal Blue is <code class="font-mono text-xs text-ink">#4169E1</code> or <code class="font-mono text-xs text-ink">rgb(65, 105, 225)</code>, Sky Blue is <code class="font-mono text-xs text-ink">#87CEEB</code> or <code class="font-mono text-xs text-ink">rgb(135, 206, 235)</code>, and Dark Blue is <code class="font-mono text-xs text-ink">#00008B</code> or <code class="font-mono text-xs text-ink">rgb(0, 0, 139)</code>. Select a tile to copy the <strong>blue color codes HEX</strong> or RGB values for CSS.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Light blue and baby blue color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            For gentle interfaces, try <strong>light blue color codes</strong> such as Light Blue (<code class="font-mono text-xs text-ink">#ADD8E6</code>), Light Sky Blue (<code class="font-mono text-xs text-ink">#87CEFA</code>), Powder Blue (<code class="font-mono text-xs text-ink">#B0E0E6</code>), and Alice Blue (<code class="font-mono text-xs text-ink">#F0F8FF</code>). <strong>Baby blue color codes</strong> add a soft, friendly tone through Baby Blue (<code class="font-mono text-xs text-ink">#89CFF0</code>) and Cute Blue (<code class="font-mono text-xs text-ink">#A7C7E7</code>). These shades suit backgrounds, cards, and calm illustrations; pair them with dark navy text for contrast.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Dark blue and royal blue color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Dark blue color codes</strong> add depth for headings, navbars, borders, and premium branding. Dark Blue (<code class="font-mono text-xs text-ink">#00008B</code>), Navy (<code class="font-mono text-xs text-ink">#000080</code>), Midnight Blue (<code class="font-mono text-xs text-ink">#191970</code>), and Dark Slate Blue (<code class="font-mono text-xs text-ink">#483D8B</code>) move from rich blue to near-black. <strong>Royal blue color codes</strong> offer a brighter, regal alternative: Royal Blue (<code class="font-mono text-xs text-ink">#4169E1</code>), Medium Blue (<code class="font-mono text-xs text-ink">#0000CD</code>), Dodger Blue (<code class="font-mono text-xs text-ink">#1E90FF</code>), and Cornflower Blue (<code class="font-mono text-xs text-ink">#6495ED</code>).
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+          <h3 class="text-base font-semibold text-ink">Sky blue and bright blue color codes</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            <strong>Sky blue color codes</strong> bring an airy feel: Sky Blue (<code class="font-mono text-xs text-ink">#87CEEB</code>), Light Sky Blue (<code class="font-mono text-xs text-ink">#87CEFA</code>), Deep Sky Blue (<code class="font-mono text-xs text-ink">#00BFFF</code>), and Cadet Blue (<code class="font-mono text-xs text-ink">#5F9EA0</code>). <strong>Bright blue color codes</strong> are more saturated and energetic: Bright Blue (<code class="font-mono text-xs text-ink">#0096FF</code>), Blue (<code class="font-mono text-xs text-ink">#0000FF</code>), Dodger Blue (<code class="font-mono text-xs text-ink">#1E90FF</code>), and Aqua (<code class="font-mono text-xs text-ink">#00FFFF</code>). Use bright blues for links, icons, and calls to action, and keep large text areas on shades with stronger contrast.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
+          <h3 class="text-base font-semibold text-ink">Using different blue color codes in CSS and design</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #ADD8E6</code> or <code class="font-mono text-xs text-ink">color: rgb(65, 105, 225)</code>. <strong>Different blue color codes</strong> can share a palette: pair a light blue background with a royal blue action and a navy heading. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate blue color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker and export the finished value.
           </p>
         </div>
       </div>
