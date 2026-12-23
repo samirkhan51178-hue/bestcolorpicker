@@ -349,40 +349,66 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     slug: 'yellow',
     name: 'Yellow Color Codes',
     label: 'SUNNY YELLOWS',
-    badge: 'CSS color names',
-    title: 'Yellow Color Codes: HEX, RGB and HSL Values | The Color Picker',
+    badge: 'CSS + popular names',
+    title: 'Yellow Color Codes: HEX, RGB, Lemon & Neon Shades',
     description:
-      'Discover yellow shades with standard CSS names, HEX codes, RGB and HSL values. Copy lemon, gold, cream, and olive tones for any project.',
-    subtitle: 'All 20 yellow shades with HEX, RGB and HSL values.',
+      'Browse yellow color codes with HEX and RGB values, from light yellow and butter yellow to bright, neon, lemon and dark yellow shades. Copy any shade in one click.',
+    subtitle:
+      'Shades of yellow color codes with HEX, RGB and HSL values, from light and butter yellow to neon, lemon and dark yellow.',
     intro: [
-      'Yellow covers bright lemon, warm gold, and soft cream tones. Every color here uses a standard CSS name and an exact HEX value.',
-      'Click a tile to see its RGB and HSL values, then copy the code that fits your project.',
+      'This yellow color codes list brings together 26 yellow shades with their exact HEX, RGB, and HSL values. From light yellow and butter yellow to bright yellow, neon yellow, lemon yellow, and dark yellow, the palette covers pastel creams, sunny accents, and bold highlights for websites, branding, UI, and digital art. Use the swatches above to compare different yellow color codes side by side and find the best yellow for your project.',
+      'Click any tile to preview the color and view its yellow color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any yellow in the Color Picker to fine-tune it and generate matching shades, tints, and tones.',
     ],
     faqs: [
       {
         question: 'What is the HEX code for yellow?',
         answer:
-          'Pure yellow is #FFFF00. Softer options include light yellow at #FFFFE0 and lemon chiffon at #FFFACD.',
+          'Pure yellow is #FFFF00. Light Yellow is #FFFFE0, Lemon Yellow is #FFF44F, Neon Yellow is #E6FF00, and Dark Yellow is #D4A017.',
       },
       {
-        question: 'Why does yellow look different on screens?',
+        question: 'What are light yellow color codes?',
         answer:
-          'Screens mix red and green light to make yellow, so brightness and surrounding colors can change how it appears.',
+          'Light yellow color codes include Light Yellow #FFFFE0, Lemon Chiffon #FFFACD, Cornsilk #FFF8DC, Butter Yellow #FFF1A8, and Aesthetic Yellow #F6E7A1.',
       },
       {
-        question: 'Are gold and yellow the same?',
+        question: 'What are bright yellow color codes?',
         answer:
-          'Gold (#FFD700) is a deeper, warmer yellow with less green. Both are standard CSS colors.',
+          'Bright Yellow is #FFEA00, pure Yellow is #FFFF00, Green Yellow is #ADFF2F, and Gold is #FFD700. These shades stand out for highlights and accents.',
       },
       {
-        question: 'Can I use yellow behind text?',
+        question: 'What are dark yellow color codes?',
         answer:
-          'Yellow is very bright, so dark text usually works best. Check the contrast ratio before using it for large blocks of text.',
+          'Dark Yellow is #D4A017. Darker options include Dark Khaki #BDB76B, Dark Goldenrod #B8860B, and Olive #808000.',
+      },
+      {
+        question: 'What are neon yellow color codes?',
+        answer:
+          'Neon Yellow is #E6FF00, a highlighter-bright shade. Green Yellow #ADFF2F and pure Yellow #FFFF00 also work when you need a vivid neon yellow color code.',
+      },
+      {
+        question: 'What are butter yellow and aesthetic yellow color codes?',
+        answer:
+          'Butter Yellow is #FFF1A8, a warm soft yellow, and Aesthetic Yellow is #F6E7A1, a muted pastel tone. Both work well for backgrounds, cards, and gentle branding.',
+      },
+      {
+        question: 'What are the best yellow color codes for a website?',
+        answer:
+          'Good yellow color codes depend on contrast. Try Butter Yellow #FFF1A8 for backgrounds, Bright Yellow #FFEA00 for small highlights, and Dark Goldenrod #B8860B or Olive #808000 for text and borders. Always test dark text on yellow.',
+      },
+      {
+        question: 'Are these all the different yellow color codes?',
+        answer:
+          'This page lists 26 different yellow color codes, combining standard CSS names with popular butter, neon, lemon, and aesthetic shades. Use the Color Picker to create custom yellow shades beyond this list.',
       },
     ],
     colors: [
       { name: 'Yellow', hex: '#FFFF00' },
+      { name: 'Bright Yellow', hex: '#FFEA00' },
+      { name: 'Neon Yellow', hex: '#E6FF00' },
+      { name: 'Lemon Yellow', hex: '#FFF44F' },
       { name: 'Light Yellow', hex: '#FFFFE0' },
+      { name: 'Butter Yellow', hex: '#FFF1A8' },
+      { name: 'Aesthetic Yellow', hex: '#F6E7A1' },
       { name: 'Lemon Chiffon', hex: '#FFFACD' },
       { name: 'Pale Goldenrod', hex: '#EEE8AA' },
       { name: 'Khaki', hex: '#F0E68C' },
@@ -390,6 +416,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       { name: 'Gold', hex: '#FFD700' },
       { name: 'Goldenrod', hex: '#DAA520' },
       { name: 'Dark Goldenrod', hex: '#B8860B' },
+      { name: 'Dark Yellow', hex: '#D4A017' },
       { name: 'Cornsilk', hex: '#FFF8DC' },
       { name: 'Wheat', hex: '#F5DEB3' },
       { name: 'Moccasin', hex: '#FFE4B5' },
