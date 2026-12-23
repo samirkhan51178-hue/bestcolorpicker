@@ -214,10 +214,8 @@
     generatePaletteSvg,
     getContrastRatio,
     hexToRgb,
-    hslToRgb,
     hsvToRgb,
     rgbToHex,
-    rgbToHsl,
     rgbToHsv,
     type RGB,
   } from '../lib/color';
@@ -357,23 +355,6 @@
     svThumb.style.top = `${100 - currentHsv.v}%`;
   }
 
-  function updateLiveStrips(rgb: RGB) {
-    const { h, s } = rgbToHsl(rgb.r, rgb.g, rgb.b);
-    const shadesEl = document.getElementById('sp-shades-strip');
-
-    if (shadesEl) {
-      const steps = [90, 78, 66, 52, 40, 28, 16];
-      const shadeColors = steps.map((lig) => {
-        const c = hslToRgb(h, s, lig);
-        return rgbToHex(c.r, c.g, c.b);
-      });
-      renderSwatchStrip(shadesEl, {
-        colors: shadeColors,
-        selectedHex: rgbToHex(rgb.r, rgb.g, rgb.b),
-      });
-    }
-  }
-
   function setActiveColor(rgb: RGB, syncHsv = true, syncHexInput = true) {
     currentColor = {
       r: clamp(Math.round(rgb.r), 0, 255),
@@ -412,7 +393,6 @@
 
     drawSvCanvas(currentHsv.h);
     renderPalette();
-    updateLiveStrips(currentColor);
   }
 
   function renderPalette(animateInHex?: string) {
