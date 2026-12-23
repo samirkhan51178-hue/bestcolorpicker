@@ -2,36 +2,124 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FormatConverter from '../components/FormatConverter.astro';
 
+const pageTitle = 'CMYK to RGB Converter — Convert CMYK to RGB Online Free';
+const pageDescription =
+  'Free online CMYK to RGB converter. Convert Cyan, Magenta, Yellow, and Key ink percentages into 0–255 RGB channels instantly with live preview and shades.';
+const canonicalUrl = 'https://thecolorpicker.com/cmyk-to-rgb';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'CMYK to RGB Converter',
+  url: canonicalUrl,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+};
+
 const paragraphs = [
   'Converting CMYK to RGB translates subtractive print ink percentages (Cyan, Magenta, Yellow, and Key/Black from 0% to 100%) into additive RGB screen values (0–255). Each RGB channel is calculated as R = 255 × (1 - C) × (1 - K), G = 255 × (1 - M) × (1 - K), and B = 255 × (1 - Y) × (1 - K), where C, M, Y, and K are divided by 100.',
   'Worked example: Take cmyk(0%, 66%, 80%, 0%). With C = 0, M = 0.66, Y = 0.80, and K = 0, R = 255 × 1 × 1 = 255, G = 255 × 0.34 × 1 = 87, and B = 255 × 0.20 × 1 = 51, resulting in rgb(255, 87, 51).',
+  'Use the CMYK to RGB converter above to turn any print ink percentages into screen-ready RGB channels instantly—no signup, no uploads, and every calculation runs privately in your browser.',
 ];
 
 const faqs = [
   {
     question: 'What are the valid ranges for CMYK inputs?',
-    answer: 'Each Cyan, Magenta, Yellow, and Key (Black) channel ranges from 0 to 100 percent.',
+    answer:
+      'Each Cyan, Magenta, Yellow, and Key (Black) channel ranges from 0 to 100 percent. Values are converted to decimals between 0 and 1 before the formula runs.',
   },
   {
     question: 'What happens if Key (K) is 100%?',
-    answer: 'When K is 100%, (1 - K) equals 0, so Red, Green, and Blue all become 0 (pure black) regardless of C, M, or Y.',
+    answer:
+      'When K is 100%, (1 - K) equals 0, so Red, Green, and Blue all become 0 (pure black) regardless of C, M, or Y. This matches how full black ink coverage absorbs all reflected light.',
   },
   {
     question: 'Why does CMYK to RGB look slightly different from print proofs?',
-    answer: 'Standard CMYK-to-RGB formulas assume ideal inks. Real-world printing uses ICC profiles tailored to specific presses and paper stocks.',
+    answer:
+      'The standard CMYK-to-RGB formula assumes ideal inks and a perfect display. Real-world printing uses ICC profiles tailored to specific presses, papers, and ink sets, so soft-proofed colors can shift slightly from the pure mathematical conversion.',
+  },
+  {
+    question: 'How do I convert CMYK to RGB manually?',
+    answer:
+      'Divide each ink percentage by 100, then compute R = 255 × (1 - C) × (1 - K), G = 255 × (1 - M) × (1 - K), and B = 255 × (1 - Y) × (1 - K). Round each result to the nearest whole number between 0 and 255.',
+  },
+  {
+    question: 'What happens when all CMYK values are 0%?',
+    answer:
+      'With C, M, Y, and K all at 0%, every channel equals 255, producing pure white rgb(255, 255, 255). Increasing any ink percentage subtracts that much light from the corresponding screen channels.',
+  },
+  {
+    question: 'Can I use the RGB output directly in CSS?',
+    answer:
+      'Yes. Click Copy to copy the rgb(r, g, b) string straight to your clipboard, then paste it into CSS properties such as color, background-color, border-color, or box-shadow.',
+  },
+  {
+    question: 'Is this CMYK to RGB converter online free and private?',
+    answer:
+      'Yes. This CMYK to RGB converter is completely free, requires no account, and runs every calculation locally in your browser—no values are uploaded to a server.',
   },
 ];
 ---
 
 <ToolLayout
-  title="CMYK to RGB Converter — The Color Picker"
-  description="Convert CMYK ink percentages to 0–255 RGB channel values instantly with live color preview and shades."
-  h1="CMYK to RGB"
-  subtitle="Translate print CMYK percentages into screen RGB values."
+  title={pageTitle}
+  description={pageDescription}
+  h1="CMYK to RGB Converter"
+  subtitle="Convert print CMYK ink percentages to screen RGB channel values online in real time."
   centeredHero
   slug="cmyk-to-rgb"
+  ogImageAlt="CMYK to RGB Converter — convert CMYK ink percentages to RGB channels online"
   intro={paragraphs}
   faqs={faqs}
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
   <FormatConverter from="cmyk" to="rgb" initialChannels={[0, 66, 80, 0]} />
+
+  <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+    <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      About this online CMYK to RGB color converter
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+      Our <strong>CMYK to RGB converter</strong> translates Cyan, Magenta, Yellow, and Key ink percentages into exact Red, Green, and Blue channels for screens in real time. Whether you are bringing a print color guide onto the web, matching a packaging palette in Figma, or building CSS variables for a product launch, this <strong>CMYK to RGB converter online</strong> saves you from manual arithmetic. Enter any valid <code class="font-mono text-xs text-ink">cmyk(c%, m%, y%, k%)</code> values—or drag the sliders—and copy the formatted <code class="font-mono text-xs text-ink">rgb(r, g, b)</code> output in one click.
+    </p>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Understanding CMYK to RGB conversion</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          CMYK is a subtractive model: Cyan, Magenta, Yellow, and Key (Black) inks absorb light from white paper, and each channel runs from <code class="font-mono text-xs text-ink">0%</code> to <code class="font-mono text-xs text-ink">100%</code>. RGB is additive: Red, Green, and Blue light combine on a display from <code class="font-mono text-xs text-ink">0</code> to <code class="font-mono text-xs text-ink">255</code>. The <strong>CMYK to RGB conversion</strong> maps ink coverage onto emitted light so a brochure color can be recreated accurately in a browser or app. Because Key ink darkens all three channels equally, it acts as the master shadow control in the formula.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Why convert CMYK to RGB for web and UI work?</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Brand guidelines are often distributed as CMYK values from print production, while websites, apps, and email templates need RGB or hex. When you <strong>convert CMYK to RGB</strong>, you get numeric channel values you can drop directly into CSS <code class="font-mono text-xs text-ink">rgb()</code>, canvas drawing calls, charts, or design-tool color fields. Using a dedicated <strong>color converter CMYK to RGB</strong> also makes it easy to test how ink builds translate on screen—for example, seeing that <code class="font-mono text-xs text-ink">cmyk(0%, 66%, 80%, 0%)</code> becomes <code class="font-mono text-xs text-ink">rgb(255, 87, 51)</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">How to convert CMYK to RGB step by step</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          To <strong>convert CMYK to RGB</strong> manually, first divide each percentage by 100 to get <code class="font-mono text-xs text-ink">c</code>, <code class="font-mono text-xs text-ink">m</code>, <code class="font-mono text-xs text-ink">y</code>, and <code class="font-mono text-xs text-ink">k</code> values between 0 and 1. Then apply the three channel formulas: <code class="font-mono text-xs text-ink">R = 255 × (1 - c) × (1 - k)</code>, <code class="font-mono text-xs text-ink">G = 255 × (1 - m) × (1 - k)</code>, and <code class="font-mono text-xs text-ink">B = 255 × (1 - y) × (1 - k)</code>. Round each result to the nearest integer. For example, <code class="font-mono text-xs text-ink">cmyk(100%, 0%, 0%, 0%)</code> yields <code class="font-mono text-xs text-ink">rgb(0, 255, 255)</code>, while <code class="font-mono text-xs text-ink">cmyk(0%, 0%, 0%, 50%)</code> yields a mid gray of <code class="font-mono text-xs text-ink">rgb(128, 128, 128)</code>.
+        </p>
+      </div>
+
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4">
+        <h3 class="text-base font-semibold text-ink">Shades, tints, and related converters</h3>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Every conversion in this <strong>CMYK to RGB</strong> tool also updates a seven-step strip of lighter tints and darker shades below the preview. Hover over any swatch to reveal its HEX value and click to copy it. Need to go the other direction or work in another color model? Use our <a href="/rgb-to-cmyk" class="text-link hover:underline">RGB to CMYK</a>, <a href="/cmyk-to-hex" class="text-link hover:underline">CMYK to HEX</a>, or <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a> converters for equally instant results.
+        </p>
+      </div>
+    </div>
+  </section>
 </ToolLayout>
