@@ -29,34 +29,54 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'Does HEX to RGBA support 3-digit, 4-digit, and 8-digit HEX codes?',
+    question: 'What is a HEX to RGBA converter?',
     answer:
-      'Yes. Shorthand 3- and 4-digit codes (like #F53 or #F538) expand automatically, and 6- or 8-digit codes are accepted with or without the leading # symbol.',
+      'A HEX to RGBA converter turns a hexadecimal color code into red, green, blue, and alpha values. This tool reads 3-, 4-, 6-, or 8-digit HEX input and shows the RGBA result with a live preview.',
   },
   {
-    question: 'Why does RGBA have four numbers instead of three?',
+    question: 'How do I convert HEX to RGBA?',
     answer:
-      'The first three values are Red, Green, and Blue from 0 to 255. The fourth value is alpha transparency from 0 (fully transparent) to 1 (fully opaque).',
+      'Type or paste a HEX code into the input box, or use Pick to choose a color. The R, G, B, and A values update instantly, and you can copy the full rgba() code.',
   },
   {
-    question: 'How do I convert 8-digit HEX transparency to alpha?',
+    question: 'What does the alpha value in RGBA mean?',
     answer:
-      'Convert the final two HEX digits to decimal and divide by 255. For example, 80 is 128 in decimal, and 128 ÷ 255 ≈ 0.502.',
+      'The alpha value is the fourth number in RGBA and controls how see-through the color is. It runs from 0 for fully transparent to 1 for fully opaque, with decimals like 0.5 giving 50% opacity.',
   },
   {
-    question: 'Is rgba() supported in modern CSS?',
+    question: 'How do I set 50% opacity for a HEX color?',
     answer:
-      'Yes. Both rgba(255, 87, 51, 0.5) and the space-separated rgb(255 87 51 / 0.5) syntax are supported in every modern browser for overlays, shadows, borders, and translucent backgrounds.',
+      'Add 80 to the end of the 6-digit HEX code to make an 8-digit code, such as #FF573380. There is no separate opacity slider, but this alpha pair gives about 0.502, which is very close to 50% opacity.',
   },
   {
-    question: 'What happens if I enter a 6-digit HEX code without alpha?',
+    question: 'What is the full form of RGBA?',
     answer:
-      'A 6-digit HEX code has no transparency byte, so the converter sets the alpha channel to 1 (100% opaque), producing rgba(r, g, b, 1).',
+      'RGBA stands for Red, Green, Blue, Alpha. It is an RGB color with an extra alpha channel for transparency.',
   },
   {
-    question: 'Is this online HEX to RGBA converter free and private?',
+    question: 'Which color is rgba(0, 0, 0, 0)?',
     answer:
-      'Yes. All color calculations run locally inside your browser with no server requests, no signup, and unlimited conversions.',
+      'rgba(0, 0, 0, 0) is fully transparent black. All three color channels are zero, and the alpha value of 0 makes it completely see-through.',
+  },
+  {
+    question: 'What is the difference between RGB and RGBA?',
+    answer:
+      'RGB has three channels for red, green, and blue and is always fully opaque. RGBA adds a fourth alpha channel, so you can make a color partly or fully transparent.',
+  },
+  {
+    question: 'Can I convert an 8-digit HEX code to RGBA?',
+    answer:
+      'Yes. The tool reads the first six digits as red, green, and blue and converts the last two digits to alpha by dividing by 255. For example, #FF5733FF returns rgba(255, 87, 51, 1), while #FF573300 returns alpha 0.',
+  },
+  {
+    question: 'Where can I use RGBA colors in CSS?',
+    answer:
+      'You can use rgba() in CSS for backgrounds, borders, shadows, and text colors, such as background-color: rgba(255, 87, 51, 0.5). It is handy for overlays and translucent cards that sit on top of other content.',
+  },
+  {
+    question: 'Is this HEX to RGBA converter free?',
+    answer:
+      'Yes, this HEX to RGBA converter is completely free, with no account required and nothing to install. Open the page in any modern browser and convert as many colors as you like.',
   },
 ];
 ---
