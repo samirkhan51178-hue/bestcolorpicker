@@ -38,44 +38,34 @@ const webAppSchema = {
   ]}
   faqs={[
     {
-      question: 'Which color conversions are available?',
+      question: 'What is a color converter?',
       answer:
-        'You can convert between HEX, RGB, RGBA, HSL, HSV, and CMYK. Dedicated pages include HEX to RGB, RGB to HEX, HEX to HSL, HSL to HEX, HEX to CMYK, CMYK to RGB, HEX to RGBA, RGBA to HEX, RGB to HSV, and HSV to RGB.',
+        'A color converter changes a color value from one format to another without changing the shade it represents. This hub links to a separate page for each conversion, where you get a live preview and copy-ready output.',
     },
     {
-      question: 'Is this color converter free and private?',
+      question: 'Which color formats can I convert here?',
       answer:
-        'Yes. Every color converter on this page runs locally in your browser with no signup, no uploads, and unlimited conversions. Your color values stay on your device.',
+        'The 14 dedicated converters on this hub cover HEX, RGB, RGBA, HSL, HSV, and CMYK in both directions, including HEX to RGB, RGB to HEX, HEX to HSL, HSL to HEX, HEX to CMYK, CMYK to HEX, HEX to RGBA, RGBA to HEX, RGB to HSL, HSL to RGB, RGB to CMYK, CMYK to RGB, RGB to HSV, and HSV to RGB. Each conversion has its own page with formulas and worked examples.',
     },
     {
-      question: 'Which color format should I use for web and print?',
+      question: 'What is the difference between RGB, HSL, and CMYK?',
       answer:
-        'Use HEX, RGB, or RGBA for screens, CSS, and digital design. Use HSL or HSV when you want to adjust lightness, saturation, or brightness. Use CMYK when preparing artwork for print, where colors are mixed with ink rather than light.',
+        'RGB describes a screen color using red, green, and blue light channels from 0 to 255. HSL describes the same screen color with hue, saturation, and lightness, while CMYK describes printed color using cyan, magenta, yellow, and black ink percentages.',
     },
     {
-      question: 'Does the color converter support 3-digit HEX and alpha transparency?',
+      question: 'Which color format should I use for web design?',
       answer:
-        'Yes. Shorthand codes such as #F53 are expanded automatically, and alpha formats are supported through HEX to RGBA, RGBA to HEX, and 8-digit HEX values.',
+        'HEX and RGB are the most common choices for web design because browsers and CSS accept them directly. Use RGBA when you need transparency, or HSL when you want to adjust lightness and saturation while building a palette.',
     },
     {
-      question: 'What is the difference between HSL and HSV?',
+      question: 'Which color format should I use for printing?',
       answer:
-        'Both describe hue and saturation. HSL adds lightness, which ranges from black to white, while HSV adds value or brightness, which ranges from black to the pure hue. HSL is convenient for tint and shade scales, and HSV is common in color pickers.',
+        'Use CMYK for printing, since its four channels represent cyan, magenta, yellow, and black ink percentages. Converting a screen color to CMYK is only an approximation and may not match the printed ink exactly, so always check a proof with your printer.',
     },
     {
-      question: 'Can I convert CMYK back to RGB or HEX?',
+      question: 'Is this color converter free?',
       answer:
-        'Yes. Use CMYK to RGB for screen channels or CMYK to HEX for web colors. Keep in mind that print CMYK and screen RGB use different color spaces, so very bright colors may shift slightly between them.',
-    },
-    {
-      question: 'How do I convert a color in CSS?',
-      answer:
-        'HEX and RGB values work directly in CSS, for example color: #FF5733 or background-color: rgb(255, 87, 51). Our converter pages show the formulas and worked examples, such as #FF5733 becoming rgb(255, 87, 51).',
-    },
-    {
-      question: 'Do the color converter tools work on mobile?',
-      answer:
-        'Yes. All converters are browser-based and work on desktop and mobile. Open any converter, enter a value, and copy the result without installing an app.',
+        'Yes. This color converter hub is free for everyone, with no account, subscription, or download required. Just open a converter page and start converting.',
     },
   ]}
 >
