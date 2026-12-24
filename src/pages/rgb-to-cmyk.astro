@@ -29,34 +29,44 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'What happens when RGB is pure black (0, 0, 0)?',
+    question: 'What is an RGB to CMYK converter?',
     answer:
-      'When R, G, and B are all 0, Key (K) is 100% and Cyan, Magenta, and Yellow are all 0%, avoiding division by zero.',
+      'An RGB to CMYK converter is a tool that changes red, green, and blue light values into Cyan, Magenta, Yellow, and Key (Black) ink percentages. This page accepts R, G, and B values from 0 to 255 and shows the matching cmyk() result with a live preview.',
   },
   {
-    question: 'How do I convert RGB to CMYK without losing color vibrancy?',
+    question: 'How do I convert RGB to CMYK?',
     answer:
-      'Neon or highly saturated RGB colors sit outside the physical CMYK ink gamut. To keep colors as close as possible, start with an accurate RGB-to-CMYK conversion, avoid extreme RGB saturation for print assets, and proof against your printer’s ICC profile (such as Coated FOGRA39 or US Web Coated SWOP).',
+      'Enter the Red, Green, and Blue values in the three number boxes between 0 and 255. The C, M, Y, and K percentages update as you type, and the Copy CMYK button copies the full cmyk() code.',
   },
   {
-    question: 'Will printed CMYK colors match my screen exactly?',
+    question: 'What is the difference between RGB and CMYK?',
     answer:
-      'Mathematical RGB-to-CMYK conversion gives a reliable baseline, but physical ink, paper stock, and ICC color profiles affect final print output.',
+      'RGB is an additive model for screens that builds colors by mixing red, green, and blue light. CMYK is a subtractive model for print that mixes cyan, magenta, yellow, and black ink on paper.',
   },
   {
-    question: 'What are the valid RGB input ranges?',
+    question: 'Do I need to convert RGB to CMYK for printing?',
     answer:
-      'Each Red, Green, and Blue channel accepts integer values from 0 to 255.',
+      'Most print workflows work in CMYK, so converting RGB values gives you a CMYK starting point to share with a printer. It is still a good idea to confirm the final color with a physical proof, since the printed result depends on the printer, ink, paper, and color profile.',
   },
   {
-    question: 'What does K mean in CMYK?',
+    question: 'What happens if you print an RGB color without converting it?',
     answer:
-      'K stands for Key (black ink), which produces crisp dark text and deep shadows without saturating paper with excessive cyan, magenta, and yellow ink.',
+      'If an RGB file reaches a printer without conversion, the print software or RIP usually converts it using its own settings or profile. That can shift the colors compared with what you saw on screen, so checking a proof is safer than relying on automatic conversion.',
   },
   {
-    question: 'Is this RGB to CMYK color converter free and private?',
+    question: 'What is the CMYK value of rgb(0, 128, 255)?',
     answer:
-      'Yes. All calculations run locally in your browser with no server uploads, no signup, and unlimited conversions.',
+      'rgb(0, 128, 255) converts to cmyk(100%, 50%, 0%, 0%) in this tool. The result comes from normalizing the RGB channels and calculating the black channel first.',
+  },
+  {
+    question: 'Why do some colors look dull in CMYK?',
+    answer:
+      'CMYK ink cannot reproduce every bright color that a screen can show, especially vivid blues, greens, and neons. When those colors are moved into CMYK, they fall outside the printable ink range and appear more muted, and the final look also depends on the printer, ink, paper, and color profile.',
+  },
+  {
+    question: 'Is this RGB to CMYK converter free?',
+    answer:
+      'Yes, this RGB to CMYK converter is free to use and needs no account or signup. All calculations run in your browser, so you can convert as many colors as you want.',
   },
 ];
 ---
