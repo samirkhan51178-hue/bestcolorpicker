@@ -29,34 +29,44 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'What are the valid input values for R, G, and B?',
+    question: 'What is an RGB to HEX converter?',
     answer:
-      'Each Red, Green, and Blue channel accepts integer values from 0 to 255. Entering values outside 0–255 triggers inline validation so your resulting HEX code stays accurate.',
+      'An RGB to HEX converter turns three decimal color channel values into a single hexadecimal color code. This tool takes Red, Green, and Blue numbers from 0 to 255 and returns a 6-digit HEX value starting with #.',
   },
   {
-    question: 'Why is HEX shorter than RGB for CSS stylesheets?',
+    question: 'How to convert RGB to HEX?',
     answer:
-      'HEX packs all three channels into 7 characters (like #3498DB), making it compact for CSS variables, design tokens, JSON configs, and clipboard sharing.',
+      'Enter your Red, Green, and Blue values from 0 to 255 in the three input boxes. The HEX code and color preview update as you type, and you can copy the result with the Copy HEX button.',
   },
   {
-    question: 'Is there any quality loss when converting RGB to HEX?',
+    question: 'What is the formula to convert RGB to HEX?',
     answer:
-      'None at all. 8-bit RGB and 6-digit HEX represent the exact same 16,777,216 sRGB colors with a 1-to-1 mathematical mapping.',
+      'Divide each channel by 16: the whole-number quotient becomes the first hex digit and the remainder becomes the second, with 10–15 written as A–F. For example, rgb(255, 87, 51) breaks down into FF, 57, and 33, giving #FF5733.',
   },
   {
-    question: 'Can I convert RGBA colors with transparency to HEX?',
+    question: 'What is the valid range for RGB values?',
     answer:
-      'Yes. If you have an alpha transparency channel in addition to Red, Green, and Blue, use our dedicated RGBA to HEX converter to generate 8-digit HEX codes.',
+      'Each R, G, and B field accepts a number from 0 to 255. If you enter a value outside that range, the tool shows an error message instead of producing an incorrect HEX code.',
   },
   {
-    question: 'Why does single-digit hex output get padded with a leading zero?',
+    question: 'What is the HEX code for rgb(255, 0, 0)?',
     answer:
-      'Each RGB channel must occupy exactly two hexadecimal characters so the final string always has six digits. For example, decimal 9 becomes 09 rather than 9.',
+      'rgb(255, 0, 0) is pure red, and each channel becomes FF, 00, and 00 in hexadecimal. The combined 6-digit code is #FF0000.',
   },
   {
-    question: 'Is this free online RGB to HEX converter private?',
+    question: 'Where can I use HEX color codes?',
     answer:
-      'Yes. All calculations run locally in your browser with no server uploads, no signup, and unlimited conversions.',
+      'HEX codes work in CSS and HTML, SVG fills and strokes, and design tools like Figma or Photoshop. They are also common in design tokens, theme settings, and Tailwind configuration files.',
+  },
+  {
+    question: 'Is this RGB to HEX converter free?',
+    answer:
+      'Yes, it is free and needs no account or download. Everything runs in your browser, so you can use it as often as you want.',
+  },
+  {
+    question: 'Does the converter work on mobile?',
+    answer:
+      'Yes. The converter is responsive and works in mobile browsers, so you can enter values, check the preview, and copy the HEX code from your phone.',
   },
 ];
 ---
