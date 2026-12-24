@@ -29,34 +29,49 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'Can I edit individual R, G, and B channels?',
+    question: 'What is an RGB to HSL converter?',
     answer:
-      'Yes. Use the three numeric inputs for R, G, and B (0–255) to step Red, Green, or Blue up and down and watch the HSL angle, saturation, and lightness update live.',
+      'An RGB to HSL converter is a tool that turns Red, Green, and Blue channel values into Hue, Saturation, and Lightness. This page takes R, G, and B numbers from 0 to 255 and shows the matching hsl() code with a live preview.',
   },
   {
-    question: 'What do the three numbers in hsl(212, 100%, 48%) mean?',
+    question: 'How do I convert RGB to HSL?',
     answer:
-      '212 is the Hue angle in degrees (0° red, 120° green, 240° blue), 100% is full Saturation, and 48% is medium Lightness.',
+      'Enter the Red, Green, and Blue values in the three input boxes between 0 and 255. The HSL result and preview update as you type, and the Copy HSL button copies the full hsl() code.',
   },
   {
-    question: 'Is HSL supported in all modern browsers?',
+    question: 'What is HSL in color?',
     answer:
-      'Yes. Both classic hsl(h, s%, l%) and modern space-separated hsl(h s% l% / alpha) syntax are supported across all major browsers.',
+      'HSL is a color model built from Hue, Saturation, and Lightness. Hue sets the base color as an angle from 0° to 360°, Saturation sets how vivid it is, and Lightness moves it from black to white.',
   },
   {
-    question: 'Why might two different RGB values round to the same integer HSL?',
+    question: 'Is HSL the same as RGB?',
     answer:
-      'Integer HSL has 360 × 101 × 101 steps, which is slightly coarser than 16.7 million RGB combinations, so nearby RGB values can round to the same integer HSL.',
+      'No, HSL and RGB are two different ways to represent the same sRGB color. RGB mixes red, green, and blue light levels, while HSL describes the color using hue, saturation, and lightness.',
   },
   {
-    question: 'What happens when R, G, and B are all equal?',
+    question: 'Why use HSL instead of RGB?',
     answer:
-      'When Red, Green, and Blue have the same value (for example 128, 128, 128), the color is a neutral gray with 0% Saturation and Hue 0°.',
+      'HSL makes it easier to adjust one quality at a time, such as making a color lighter or less vivid without changing its hue. That helps with hover states, tints, and themes. RGB is still useful for exact channel values and many screen and tool workflows, so HSL is not always the better choice.',
   },
   {
-    question: 'Is this RGB to HSL converter online free and private?',
+    question: 'What is the HSL value of rgb(255, 87, 51)?',
     answer:
-      'Yes. All color calculations run locally inside your browser with no server uploads, no signup, and unlimited conversions.',
+      'rgb(255, 87, 51) converts to hsl(11, 100%, 60%) in this tool. The color has a hue of 11°, full saturation of 100%, and lightness of 60%.',
+  },
+  {
+    question: 'How do hue, saturation and lightness work?',
+    answer:
+      'Hue picks the color family on the wheel, so 0° is red, 120° is green, and 240° is blue. Saturation controls how gray or vivid the color looks, from 0% gray to 100% fully vivid. Lightness sets brightness, where 0% is black, 100% is white, and 50% is the middle.',
+  },
+  {
+    question: 'How can I convert HSL back to RGB?',
+    answer:
+      'Use our HSL to RGB converter to enter Hue, Saturation, and Lightness values and get the matching RGB channels. It shows the result as rgb() values with a live preview and a one-click copy button.',
+  },
+  {
+    question: 'Is this RGB to HSL converter free?',
+    answer:
+      'Yes, this RGB to HSL converter is free and requires no signup or account. The calculations run in your browser, so you can convert as many colors as you need.',
   },
 ];
 ---
