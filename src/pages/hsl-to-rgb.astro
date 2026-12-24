@@ -30,39 +30,49 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'How does Lightness affect the RGB output?',
+    question: 'What is an HSL to RGB converter?',
     answer:
-      'At 0% lightness, all RGB channels are 0 (black). At 100% lightness, all RGB channels are 255 (white). Pure, maximally saturated hues occur at 50% lightness.',
+      'An HSL to RGB converter is a tool that changes Hue, Saturation, and Lightness values into red, green, and blue channel numbers. This page takes H, S, and L input and shows the matching rgb() value with a live preview.',
   },
   {
-    question: 'Can I use the RGB output directly in CSS?',
+    question: 'How do I convert HSL to RGB?',
     answer:
-      'Yes. Click Copy to copy the rgb(r, g, b) CSS string directly to your clipboard. Modern CSS also accepts the space-separated form rgb(255 89 51), which the converter output can be pasted into safely.',
+      'Enter Hue from 0 to 360 and Saturation and Lightness from 0% to 100% in the three input boxes. The R, G, and B values update as you type, and the Copy RGB button copies the full rgb() code.',
   },
   {
-    question: 'Why do H = 0° and H = 360° produce the same RGB?',
+    question: 'What is the formula to convert HSL to RGB?',
     answer:
-      'Hue is circular on a 360-degree color wheel, so 0° and 360° both point to pure red and therefore resolve to the same rgb(255, 0, 0) result.',
+      'The formula starts with chroma C = (1 - |2L - 1|) × S after converting S and L to decimals. Then find X = C × (1 - |(H / 60) mod 2 - 1|), choose the hue-sector channel values, add m = L - C / 2, and multiply each channel by 255.',
   },
   {
-    question: 'How do I convert HSL to RGB manually?',
+    question: 'What is the difference between HSL and RGB?',
     answer:
-      'Convert S and L to decimals, compute chroma C = (1 - |2L - 1|) × S, find X = C × (1 - |(H / 60) mod 2 - 1|), pick the channel triple for the hue sector, then add m = L - C / 2 to each channel and multiply by 255. Round the results to whole numbers.',
+      'HSL describes a color using hue, saturation, and lightness, while RGB lists how much red, green, and blue light to mix. Both describe the same sRGB color, just with different values.',
   },
   {
-    question: 'What happens when Saturation is 0%?',
+    question: 'What is HSL used for?',
     answer:
-      'When Saturation is 0%, the hue angle has no effect and the RGB channels are all equal, producing a neutral gray from rgb(0, 0, 0) at 0% lightness to rgb(255, 255, 255) at 100% lightness.',
+      'Designers use HSL to tweak brightness or vividness in predictable steps while keeping the same base hue. It is handy for building color scales, button states, and theme variations.',
   },
   {
-    question: 'Is the HSL to RGB conversion exact?',
+    question: 'What are the valid ranges for HSL values?',
     answer:
-      'Yes, within 8-bit screen precision. Each channel is calculated as a floating-point value and rounded to the nearest integer from 0 to 255, matching standard CSS and browser rendering.',
+      'Hue accepts values from 0 to 360, while Saturation and Lightness accept values from 0 to 100. The converter shows an error if any value is outside its range.',
   },
   {
-    question: 'Is this HSL to RGB converter online free and private?',
+    question: 'What is the RGB value of hsl(120, 100%, 50%)?',
     answer:
-      'Yes. This HSL to RGB converter is completely free, requires no signup, and performs every conversion locally in your browser without sending any values to a server.',
+      'hsl(120, 100%, 50%) converts to rgb(0, 255, 0) in this tool. That is pure green, with a hue of 120°, full saturation, and 50% lightness.',
+  },
+  {
+    question: 'How do I convert RGB back to HSL?',
+    answer:
+      'Use our RGB to HSL converter to enter Red, Green, and Blue values and get the matching Hue, Saturation, and Lightness result. It shows a live preview and lets you copy the hsl() code in one click.',
+  },
+  {
+    question: 'Is this HSL to RGB converter free?',
+    answer:
+      'Yes, this HSL to RGB converter is free, with no signup or account needed. Everything runs in your browser, so you can use it for as many colors as you like.',
   },
 ];
 ---
