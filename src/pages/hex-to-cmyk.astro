@@ -29,34 +29,44 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'Why do bright neon HEX colors look duller when printed in CMYK?',
+    question: 'What is a HEX to CMYK converter?',
     answer:
-      'Screens emit light and can display vibrant RGB colors (like #00FF88) that fall outside the physical ink gamut of standard CMYK printers.',
+      'A HEX to CMYK converter is a tool that changes a hexadecimal color code into Cyan, Magenta, Yellow, and Key (Black) ink percentages. This page accepts 3-digit and 6-digit HEX codes and shows the matching cmyk() result with a live preview.',
   },
   {
-    question: 'What does the K stand for in CMYK?',
+    question: 'How do I convert HEX to CMYK?',
     answer:
-      'K stands for Key (black ink), which is added separately to produce deep shadows and crisp text without mixing heavy layers of cyan, magenta, and yellow.',
+      'Type or paste a HEX code into the input box, or click Pick to choose a color visually. The Cyan, Magenta, Yellow, and Key values update as you type, and you can copy the cmyk() code with one click.',
   },
   {
-    question: 'What CMYK value does pure black #000000 produce?',
+    question: 'What is the difference between HEX and CMYK?',
     answer:
-      'Pure black #000000 converts to cmyk(0%, 0%, 0%, 100%) — 100% Key black ink and 0% of the other three inks.',
+      'HEX is a screen color code that combines Red, Green, and Blue light in base-16. CMYK describes printed ink using Cyan, Magenta, Yellow, and Key (Black) percentages, so it is used for print instead of screens.',
   },
   {
-    question: 'Is this mathematical conversion enough for professional offset printing?',
+    question: 'Can HEX codes be used for printing?',
     answer:
-      'This tool gives an accurate sRGB-to-CMYK baseline. For commercial press runs, always confirm final swatches against your printer’s ICC profile (such as Coated FOGRA39 or SWOP).',
+      'HEX codes are made for screen colors, but you can convert them to CMYK ink values as a starting point for print work. Printers do not read HEX directly, so the final printed color can differ from what you see on screen.',
   },
   {
-    question: 'Are 3-digit shorthand HEX codes supported?',
+    question: 'What is the CMYK value of #FF5733?',
     answer:
-      'Yes. Shorthand codes like #F53 expand automatically to #FF5533 before calculating Cyan, Magenta, Yellow, and Key percentages.',
+      '#FF5733 converts to cmyk(0%, 66%, 80%, 0%) in this tool. Those values come from its RGB channels of 255, 87, and 51.',
   },
   {
-    question: 'Is this HEX to CMYK converter online free and private?',
+    question: 'Why does my printed color look different from the screen?',
     answer:
-      'Yes. All color calculations run locally in your browser with no server uploads, no signup, and unlimited conversions.',
+      'Screens give off light, while printers put ink on paper, so the same color can look very different in each place. The final print depends on the printer, ink, paper, and color profile settings used for the job.',
+  },
+  {
+    question: 'How can I match a CMYK color to HEX?',
+    answer:
+      'Use our CMYK to HEX converter to enter Cyan, Magenta, Yellow, and Key percentages and get the matching HEX code. This gives you a close digital starting point, but check a physical proof before final printing because results depend on the printer, ink, paper, and color profile.',
+  },
+  {
+    question: 'Is this HEX to CMYK converter free?',
+    answer:
+      'Yes, this HEX to CMYK converter is free to use with no account or signup. All calculations run in your browser, so you can convert as many colors as you like.',
   },
 ];
 ---
