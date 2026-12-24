@@ -14,34 +14,44 @@ const ogImageAlt = 'Color Picker — pick colors online and copy HEX, RGB, and H
 
 const faqs = [
   {
-    question: 'How do I pick a color?',
+    question: 'What is a color picker?',
     answer:
-      'Drag anywhere inside the saturation and brightness field, adjust the hue slider underneath, or type a 3-digit or 6-digit HEX code directly. You can also click Random for inspiration or use the Eyedropper button in supported browsers to pick a color from your screen.',
+      'A color picker is an interactive tool that turns colors into exact digital values. Drag on the color field, adjust the hue slider, or enter a code, and the picker instantly shows the matching HEX, RGB, HSL, HSV, and OKLCH values so you can copy them into your design or code.',
   },
   {
-    question: 'What is a HEX color code?',
+    question: 'What is a color picker used for?',
+    answer:
+      'A color picker is used to choose, match, and convert colors for websites, apps, branding, illustrations, and documents. Designers and developers use it to find the exact HEX or RGB value of a color, build palettes, check text contrast, and keep colors consistent across a project.',
+  },
+  {
+    question: 'How do I use a color picker?',
+    answer:
+      'Drag anywhere in the saturation and brightness field, move the hue slider, or type a 3-digit or 6-digit HEX code. Click Random for inspiration, or use the Eyedropper button in supported browsers to sample a color from your screen. Every format updates live so you can copy the value you need.',
+  },
+  {
+    question: 'What is the difference between HEX and RGB?',
+    answer:
+      'HEX and RGB describe the same sRGB colors using different number formats. HEX writes Red, Green, and Blue as two hexadecimal digits (00–FF), such as #FF5733, while RGB writes the same channels as decimal numbers from 0 to 255, such as rgb(255, 87, 51). HEX is more compact and common in CSS, while RGB is easier to read and adjust programmatically.',
+  },
+  {
+    question: 'Is there a free color picker tool available?',
+    answer:
+      'Yes. This online color picker is completely free with no signup required. It runs directly in your browser, so your colors stay on your device and nothing is uploaded to a server.',
+  },
+  {
+    question: 'What is an HSL color code?',
+    answer:
+      'An HSL color code defines a color using Hue (its angle on the color wheel, 0–360°), Saturation (how vivid it is, 0–100%), and Lightness (how dark or light it is, 0–100%). For example, hsl(11, 100%, 60%) matches #FF5733, and HSL is often easier to tweak when building tints, shades, and accessible UI themes.',
+  },
+  {
+    question: 'What is a hex color code?',
     answer:
       'A HEX color code is a six-character base-16 representation of an sRGB color, prefixed with a # symbol, such as #FF5733. The first two digits set Red, the middle two set Green, and the last two set Blue, each ranging from 00 to FF (0 to 255).',
   },
   {
-    question: 'What is the difference between HEX, RGB and HSL?',
+    question: 'What is an RGB color code?',
     answer:
-      'HEX and RGB both describe colors by mixing Red, Green, and Blue light, just written in hexadecimal versus decimal numbers. HSL describes the same color using Hue (angle on the color wheel), Saturation (vividness), and Lightness (brightness), which is often easier for humans to adjust.',
-  },
-  {
-    question: 'What is OKLCH and why use it?',
-    answer:
-      'OKLCH is a modern CSS color space based on human perception, defined by Lightness, Chroma, and Hue. Unlike HSL, two OKLCH colors with the same Lightness value actually appear equally bright, making it ideal for accessible UI themes.',
-  },
-  {
-    question: 'How do I pick a color from an image?',
-    answer:
-      'Click "Open Image Color Picker" below or select Image Color Picker in the navigation bar. You can upload a file, paste a screenshot with Ctrl+V, or load an image URL and sample any pixel with an 11×11 magnifier loupe.',
-  },
-  {
-    question: 'How is this different from a Google color picker?',
-    answer:
-      'Searching "color picker" on Google shows a basic HEX widget. This free online color picker works in any browser and adds RGB, HSL, HSV, and OKLCH values, a random color picker, screen eyedropper, WCAG contrast checks, and palette export.',
+      'An RGB color code defines a color by its Red, Green, and Blue light channels, each written as a number from 0 to 255. For example, rgb(255, 87, 51) is the same orange as #FF5733 in HEX, making RGB ideal for CSS, canvas graphics, and dynamic styles.',
   },
   {
     question: 'Can I use this as a color picker from screen?',
@@ -49,19 +59,9 @@ const faqs = [
       'Yes. Click Eyedropper in Chrome, Edge, or another browser that supports the EyeDropper API to sample any pixel on your screen. If your browser lacks support, paste a screenshot into the Image Color Picker.',
   },
   {
-    question: 'Can I export my palette?',
-    answer:
-      'Yes. Add colors to your palette strip, then open the Export menu to copy CSS custom properties or Tailwind CSS v4 @theme tokens, or download your palette as an SVG or PNG swatch card.',
-  },
-  {
     question: 'Does it work on mobile?',
     answer:
       'Yes. The picker field, selected color block, and palette strip stack cleanly on mobile screens, and tapping any swatch copies its HEX code to your clipboard.',
-  },
-  {
-    question: 'Is this online color picker free to use?',
-    answer:
-      'Yes. The Color Picker is a free color picker with no signup required. Everything runs directly in your browser, so your colors never leave your device.',
   },
 ];
 
