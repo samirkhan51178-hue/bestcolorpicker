@@ -29,34 +29,49 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'Why is HSL easier to tweak than HEX?',
+    question: 'What is a HEX to HSL converter?',
     answer:
-      'HSL separates Hue (color family), Saturation (vividness), and Lightness (brightness), so you can make a button darker on hover or lighter for a badge simply by adjusting L.',
+      'A HEX to HSL converter is a tool that changes a hexadecimal color code into Hue, Saturation, and Lightness values. This page accepts 3-, 6-, and 8-digit HEX codes and shows the matching hsl() result with a live preview.',
   },
   {
-    question: 'Why does #FFFFFF or #000000 show Hue 0°?',
+    question: 'How do I convert a HEX code to HSL?',
     answer:
-      'Pure white, black, and neutral grays have zero saturation, meaning they sit on the center axis of the color cylinder where hue angle has no visible effect.',
+      'Type or paste a HEX code into the input box, or click Pick to choose a color visually. The Hue, Saturation, and Lightness values update as you type, and you can copy the full hsl() code with one click.',
   },
   {
-    question: 'Are 3-digit HEX codes supported here?',
+    question: 'What does HSL stand for in color?',
     answer:
-      'Yes. Shorthand codes like #0F8 are expanded to #00FF88 before computing Hue, Saturation, and Lightness.',
+      'HSL stands for Hue, Saturation, and Lightness. Hue is the angle on the color wheel from 0° to 360°, Saturation is vividness from 0% to 100%, and Lightness is brightness from 0% to 100%.',
   },
   {
-    question: 'How does HSL differ from HSV/HSB?',
+    question: 'Is HSL the same as HEX?',
     answer:
-      'In HSL, 100% Lightness is always pure white regardless of saturation. In HSV/HSB, 100% Value with 100% Saturation gives the purest vivid hue.',
+      'No, HSL and HEX are different ways to describe the same screen color. HEX uses base-16 pairs for Red, Green, and Blue, while HSL describes the color as Hue, Saturation, and Lightness.',
   },
   {
-    question: 'Can I use the converted hsl() output directly in CSS?',
+    question: 'What is HSL used for?',
     answer:
-      'Yes. Both hsl(11, 100%, 60%) and modern space-separated hsl(11 100% 60%) are supported in every modern web browser.',
+      'HSL is used in CSS and design work to create color themes, hover states, and tints or shades. Changing only the lightness or saturation makes it easy to build a consistent set of colors from one base hue.',
   },
   {
-    question: 'Is this online HEX to HSL converter free and private?',
+    question: 'What is the HSL value of #FF5733?',
     answer:
-      'Yes. All color calculations run locally in your browser with no server uploads, no signup, and unlimited conversions.',
+      '#FF5733 converts to hsl(11, 100%, 60%) in this tool. That means a hue angle of 11°, full saturation of 100%, and lightness of 60%.',
+  },
+  {
+    question: 'Why use HSL instead of RGB?',
+    answer:
+      'HSL can be easier to adjust by hand because hue, saturation, and lightness are separate controls. You can shift lightness to make a color lighter or darker without recalculating three RGB channels. HSL is not always better, though; RGB remains useful for exact channel values and some workflows.',
+  },
+  {
+    question: 'How can I convert HSL back to HEX?',
+    answer:
+      'Use our HSL to HEX converter to enter Hue, Saturation, and Lightness values and get the matching HEX code. The tool also shows a live preview and lets you copy the result in one click.',
+  },
+  {
+    question: 'Is this HEX to HSL converter free?',
+    answer:
+      'Yes, this HEX to HSL converter is free to use with no account and no signup. All conversions run in your browser, so you can convert as many colors as you like.',
   },
 ];
 ---
