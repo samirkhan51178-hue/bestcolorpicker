@@ -1,44 +1,59 @@
 ---
 const faqs = [
   {
-    question: 'How do I pick a color from an image?',
+    question: 'What is an image color picker?',
     answer:
-      'Use this upload image color picker by choosing a file from your device, dragging and dropping it onto the canvas, pasting a screenshot with Ctrl+V, or loading an image URL. Move your cursor over the picture to inspect pixels with the 11×11 loupe, then click to lock a color and view its HEX, RGB, HSL, and OKLCH codes. You can also use your keyboard arrow keys to nudge the selection one pixel at a time.',
+      'An image color picker is a tool that reads the exact color of any pixel inside a picture and shows it as a usable color code. It lets you sample colors from photos, logos, mockups, and screenshots without guessing or installing software.',
   },
   {
-    question: 'What is a HEX color code?',
+    question: 'How to use an image color picker?',
     answer:
-      'A HEX color code is a six-character hexadecimal value prefixed with a hash symbol, such as #FF5733. The three pairs of characters represent the Red, Green, and Blue intensity channels on a scale from 00 to FF (0 to 255 in decimal). Web browsers, CSS stylesheets, and design tools use HEX codes as a compact standard for sRGB colors.',
+      'Upload an image from your device, drag and drop it onto the canvas, paste it from your clipboard, or load an image URL. Hover over the picture to inspect pixels with the 11×11 loupe, then click to lock a color and copy its code. You can also use the arrow keys to move the selection one pixel at a time.',
+  },
+  {
+    question: 'Can I use a color picker on any image?',
+    answer:
+      'Yes, you can use it on photos, logos, screenshots and other images your browser can open. For images loaded from a web URL, some websites block access; in that case, download the image and upload it.',
+  },
+  {
+    question: 'How do I get the color code from an image?',
+    answer:
+      'Load your image and click the pixel you want to sample. The selected color panel then displays the HEX, RGB, HSL, and OKLCH values, each with its own copy button. You can copy the format your project uses in one click.',
+  },
+  {
+    question: 'How can I find the HEX code of a color in a picture?',
+    answer:
+      'Move your cursor over the image to see the HEX value update live in the 11×11 magnifier loupe. Click a pixel to lock it, and the same six-digit HEX code appears in the selected color block, ready to copy.',
+  },
+  {
+    question: 'Is this image color picker free?',
+    answer:
+      'Yes. This image color picker is completely free and requires no signup or account. You can inspect as many images and export as many palettes as you like.',
   },
   {
     question: 'Is my image uploaded to a server?',
     answer:
-      'No. All pixel sampling, color conversion, and palette extraction run locally inside your browser using the HTML5 Canvas API. Your image stays in your browser memory and is never sent to or stored on an external server.',
+      'No. Your image is decoded and sampled locally in your browser using HTML5 Canvas, so it is never uploaded to our server. Your saved palette is stored in your browser only.',
   },
   {
-    question: 'Which color formats are supported?',
+    question: 'Can I pick a color from a screenshot?',
     answer:
-      'As both a HEX image color picker and an RGB image color picker, the tool displays HEX, RGB, HSL, and OKLCH values for every pixel you select, with one-click copy buttons for each format. If you also need print-ready CMYK values or dedicated format conversions, you can use our Color Converter tools linked below.',
+      'Yes. Copy your screenshot, then press Ctrl+V (Cmd+V on Mac) or click the Paste button. You can also drag and drop the screenshot file or upload it.',
   },
   {
-    question: 'What is OKLCH and why use it?',
+    question: 'Which image formats are supported?',
     answer:
-      'OKLCH is a modern CSS color space defined by Lightness (L), Chroma (C), and Hue (H). Unlike HSL, OKLCH is perceptually uniform, meaning colors with the same Lightness value actually look equally bright to the human eye. This makes it much easier to build accessible UI palettes and consistent dark and light themes.',
+      'The tool supports PNG, JPG, WebP, GIF, and SVG files up to 20 MB. Any format your browser can display and decode should load correctly.',
   },
   {
-    question: 'Can I export my palette?',
+    question: 'Can I create a color palette from an image?',
     answer:
-      'Yes. Collect colors manually, turn on Auto-add to save every click, or click Extract to pull five dominant colors from your image automatically. Once your palette is ready, open the Export menu to copy CSS variables or Tailwind v4 @theme tokens, or download an SVG or PNG swatch card.',
+      'Yes. Click Add to palette to save a sampled color, turn on Auto-add to save every click, or click Extract to pull five dominant colors from the image automatically. You can then export the palette as CSS variables, Tailwind v4 @theme tokens, an SVG, or a PNG swatch card.',
   },
   {
-    question: 'Does it work on mobile?',
+    question: 'Does the image color picker work on mobile?',
     answer:
-      'Yes. The layout stacks cleanly on mobile screens so you can upload photos from your camera roll, tap anywhere on the image to pick a color, and copy codes with a single tap. Your saved palette is stored in your browser so you can return to it anytime.',
-  },
-  {
-    question: 'Is the tool free to use?',
-    answer:
-      'Yes, this free image color picker and all other color tools on thecolorpicker.com require no signup or account. There are no limits on how many images you inspect or palettes you export.',
+      'Yes. The layout stacks cleanly on phones and tablets, and tapping the image picks the color under your finger. You can upload a photo from your camera roll and copy codes with a single tap.',
   },
 ];
 
