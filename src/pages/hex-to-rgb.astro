@@ -29,34 +29,49 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'Do I need to include the # symbol when entering a HEX code?',
+    question: 'What is a HEX to RGB converter?',
     answer:
-      'No. Our HEX to RGB converter accepts codes with or without the leading # sign, and works with both uppercase and lowercase letters.',
+      'A HEX to RGB converter changes a hexadecimal color code into Red, Green, and Blue values. This tool does the math for you and shows the result as rgb(r, g, b) while updating the color preview live.',
   },
   {
-    question: 'How are 3-digit shorthand HEX codes like #F53 converted?',
+    question: 'How do I convert HEX to RGB?',
     answer:
-      'Each digit in a 3-character HEX code is doubled before converting to decimal. For example, #F53 expands to #FF5533, which equals rgb(255, 85, 51).',
+      'Type or paste a HEX code into the input box, or click Pick to choose a color visually. The converter updates the R, G, and B values instantly, and you can copy the full rgb() code with one click.',
   },
   {
-    question: 'Why do developers convert HEX to RGB in CSS?',
+    question: 'What is the difference between HEX and RGB?',
     answer:
-      'RGB values are useful when you need to manipulate individual red, green, or blue channels in JavaScript, HTML5 canvas graphics, or apply alpha transparency with rgb(r g b / a).',
+      'HEX writes the three color channels in base-16, using two characters per channel after a # sign. RGB writes the same channels in base-10 as three numbers from 0 to 255, so both formats describe the same sRGB color.',
   },
   {
-    question: 'What is the valid range for each RGB channel?',
+    question: 'Can I convert a 3-digit HEX code to RGB?',
     answer:
-      'Each Red, Green, and Blue channel ranges from 0 (no light) to 255 (full intensity), allowing over 16.7 million distinct sRGB colors.',
+      'Yes. Short codes like #F53 are expanded by doubling each digit to #FF5533, which equals rgb(255, 85, 51). You can enter the code with or without the leading # sign.',
   },
   {
-    question: 'Can I convert 8-digit HEX codes with alpha transparency?',
+    question: 'What is an 8-digit HEX code?',
     answer:
-      'Yes. If you enter an 8-digit HEX code like #FF573380, the converter decodes the Red, Green, and Blue channels and preserves the alpha channel in the live color preview.',
+      'An 8-digit HEX code adds two extra characters at the end to store opacity, where FF is fully opaque and 00 is fully transparent. This tool converts the first six digits to RGB and applies the alpha value to the color preview.',
   },
   {
-    question: 'Is this HEX to RGB converter online free and private?',
+    question: 'Can I convert RGB back to HEX?',
     answer:
-      'Yes. This HEX to RGB color converter runs 100% locally in your browser with no signup, no tracking of your inputs, and unlimited conversions.',
+      'This page only converts HEX to RGB; it does not convert RGB back to HEX. Use our separate RGB to HEX converter for that direction.',
+  },
+  {
+    question: 'What is the RGB value of #FFFFFF and #000000?',
+    answer:
+      '#FFFFFF is pure white, which converts to rgb(255, 255, 255) because all three channels are at full intensity. #000000 is black, which converts to rgb(0, 0, 0) because every channel is zero.',
+  },
+  {
+    question: 'Is this HEX to RGB converter free?',
+    answer:
+      'Yes. The converter is completely free to use with no signup or account needed, and you can run as many conversions as you like.',
+  },
+  {
+    question: 'Does the converter work on mobile?',
+    answer:
+      "Yes. The page has a responsive layout that fits smaller screens, and it runs in your phone's mobile browser with the same live preview and copy buttons.",
   },
 ];
 ---
