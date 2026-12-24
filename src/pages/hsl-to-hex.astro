@@ -30,44 +30,49 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'What are the valid input ranges for HSL?',
+    question: 'What is an HSL to HEX converter?',
     answer:
-      'Hue (H) ranges from 0 to 360 degrees, while Saturation (S) and Lightness (L) each range from 0 to 100 percent.',
+      'An HSL to HEX converter is a tool that changes Hue, Saturation, and Lightness values into a hexadecimal color code. This page lets you enter H, S, and L numbers and shows a 6-digit HEX code with a live preview.',
   },
   {
-    question: 'What happens when Saturation is 0%?',
+    question: 'How do I convert HSL to HEX?',
     answer:
-      'When Saturation is 0%, the hue angle has no effect and the HSL to HEX output is a neutral shade of gray determined solely by Lightness, from #000000 at 0% to #FFFFFF at 100%.',
+      'Enter the Hue angle from 0 to 360 and the Saturation and Lightness percentages from 0 to 100 in the three input boxes. The HEX code and preview update as you type, and the Copy HEX button copies the result.',
   },
   {
-    question: 'Why convert HSL to HEX?',
+    question: 'What is HSL in a color code?',
     answer:
-      'Designers often tweak colors in HSL to adjust brightness or vibrancy, then export the final HSL to HEX code for CSS, design tokens, brand guidelines, or legacy tools that only accept hex values.',
+      'HSL is a color model that uses Hue, Saturation, and Lightness to describe a color. Hue sets the position on the color wheel, Saturation sets how vivid the color is, and Lightness sets how light or dark it is.',
   },
   {
-    question: 'Is the HSL to HEX conversion exact?',
+    question: 'Is HSL the same as HEX?',
     answer:
-      'Yes, within 8-bit sRGB precision. RGB channels are rounded to integers from 0 to 255 before formatting each channel as a two-digit hexadecimal pair.',
+      'No, HSL and HEX are different formats for describing the same sRGB color. HSL uses hue, saturation, and lightness, while HEX writes the red, green, and blue channels as base-16 pairs.',
   },
   {
-    question: 'How do I convert HSL to HEX manually?',
+    question: 'What are the valid ranges for HSL values?',
     answer:
-      'Convert H, S, and L to decimals, compute chroma C = (1 - |2L - 1|) × S, find the hue-sector intermediate X, add the lightness offset m = L - C / 2, multiply each channel by 255, then write each rounded value as a two-digit hex number.',
+      'Hue runs from 0 to 360 degrees, while Saturation and Lightness each run from 0% to 100%. This tool accepts values inside those ranges and shows an error if a number falls outside them.',
   },
   {
-    question: 'Can I use the HSL to HEX code directly in CSS?',
+    question: 'What is the HEX code for hsl(0, 100%, 50%)?',
     answer:
-      'Yes. Copy the generated #RRGGBB value and paste it into CSS properties such as color, background-color, border-color, or into any design tool that accepts hexadecimal colors.',
+      'hsl(0, 100%, 50%) converts to #FF0000 in this tool. That is pure red, with zero hue, full saturation, and 50% lightness.',
   },
   {
-    question: 'Is this online HSL to HEX converter free and private?',
+    question: 'When should I use HSL and when HEX?',
     answer:
-      'Yes. This HSL to HEX converter online tool is completely free, requires no account, and performs all color conversions locally in your browser without sending data to a server.',
+      'Use HSL when you want to adjust hue, saturation, or lightness in predictable steps, such as building tints, shades, or dark mode colors. Use HEX when a tool, stylesheet, or design asset expects a compact color code. Both describe the same sRGB colors, so neither format is always better.',
   },
   {
-    question: 'Does uppercase or lowercase HEX matter?',
+    question: 'How do I convert HEX back to HSL?',
     answer:
-      'No. #FF5933 and #ff5933 represent the same color and are treated identically by browsers, CSS, and image editors.',
+      'Use our HEX to HSL converter to enter a HEX code and get the matching Hue, Saturation, and Lightness values. It shows a live preview and lets you copy the hsl() result in one click.',
+  },
+  {
+    question: 'Is this HSL to HEX converter free?',
+    answer:
+      'Yes, this HSL to HEX converter is free to use and does not require an account. All conversions run in your browser, so you can convert as many colors as you want.',
   },
 ];
 ---
