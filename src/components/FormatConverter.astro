@@ -360,14 +360,6 @@ const multiRows = [
       </div>
     </div>
   </div>
-
-  <div class="mt-4 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
-    <p class="text-xs font-medium text-mute">Shades</p>
-    <div class="mt-3">
-      <div id="fc-shades"></div>
-    </div>
-    <p class="mt-3 text-xs text-mute">Click a color to copy its code.</p>
-  </div>
 </div>
 
 <script>
@@ -376,7 +368,6 @@ const multiRows = [
     formatAlpha,
     formatColorCodes,
     formatRgba,
-    getShadesAndTints,
     hexToRgba,
     hslToRgb,
     hsvToRgb,
@@ -387,7 +378,6 @@ const multiRows = [
     rgbaToHex,
     type RGB,
   } from '../lib/color';
-  import { renderSwatchStrip } from '../lib/swatchStrip';
 
   const root = document.querySelector<HTMLElement>('.format-converter');
   if (root) {
@@ -400,7 +390,6 @@ const multiRows = [
     const nativePicker = document.getElementById('fc-native-picker') as HTMLInputElement | null;
     const channelInputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-channel]'));
     const fullValueEl = document.getElementById('fc-full-value') as HTMLElement | null;
-    const shadesStrip = document.getElementById('fc-shades') as HTMLElement | null;
 
     const channelRanges: Record<string, { min: number; max: number }[]> = {
       rgb: [
@@ -477,12 +466,6 @@ const multiRows = [
       const rgba = formatRgba(rgb.r, rgb.g, rgb.b, alpha);
       if (preview) preview.style.backgroundColor = rgba;
       if (nativePicker) nativePicker.value = formats.hex;
-      if (shadesStrip) {
-        renderSwatchStrip(shadesStrip, {
-          colors: getShadesAndTints(rgb.r, rgb.g, rgb.b),
-          selectedHex: formats.hex,
-        });
-      }
 
       if (to === 'rgb') {
         setOutputChannel('r', String(rgb.r));
