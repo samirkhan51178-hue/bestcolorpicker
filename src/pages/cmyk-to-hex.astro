@@ -30,44 +30,49 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'How do I use a print CMYK color on a website?',
+    question: 'What is a CMYK to HEX converter?',
     answer:
-      'Enter your C, M, Y, and K percentages above and copy the generated 6-digit HEX code for use in CSS, HTML, Figma, or any design tool that accepts hexadecimal colors.',
+      'A CMYK to HEX converter is a tool that changes print ink percentages into a web-friendly hexadecimal color code. This page takes Cyan, Magenta, Yellow, and Key values from 0 to 100 and outputs a 6-digit HEX code such as #FF5733.',
   },
   {
-    question: 'Are all CMYK channels required?',
+    question: 'How do I convert CMYK to HEX?',
     answer:
-      'Yes. Enter values from 0 to 100 for Cyan (C), Magenta (M), Yellow (Y), and Key/Black (K). Any missing channel should be treated as 0%.',
+      'Type your C, M, Y, and K percentages into the fields above, and the HEX result updates as you go. The converter first turns the ink values into RGB using 255 × (1 - channel) × (1 - K), then writes each channel as a two-digit hexadecimal pair.',
   },
   {
-    question: 'Can a CMYK color produce shorthand 3-digit HEX?',
+    question: 'Does CMYK have a HEX code?',
     answer:
-      'This converter always outputs the standard 6-digit uppercase HEX format (such as #FF5733) for maximum compatibility. You can manually shorten it to 3 digits only when each pair repeats, like #FFAA33 to #FA3.',
+      'Not directly: CMYK is an ink-based print model, while HEX is a shorthand for RGB screen colors. This tool bridges the gap by converting CMYK to RGB first and then formatting those channels as a HEX code.',
   },
   {
-    question: 'How do I convert CMYK to HEX manually?',
+    question: 'What is the full form of CMYK?',
     answer:
-      'Divide each CMYK percentage by 100, compute R = 255 × (1 - C) × (1 - K), G = 255 × (1 - M) × (1 - K), and B = 255 × (1 - Y) × (1 - K), round each channel to 0–255, then convert each number to a two-digit hexadecimal pair and prefix the result with #.',
+      'CMYK stands for Cyan, Magenta, Yellow, and Key. The Key channel is the black ink used to add depth and dark tones in four-color printing.',
   },
   {
-    question: 'Why does my CMYK to HEX color look different in print?',
+    question: 'What is the HEX code for cmyk(0%, 0%, 0%, 100%)?',
     answer:
-      'The standard CMYK to HEX conversion assumes ideal inks and an sRGB display. Real printing uses ICC profiles, paper stock, and press conditions that can shift colors slightly, so always proof critical brand colors before production.',
+      'cmyk(0%, 0%, 0%, 100%) converts to #000000, which is pure black. With Key at 100%, all three RGB channels drop to zero, so the HEX result is black.',
   },
   {
-    question: 'What happens when K is 100%?',
+    question: 'What is the HEX code for cmyk(0%, 100%, 100%, 0%)?',
     answer:
-      'At 100% Key (Black), (1 - K) becomes 0, so Red, Green, and Blue all equal 0 and the CMYK to HEX number is #000000 regardless of the other ink values.',
+      'cmyk(0%, 100%, 100%, 0%) converts to #FF0000, a bright red. Full Magenta and Yellow with no Cyan leave only the Red channel at 255.',
   },
   {
-    question: 'Can I use the HEX value directly in CSS?',
+    question: 'When should I use CMYK, RGB or HEX?',
     answer:
-      'Yes. Click Copy to copy the generated HEX color and paste it into CSS properties such as color, background-color, border-color, outline-color, or custom properties.',
+      'Use CMYK for print projects because printers mix inks, and use RGB for screens where colors are made from light. Use HEX as a compact way to write an RGB color in HTML, CSS, and design tools.',
   },
   {
-    question: 'Is this CMYK to HEX converter tool free and private?',
+    question: 'Why can a CMYK color look different after converting to HEX?',
     answer:
-      'Yes. This CMYK to HEX converter tool is completely free, requires no account, and performs every calculation locally in your browser without sending data to a server.',
+      'CMYK inks reflect light off paper, while HEX colors describe light emitted by a screen, so the two models cover different color ranges. The standard formula also ignores printer profiles, ink types, and paper, so a converted HEX color is an approximation rather than a guaranteed match.',
+  },
+  {
+    question: 'Is this CMYK to HEX converter free?',
+    answer:
+      'Yes, this CMYK to HEX converter is free and needs no account or signup. Every conversion runs in your browser, so your color values stay private.',
   },
 ];
 ---
