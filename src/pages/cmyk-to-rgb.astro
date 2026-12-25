@@ -30,39 +30,44 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'What are the valid ranges for CMYK inputs?',
+    question: 'What is a CMYK to RGB converter?',
     answer:
-      'Each Cyan, Magenta, Yellow, and Key (Black) channel ranges from 0 to 100 percent. Values are converted to decimals between 0 and 1 before the formula runs.',
+      'A CMYK to RGB converter is an online tool that translates print ink percentages (Cyan, Magenta, Yellow, and Key/Black) into screen color channels (Red, Green, and Blue). This page lets you type the four CMYK values or use the sliders and shows the matching rgb(r, g, b) result immediately.',
   },
   {
-    question: 'What happens if Key (K) is 100%?',
+    question: 'How do I convert CMYK to RGB?',
     answer:
-      'When K is 100%, (1 - K) equals 0, so Red, Green, and Blue all become 0 (pure black) regardless of C, M, or Y. This matches how full black ink coverage absorbs all reflected light.',
+      'Enter Cyan, Magenta, Yellow, and Key values between 0 and 100 in the fields above, and the RGB output updates live. The tool uses R = 255 × (1 - C) × (1 - K), G = 255 × (1 - M) × (1 - K), and B = 255 × (1 - Y) × (1 - K), dividing each percentage by 100 and rounding the result.',
   },
   {
-    question: 'Why does CMYK to RGB look slightly different from print proofs?',
+    question: 'What is the full form of CMYK?',
     answer:
-      'The standard CMYK-to-RGB formula assumes ideal inks and a perfect display. Real-world printing uses ICC profiles tailored to specific presses, papers, and ink sets, so soft-proofed colors can shift slightly from the pure mathematical conversion.',
+      'CMYK stands for Cyan, Magenta, Yellow, and Key. Key is the black ink channel used in standard four-color printing.',
   },
   {
-    question: 'How do I convert CMYK to RGB manually?',
+    question: 'What is the RGB value of cmyk(0%, 66%, 80%, 0%)?',
     answer:
-      'Divide each ink percentage by 100, then compute R = 255 × (1 - C) × (1 - K), G = 255 × (1 - M) × (1 - K), and B = 255 × (1 - Y) × (1 - K). Round each result to the nearest whole number between 0 and 255.',
+      'cmyk(0%, 66%, 80%, 0%) converts to rgb(255, 87, 51), which appears as a red-orange color on screen. Entering 0, 66, 80, and 0 in the CMYK fields above shows the same result.',
   },
   {
-    question: 'What happens when all CMYK values are 0%?',
+    question: 'When should I use RGB and when CMYK?',
     answer:
-      'With C, M, Y, and K all at 0%, every channel equals 255, producing pure white rgb(255, 255, 255). Increasing any ink percentage subtracts that much light from the corresponding screen channels.',
+      'Use RGB for digital work such as websites, apps, and social graphics, where colors are shown as light on a screen. Use CMYK for printed items like brochures, posters, and packaging, where colors are produced with ink on paper.',
   },
   {
-    question: 'Can I use the RGB output directly in CSS?',
+    question: 'What happens if I print in RGB instead of CMYK?',
     answer:
-      'Yes. Click Copy to copy the rgb(r, g, b) string straight to your clipboard, then paste it into CSS properties such as color, background-color, border-color, or box-shadow.',
+      'Most printers use CMYK inks, so an RGB file has to be converted before it is printed, which can change how the colors look on paper. If you send RGB colors to a print shop, the shift may be small or noticeable, so a test print is a good check.',
   },
   {
-    question: 'Is this CMYK to RGB converter online free and private?',
+    question: 'Why can\u2019t CMYK colors always match RGB colors?',
     answer:
-      'Yes. This CMYK to RGB converter is completely free, requires no account, and runs every calculation locally in your browser—no values are uploaded to a server.',
+      'RGB colors come from emitted light on a screen, while CMYK colors come from inks that absorb light on paper, so the two models cover different color ranges. The final match also depends on your monitor, printer, paper, and ink, so converted values may look slightly different in print.',
+  },
+  {
+    question: 'Is this CMYK to RGB converter free?',
+    answer:
+      'Yes, this CMYK to RGB converter is completely free to use. It requires no signup or account, and all calculations run privately in your browser.',
   },
 ];
 ---
