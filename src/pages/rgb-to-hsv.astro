@@ -30,44 +30,49 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'Is HSV the same as HSB?',
+    question: 'What is an RGB to HSV converter?',
     answer:
-      'Yes. HSV (Hue, Saturation, Value) and HSB (Hue, Saturation, Brightness) are two names for the exact same color model. Adobe and design tools often label it HSB, while CSS, OpenCV, and color-picker libraries usually call it HSV.',
+      'An RGB to HSV converter is a tool that rewrites Red, Green, and Blue channel values as Hue, Saturation, and Value coordinates. This page lets you enter RGB numbers from 0 to 255 and shows the matching hsv(h, s%, v%) result instantly.',
   },
   {
-    question: 'How is HSV different from HSL?',
+    question: 'How do I convert RGB to HSV?',
     answer:
-      'In HSV, 100% Value with 100% Saturation gives a pure vivid hue, and adding white paint reduces Saturation. In HSL, pure vivid hues sit at 50% Lightness and 100% Lightness is always white regardless of Saturation.',
+      'Enter your R, G, and B values in the fields above, and the HSV output updates in real time. The tool normalizes each channel by dividing by 255, takes the maximum as Value, and calculates Saturation and Hue from the channel spread.',
   },
   {
-    question: 'What are the valid RGB input ranges?',
+    question: 'What is HSV in color?',
     answer:
-      'Enter integer values from 0 to 255 for Red (R), Green (G), and Blue (B). The converter clamps out-of-range values and normalizes each channel by dividing by 255 before computing HSV.',
+      'HSV describes a color using Hue, Saturation, and Value, also called HSB. Hue is the position on the color wheel from 0° to 360°, Saturation is how vivid the color is, and Value is how bright it is.',
   },
   {
-    question: 'How do I convert RGB to HSV manually?',
+    question: 'What is the difference between RGB and HSV?',
     answer:
-      'Divide R, G, and B by 255 to get 0–1 values. Set Value to the largest channel. Compute delta = max - min; if max is 0, Saturation and Hue are 0. Otherwise Saturation = delta / max, and Hue depends on which channel is largest: 60 × ((G - B) / delta) for Red, 60 × (2 + (B - R) / delta) for Green, or 60 × (4 + (R - G) / delta) for Blue, adjusted modulo 360 if negative.',
+      'RGB mixes red, green, and blue light as three channel values, matching how screens produce color. HSV describes the same color through hue, purity, and brightness, splitting those qualities into separate numbers.',
   },
   {
-    question: 'What happens for black, white, and grays?',
+    question: 'What is the formula to convert RGB to HSV?',
     answer:
-      'For black rgb(0, 0, 0), Value is 0% and Hue and Saturation are 0°. For white and neutral grays, the maximum and minimum channels are equal, so delta is 0, making Saturation 0% while Value reflects the channel brightness (for example white is 100%).',
+      'Divide R, G, and B by 255, then set Value V to the largest channel. Saturation is S = (max - min) / max, and Hue depends on the largest channel: 60 × (G - B) / delta for red, 60 × (2 + (B - R) / delta) for green, and 60 × (4 + (R - G) / delta) for blue, where delta = max - min.',
   },
   {
-    question: 'Why use RGB to HSV conversion in programming?',
+    question: 'What are the HSV values for red?',
     answer:
-      'HSV separates hue from brightness and saturation, which makes color thresholding, object tracking, color sliders, and generating harmonious palettes far easier than manipulating raw RGB channels. It is widely used in OpenCV, image editing, games, and UI color pickers.',
+      'Pure red rgb(255, 0, 0) is hsv(0, 100%, 100%). It sits at 0° hue with full saturation and full brightness.',
   },
   {
-    question: 'Can I use the HSV output directly in CSS?',
+    question: 'What is the HSV value of rgb(255, 87, 51)?',
     answer:
-      'CSS does not natively accept hsv() colors in most browsers. Use the HSV value for editing and sliders, then convert it to HSL, HEX, or RGB before pasting it into production stylesheets.',
+      'rgb(255, 87, 51) converts to hsv(11, 80%, 100%). Enter 255, 87, and 51 in the RGB fields above and the tool shows the same result.',
   },
   {
-    question: 'Is this RGB to HSV converter online free and private?',
+    question: 'What is the difference between HSV and HSL?',
     answer:
-      'Yes. This RGB to HSV converter is completely free, requires no account, and performs every conversion locally in your browser without sending any values to a server.',
+      'Both models use Hue and Saturation, but HSV measures brightness as Value while HSL uses Lightness. In HSV, full Value and full Saturation produce a vivid color, whereas in HSL a pure hue sits at 50% Lightness and 100% Lightness becomes white.',
+  },
+  {
+    question: 'Is this RGB to HSV converter free?',
+    answer:
+      'Yes, this RGB to HSV converter is completely free to use. It needs no signup, and all conversions run in your browser.',
   },
 ];
 ---
