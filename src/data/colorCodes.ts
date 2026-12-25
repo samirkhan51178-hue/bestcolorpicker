@@ -299,44 +299,49 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     ],
     faqs: [
       {
+        question: 'What are the red color codes?',
+        answer:
+          'This page collects 18 named red and red-adjacent color codes with HEX, RGB, and HSL values, including Red (#FF0000), Dark Red (#8B0000), Crimson (#DC143C), and Fire Brick (#B22222). Click any swatch above to preview a shade and copy its red color code.',
+      },
+      {
         question: 'What is the HEX code for red?',
         answer:
-          'Pure red is #FF0000. Darker options include Dark Red at #8B0000, Maroon at #800000, and Fire Brick at #B22222, while Crimson is #DC143C.',
+          'Red is #FF0000, the pure red shown first on this page. Darker red HEX codes in the list include Dark Red #8B0000, Maroon #800000, and Crimson #DC143C.',
       },
       {
-        question: 'What are dark red color codes?',
+        question: 'What is the RGB value of red?',
         answer:
-          'Dark Red is #8B0000, Maroon is #800000, and Fire Brick is #B22222. For a warmer dark red, try Brown at #A52A2A or Saddle Brown at #8B4513.',
+          'The RGB value of Red (#FF0000) is rgb(255, 0, 0). Choose any swatch above to see the RGB and HSL values for that shade.',
       },
       {
-        question: 'What are light red color codes?',
+        question: 'What are the different shades of red?',
         answer:
-          'Light Coral is #F08080, Misty Rose is #FFE4E1, Salmon is #FA8072, and Light Salmon is #FFA07A. These soft reds work well for backgrounds and cards.',
+          'This page lists 18 named red and red-adjacent shades, ranging from bright Red (#FF0000) and warm Tomato (#FF6347) to deep Maroon (#800000) and earthy Sienna (#A0522D). The palette also includes Crimson, Fire Brick, Indian Red, Salmon, Coral, Orange Red, and more, each with HEX, RGB, and HSL values.',
       },
       {
-        question: 'What are bright red color codes?',
+        question: 'What is the color code for dark red?',
         answer:
-          'Bright red options include Red at #FF0000, Orange Red at #FF4500, Crimson at #DC143C, and Tomato at #FF6347. They stand out for buttons, alerts, and accents.',
+          'Dark Red has the HEX code #8B0000 and the RGB value rgb(139, 0, 0). For related deeper reds on this page, Maroon is #800000 and Fire Brick is #B22222.',
       },
       {
-        question: 'What are cute red color codes for designs?',
+        question: 'What is the color code for crimson?',
         answer:
-          'Cute red color codes lean toward warm coral and blush tones: Misty Rose #FFE4E1, Light Coral #F08080, Salmon #FA8072, and Rosy Brown #BC8F8F.',
+          'Crimson has the HEX code #DC143C and the RGB value rgb(220, 20, 60). For comparison, Red is #FF0000 and Dark Red is #8B0000 on this page.',
       },
       {
-        question: 'What are the best red color codes for a website or button?',
+        question: 'What is the difference between red and maroon?',
         answer:
-          'Good red color codes depend on contrast and mood. Pure Red #FF0000 feels urgent, Crimson #DC143C is rich and versatile, Fire Brick #B22222 is a calmer best red for buttons, and Dark Red #8B0000 suits headings and hover states.',
+          'Red is #FF0000 (rgb(255, 0, 0)), a fully saturated bright red, while Maroon is #800000 (rgb(128, 0, 0)), a deeper, darker red with half the red channel intensity. Use Red for bright emphasis and Maroon for darker surfaces, borders, or backgrounds.',
       },
       {
-        question: 'How do I convert red color codes RGB to HEX?',
+        question: 'How do I use a red color code in CSS?',
         answer:
-          'Select any swatch to see its HEX and RGB values together. You can also paste an RGB value into our RGB to HEX converter to get the matching HEX code instantly.',
+          'To apply a red color code in CSS, set a property with its HEX or RGB value, such as color: #FF0000; or background-color: rgb(220, 20, 60);. You can also use the CSS keyword red for #FF0000, or copy another value from the swatches above.',
       },
       {
-        question: 'Are these all red color codes?',
+        question: 'Are these red color codes free to use?',
         answer:
-          'This page lists 18 standard CSS red and red-adjacent color codes. The Color Picker can generate custom deep red and muted red shades beyond this list.',
+          'Absolutely, you are welcome to use the red values above in personal or commercial projects without paying a fee. This page is an independent reference and has no official affiliation or endorsement.',
       },
     ],
     colors: [
