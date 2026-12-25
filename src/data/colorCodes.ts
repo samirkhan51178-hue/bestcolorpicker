@@ -44,34 +44,44 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     ],
     faqs: [
       {
-        question: 'What does the section sign (§) mean in Minecraft?',
+        question: 'What are the Minecraft color codes?',
         answer:
-          'The section sign (§) starts a formatting code in Minecraft. The character immediately after it selects a color from the 16-color palette, such as §a for Green or §6 for Gold.',
+          'Minecraft color codes are short formatting codes that change the color of text in the game. Each code starts with a section sign (§) followed by one hex digit, such as §6 for Gold, and the set covers 16 classic text colors. Many servers and plugins also accept & in place of §, depending on their setup.',
       },
       {
-        question: 'Can I use an ampersand (&) instead of the section sign?',
+        question: 'What are all 16 colors in Minecraft?',
         answer:
-          'Yes, on most multiplayer servers, plugins (like EssentialsX or LuckPerms), and MOTD configs, an ampersand (&) works in place of §. Vanilla signs, books, and Bedrock Edition typically require the § symbol, which you can copy directly from this tool.',
+          'The 16 Minecraft chat colors are Black (§0), Dark Blue (§1), Dark Green (§2), Dark Aqua (§3), Dark Red (§4), Dark Purple (§5), Gold (§6), Gray (§7), Dark Gray (§8), Blue (§9), Green (§a), Aqua (§b), Red (§c), Light Purple (§d), Yellow (§e), and White (§f). These are the classic colors listed on this page, with HEX, RGB, and HSL values on each swatch.',
       },
       {
-        question: 'Do these Minecraft color codes work on signs and books?',
+        question: 'How do I use color codes in Minecraft?',
         answer:
-          'Yes. All 16 colors here work on signs, written books, anvils (with plugins or commands), and chat across Java and Bedrock editions.',
+          'Place the code directly before the text you want to color, such as §6Welcome! for Gold, and the color stays active until another code, §r, or a new line. In vanilla Java Edition, players cannot type § codes in chat, signs, or books, while servers and plugins may add colored text using § or & where they support it. Bedrock Edition handles codes differently, so check how they work on your version and device.',
       },
       {
-        question: 'How do I use HEX colors in Minecraft 1.16 and newer?',
+        question: 'How do I use color codes in Minecraft chat?',
         answer:
-          'Since Minecraft Java Edition 1.16, JSON text components (like /tellraw, /title, and sign NBT) support full 24-bit HEX colors via {"text":"Hello","color":"#FF5555"}. You can copy the exact HEX code for any swatch above.',
+          'In vanilla Java Edition, players cannot type § codes in chat; colored chat is provided by servers and plugins, which often accept & instead of § when configured. On Bedrock Edition, § codes can be typed in chat on platforms where you can enter the § character, so results can vary by device. Check with the server or your game version before relying on a code.',
       },
       {
-        question: 'What are the Minecraft text formatting codes besides colors?',
+        question: 'How do I use color codes in Minecraft Java Edition?',
         answer:
-          'Alongside the 16 color codes, Minecraft supports §k (obfuscated), §l (bold), §m (strikethrough), §n (underline), §o (italic), and §r (reset all formatting).',
+          'In vanilla Java Edition, players cannot type § codes in chat, signs, or books; signs are colored with dye, so § codes are not a player-controlled option there. Java servers can use plugins to color chat and text, and commands such as /tellraw and /title accept JSON text components with colors and HEX values in Java 1.16 and newer.',
       },
       {
-        question: 'Are Minecraft color codes the same as web HEX codes?',
+        question: 'How do I use color codes on signs and books?',
         answer:
-          'No. The § or & code is Minecraft’s in-game formatting syntax, while HEX, RGB, and HSL describe the exact sRGB color for CSS, Discord embeds, resource packs, and web design tools.',
+          'In vanilla Java Edition, players cannot type § codes on signs or in books; apply dye to color a sign, and books stay plain text unless changed by commands or add-ons. Bedrock Edition behaves differently and may allow § codes in text fields on some platforms, so test it on your device before relying on it.',
+      },
+      {
+        question: 'How do I add color codes to a server MOTD?',
+        answer:
+          'For a Java Edition server, open server.properties and edit the motd= line, writing § as \\u00A7 with color codes such as motd=\\u00A76Gold \\u00A7bAqua. Save the file and restart the server so the new MOTD appears in the server list.',
+      },
+      {
+        question: 'What color is &4 in Minecraft?',
+        answer:
+          '&4 is Dark Red, which has the HEX value #AA0000 and the section sign code §4. The ampersand form works only on servers or plugins that support & codes, so use §4 when a setup expects the section sign.',
       },
     ],
     colors: [
