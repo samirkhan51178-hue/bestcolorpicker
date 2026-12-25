@@ -120,39 +120,44 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     ],
     faqs: [
       {
-        question: 'What is a BrickColor?',
+        question: 'What color codes does Roblox use?',
         answer:
-          'BrickColor is the built-in set of named colors in Roblox. Each name maps to a fixed RGB value, so a BrickColor looks the same across parts and scripts.',
+          'Roblox uses BrickColor names for its built-in palette colors on parts and Color3 values for custom colors in Studio properties and Luau scripts. This page lists 43 BrickColor entries with their HEX, RGB, and HSL values so you can preview and copy them.',
       },
       {
-        question: 'Are these the same as Color3 values?',
+        question: 'What are Roblox BrickColor codes?',
         answer:
-          'The colors match, but Color3 uses 0 to 1 channel values in code. The HEX, RGB, and HSL values on this page convert directly to Color3 using Color3.fromRGB or Color3.fromHex.',
+          'Roblox BrickColor codes are predefined color names, each tied to a fixed RGB value, such as Bright Red (#C4281C) and Really Red (#FF0000) on this page. In scripts, use the exact official capitalization, for example BrickColor.new("Bright red") or BrickColor.new("Really red"), because BrickColor names are case-sensitive.',
       },
       {
-        question: 'Can I use HEX codes in Roblox Studio?',
+        question: 'How do I change a part\'s color in Roblox Studio?',
         answer:
-          'Yes. Roblox supports Color3.fromHex and the color picker, so you can paste a HEX value from this Roblox color codes list into your scripts or properties.',
+          'In Roblox Studio, select a Part, open the Properties window, and set the Color property to a Color3 value or the BrickColor property to a named BrickColor. In a script, you can use part.Color = Color3.fromRGB(255, 0, 0) or part.BrickColor = BrickColor.new("Really red").',
       },
       {
-        question: 'How do I convert Roblox color codes to Color3?',
+        question: 'How do I use a HEX color code in Roblox?',
         answer:
-          'Take the RGB values from the selected color panel and divide each channel by 255, then pass them to Color3.fromRGB. Alternatively, copy the HEX value and use Color3.fromHex("#RRGGBB") directly in Luau.',
+          'Use Color3.fromHex() with the hash included, for example part.Color = Color3.fromHex("#FF0000"), to apply a HEX code in a Luau script. BrickColor.new() does not take HEX strings, so choose a BrickColor by its exact name or use Color3 when you want to apply a HEX value.',
       },
       {
-        question: 'What are the HEX and RGB values for Really Red?',
+        question: 'How do I use an RGB color code in Roblox?',
         answer:
-          'Really Red has the HEX code #FF0000 and the RGB value rgb(255, 0, 0). In Roblox scripts that becomes Color3.fromRGB(255, 0, 0) or Color3.fromHex("#FF0000").',
+          'Use Color3.fromRGB(r, g, b) with channel values from 0 to 255, for example part.Color = Color3.fromRGB(255, 0, 0). If you prefer a standard palette color, BrickColor.new("Really red") represents the same RGB 255, 0, 0 values.',
       },
       {
-        question: 'How do I find the RGB value of a Roblox BrickColor?',
+        question: 'What is the difference between BrickColor and Color3?',
         answer:
-          'Click any swatch in the Roblox color codes RGB table above. The selected color panel displays the BrickColor name, HEX code, RGB channels, and HSL values, each with a one-click copy button.',
+          'BrickColor is a named entry from Roblox\'s built-in palette, while Color3 stores red, green, and blue channels directly and can represent custom colors. Use BrickColor.new("Really red") for a standard BrickColor, or Color3.fromRGB(255, 0, 0) and Color3.fromHex("#FF0000") when you need custom values.',
       },
       {
-        question: 'Is this list of Roblox color codes official and complete?',
+        question: 'What is the RGB value of Really Red in Roblox?',
         answer:
-          'This page is a practical reference of 43 commonly used BrickColors with confirmed values, not an official Roblox publication. It is not affiliated with or endorsed by Roblox.',
+          'Really Red has the RGB value rgb(255, 0, 0) and the HEX code #FF0000. In Luau, that is Color3.fromRGB(255, 0, 0), Color3.fromHex("#FF0000"), or BrickColor.new("Really red").',
+      },
+      {
+        question: 'Are these Roblox color codes free to use?',
+        answer:
+          'Yes, this Roblox color codes page is free to use for browsing and copying values into your projects. It is an independent reference and is not affiliated with or endorsed by Roblox.',
       },
     ],
     colors: [
