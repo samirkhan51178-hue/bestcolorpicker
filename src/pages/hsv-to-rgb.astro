@@ -30,44 +30,49 @@ const paragraphs = [
 
 const faqs = [
   {
-    question: 'What are the valid input ranges for HSV?',
+    question: 'What is an HSV to RGB converter?',
     answer:
-      'Hue (H) ranges from 0 to 360 degrees, while Saturation (S) and Value (V) each range from 0 to 100 percent.',
+      'An HSV to RGB converter is a tool that turns Hue, Saturation, and Value coordinates into Red, Green, and Blue channel values. This page accepts HSV (also called HSB) values and outputs an rgb(r, g, b) string you can copy.',
   },
   {
-    question: 'What happens when Value (V) is 0%?',
+    question: 'How do I convert HSV to RGB?',
     answer:
-      'When Value is 0%, all RGB channels are 0 (pure black) regardless of Hue or Saturation, because there is no light being emitted.',
+      'Enter Hue from 0 to 360 and Saturation and Value from 0 to 100 in the fields above, or move the sliders, and the RGB result updates live. The converter works out chroma, picks the right hue sector, and scales each channel to the 0–255 range.',
   },
   {
-    question: 'Can I use this for HSB values from Figma or Photoshop?',
+    question: 'What is the formula to convert HSV to RGB?',
     answer:
-      'Yes. HSB and HSV are identical color models, so you can enter HSB values from Figma, Photoshop, Illustrator, or Affinity straight into the H, S, and V fields.',
+      'First turn S and V into decimals and compute chroma C = V × S. Find X = C × (1 - |(H / 60) mod 2 - 1|), choose the sector triple such as (C, X, 0) for hues up to 60°, add m = V - C to each channel, then multiply by 255 and round.',
   },
   {
-    question: 'How do I convert HSV to RGB manually?',
+    question: 'What is an HSV color code?',
     answer:
-      'Convert S and V to decimals and set chroma C = V × S. Find X = C × (1 - |(H / 60) mod 2 - 1|) and choose the channel triple for the hue sector: (C, X, 0) for 0°–60°, (X, C, 0) for 60°–120°, and so on. Add m = V - C to each channel and multiply by 255.',
+      'An HSV color code lists Hue in degrees along with Saturation and Value as percentages, such as hsv(240, 100%, 100%). Hue sets the color family, while Saturation and Value control how vivid and bright the color is.',
   },
   {
-    question: 'Why is HSV to RGB conversion useful for code?',
+    question: 'What are the valid ranges for HSV values?',
     answer:
-      'Screens, CSS rgb() colors, canvas drawing APIs, and shaders all consume Red, Green, and Blue channels. HSV is easier to adjust by hand for hue, vividness, and brightness, so converting HSV to RGB bridges visual editing and device-ready color values.',
+      'Hue runs from 0 to 360 degrees, and Saturation and Value each run from 0% to 100%. This converter only accepts values inside those ranges and shows an error if a field is outside them.',
   },
   {
-    question: 'What is the RGB code for pure colors in HSV?',
+    question: 'What is the RGB value of hsv(240, 100%, 100%)?',
     answer:
-      'Pure red hsv(0, 100%, 100%) becomes rgb(255, 0, 0), pure green hsv(120, 100%, 100%) becomes rgb(0, 255, 0), and pure blue hsv(240, 100%, 100%) becomes rgb(0, 0, 255).',
+      'hsv(240, 100%, 100%) converts to rgb(0, 0, 255), which is pure blue. Full saturation and value at the 240° hue angle leave only the Blue channel at maximum.',
   },
   {
-    question: 'Can I use the RGB output directly in CSS?',
+    question: 'What is the difference between HSV and RGB?',
     answer:
-      'Yes. Click Copy to copy the formatted rgb(r, g, b) string straight to your clipboard and paste it into CSS properties such as color, background-color, border-color, or box-shadow.',
+      'HSV describes a color by hue, purity, and brightness, while RGB describes it by the amount of red, green, and blue light. HSV values are handy for picking and adjusting colors, and RGB values are what screens and web code use to display them.',
   },
   {
-    question: 'Is this HSV to RGB converter online free and private?',
+    question: 'Where is HSV used?',
     answer:
-      'Yes. This HSV to RGB converter is completely free, requires no account, and runs every calculation locally in your browser without sending values to a server.',
+      'HSV, often labeled HSB, appears in color pickers, image editors, and design tools like Figma and Photoshop. It is also used in computer vision and graphics work where separating hue from brightness makes tasks easier.',
+  },
+  {
+    question: 'Is this HSV to RGB converter free?',
+    answer:
+      'Yes, this HSV to RGB converter is free to use with no signup. All calculations happen in your browser, so your color values stay private.',
   },
 ];
 ---
