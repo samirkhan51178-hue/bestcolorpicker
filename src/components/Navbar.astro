@@ -51,7 +51,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         id="theme-toggle-btn"
         aria-label="Toggle dark mode"
         title="Toggle dark mode"
-        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink transition-colors hover:bg-hairline-soft"
+        class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink transition-colors hover:bg-hairline-soft"
       >
         <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4" />
@@ -68,7 +68,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobile-menu-panel"
-        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink transition-colors hover:bg-hairline-soft md:hidden"
+        class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink transition-colors hover:bg-hairline-soft md:hidden"
       >
         <svg id="mobile-icon-open" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -86,7 +86,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       {MAIN_TOOLS.map((tool) => (
         <a
           href={tool.href}
-          class="mobile-nav-link rounded-[6px] border border-hairline bg-canvas-elevated px-3 py-2 text-xs font-medium text-ink"
+          class="mobile-nav-link inline-flex min-h-11 items-center rounded-[6px] border border-hairline bg-canvas-elevated px-3 py-2.5 text-sm font-medium text-ink"
         >
           {tool.name}
         </a>
@@ -126,5 +126,18 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
   mobilePanel?.querySelectorAll('.mobile-nav-link').forEach((link) => {
     link.addEventListener('click', () => setMobileOpen(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileBtn?.getAttribute('aria-expanded') === 'true') {
+      setMobileOpen(false);
+      mobileBtn.focus();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.matchMedia('(min-width: 768px)').matches && mobileBtn?.getAttribute('aria-expanded') === 'true') {
+      setMobileOpen(false);
+    }
   });
 </script>

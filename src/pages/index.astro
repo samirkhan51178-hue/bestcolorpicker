@@ -184,7 +184,7 @@ const colorFormats = [
         </div>
         <a
           href="/image-color-picker"
-          class="inline-flex shrink-0 items-center justify-center rounded-[100px] bg-primary px-5 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
+          class="inline-flex w-full shrink-0 items-center justify-center rounded-[100px] bg-primary px-5 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link sm:w-auto"
         >
           Open Image Color Picker
         </a>
@@ -207,7 +207,7 @@ const colorFormats = [
         </div>
 
         <h3 class="mt-10 text-base font-semibold text-ink md:text-lg">Supported color formats</h3>
-        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {colorFormats.map((format) => (
             <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
               <p class="font-mono text-xs font-medium text-mute">{format.name}</p>
@@ -224,7 +224,7 @@ const colorFormats = [
         <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
           Ways to pick a color online
         </h2>
-        <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
             <h3 class="text-base font-semibold text-ink">HEX and RGB color picker</h3>
             <p class="mt-2 text-sm leading-6 text-body">
@@ -263,7 +263,7 @@ const colorFormats = [
           Follow three quick steps to get the exact color code you need. The picker updates in real time and checks white and black text contrast for you.
         </p>
 
-        <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
           <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
             <p class="font-mono text-xs font-medium text-mute">STEP 1</p>
             <h3 class="mt-3 text-base font-semibold text-ink">Choose a color</h3>
@@ -295,7 +295,7 @@ const colorFormats = [
         <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
           Other free color tools
         </h2>
-        <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
           <a href="/image-color-picker" class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink">
             <h3 class="text-base font-semibold text-ink group-hover:text-link">Image Color Picker</h3>
             <p class="mt-2 text-sm leading-6 text-body">Upload, paste, or link an image to sample exact pixels and extract dominant palettes.</p>

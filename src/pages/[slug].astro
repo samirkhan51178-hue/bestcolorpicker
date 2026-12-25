@@ -95,8 +95,8 @@ const webAppSchema =
     </Fragment>
   )}
   <div class="rounded-[16px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <section class="order-2 lg:order-1" aria-label={`${page.name} swatches`}>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <section class="order-2 min-w-0 lg:order-1" aria-label={`${page.name} swatches`}>
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
           {page.colors.map((color, index) => (
             <button
@@ -125,7 +125,7 @@ const webAppSchema =
         </div>
       </section>
 
-      <aside class="order-1 h-fit lg:sticky lg:top-20 lg:order-2" aria-label="Selected color">
+      <aside class="order-1 h-fit min-w-0 lg:sticky lg:top-20 lg:order-2" aria-label="Selected color">
         <p class="text-sm text-mute">Selected color</p>
         <div
           id="selected-preview"
@@ -237,7 +237,7 @@ const webAppSchema =
         Whether you are customizing a multiplayer server MOTD, styling a scoreboard, or formatting readable signs in survival mode, having a reliable <strong>Minecraft color codes</strong> reference saves time. Above, you have an interactive <strong>Minecraft color codes generator</strong> and swatch board featuring <strong>all Minecraft color codes</strong> from <code class="font-mono text-xs text-ink">§0</code> (Black) to <code class="font-mono text-xs text-ink">§f</code> (White). Select any tile to inspect its preview and copy the exact section sign (<code class="font-mono text-xs text-ink">§</code>), ampersand (<code class="font-mono text-xs text-ink">&amp;</code>), HEX, RGB, or HSL value.
       </p>
 
-      <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">How the Minecraft color codes list works</h3>
           <p class="mt-2 text-sm leading-6 text-body">
@@ -278,7 +278,7 @@ const webAppSchema =
         Roblox uses BrickColor names in Studio and Color3 values in Luau scripts, while HEX and RGB codes communicate the same colors to web tools. The interactive <strong>Roblox color codes list</strong> above puts those formats together: pick a tile to preview a shade, copy <strong>Roblox color codes HEX</strong> or <strong>Roblox color codes RGB</strong> values, or open it in the Color Picker. Use this guide to see how <strong>all Roblox color codes</strong> in the table relate to BrickColor, Color3, and your game interface.
       </p>
 
-      <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">Roblox color codes list and BrickColor names</h3>
           <p class="mt-2 text-sm leading-6 text-body">
@@ -326,7 +326,7 @@ const webAppSchema =
         Pink spans a wide range from barely-there blush to electric magenta. The interactive <strong>pink color codes</strong> list above collects 18 standard CSS shades so you can compare swatches, check <strong>pink color codes hex</strong> and <strong>pink color codes rgb</strong> values, and copy the right color in one click. Use this guide to pick <strong>light pink color codes</strong>, <strong>baby pink color codes</strong>, <strong>hot pink color codes</strong>, and <strong>cute pink color codes</strong> for web design, branding, and illustration.
       </p>
 
-      <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">Pink color codes HEX and RGB explained</h3>
           <p class="mt-2 text-sm leading-6 text-body">
@@ -374,7 +374,7 @@ const webAppSchema =
         Red is one of the most visible colors on the web, ranging from soft coral to deep maroon. The interactive <strong>red color codes</strong> list above collects 18 standard CSS shades so you can compare swatches, check <strong>red color codes hex</strong> and <strong>red color codes rgb</strong> values, and copy the right color in one click. Use this guide to explore <strong>shades of red color codes</strong>, including <strong>bright red color codes</strong>, <strong>dark red color codes</strong>, <strong>light red color codes</strong>, and <strong>all red color codes</strong> in the table.
       </p>
 
-      <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">Red color codes HEX and RGB explained</h3>
           <p class="mt-2 text-sm leading-6 text-body">
@@ -422,7 +422,7 @@ const webAppSchema =
         Yellow is the brightest color on the wheel, ranging from soft butter cream to vivid neon. The interactive <strong>yellow color codes</strong> list above collects 26 shades so you can compare swatches, check <strong>yellow color codes hex</strong> and <strong>yellow color codes rgb</strong> values, and copy the right color in one click. Use this guide to explore <strong>shades of yellow color codes</strong>, from <strong>light yellow color codes</strong> and <strong>butter yellow color codes</strong> to <strong>neon yellow color codes</strong>, <strong>lemon yellow color codes</strong>, and <strong>dark yellow color codes</strong>.
       </p>
 
-      <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">Yellow color codes HEX and RGB explained</h3>
           <p class="mt-2 text-sm leading-6 text-body">
@@ -470,7 +470,7 @@ const webAppSchema =
         Blue ranges from pale sky tints to deep navy and vivid royal tones. The interactive <strong>blue color codes</strong> list above collects 32 shades so you can compare swatches, check <strong>blue color codes hex</strong> and <strong>blue color codes rgb</strong> values, and copy the right color in one click. Use this guide to explore <strong>shades of blue color codes</strong>, including <strong>light blue color codes</strong>, <strong>dark blue color codes</strong>, <strong>baby blue color codes</strong>, <strong>cute blue color codes</strong>, <strong>bright blue color codes</strong>, <strong>royal blue color codes</strong>, and <strong>sky blue color codes</strong>.
       </p>
 
-      <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">Blue color codes HEX and RGB explained</h3>
           <p class="mt-2 text-sm leading-6 text-body">
@@ -518,7 +518,7 @@ const webAppSchema =
         Green ranges from pale mint and sage to deep forest and vivid lime. The interactive <strong>green color codes</strong> list above collects 29 shades so you can compare swatches, check <strong>green color codes hex</strong> and <strong>green color codes rgb</strong> values, and copy the right color in one click. Use this guide to explore <strong>shades of green color codes</strong>, from dark and sage green to light, olive, forest, lime, mint, and pretty green.
       </p>
 
-      <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">Green color codes HEX and RGB explained</h3>
           <p class="mt-2 text-sm leading-6 text-body">
@@ -566,7 +566,7 @@ const webAppSchema =
         Purple ranges from pale lavender to near-black plum and electric magenta. The interactive <strong>purple color codes</strong> list above collects 23 shades so you can compare swatches, check <strong>purple color codes hex</strong> and <strong>purple color codes rgb</strong> values, and copy any color in one click. Use this guide to explore <strong>shades of purple color codes</strong>, from <strong>light purple color codes</strong> and <strong>cute purple color codes</strong> to <strong>dark purple color codes</strong>, <strong>deep purple color codes</strong>, and <strong>aesthetic purple color codes</strong>.
       </p>
 
-      <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">Purple color codes HEX and RGB explained</h3>
           <p class="mt-2 text-sm leading-6 text-body">
@@ -614,7 +614,7 @@ const webAppSchema =
         Orange ranges from pale peach to vivid neon and deep rust. The interactive <strong>orange color codes</strong> list above collects 26 shades so you can compare swatches, check <strong>orange color codes hex</strong> and <strong>orange color codes rgb</strong> values, and copy any color in one click. Use this guide to explore <strong>shades of orange color codes</strong>, from <strong>light orange color codes</strong> and <strong>burnt orange color codes</strong> to <strong>dark orange color codes</strong>, <strong>neon orange color codes</strong>, <strong>bright orange color codes</strong>, and <strong>cute orange color codes</strong>.
       </p>
 
-      <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">Orange color codes HEX and RGB explained</h3>
           <p class="mt-2 text-sm leading-6 text-body">
@@ -662,7 +662,7 @@ const webAppSchema =
         Pastels are light, low-saturation colors that feel calm and gentle. The interactive <strong>pastel color codes</strong> list above collects 31 shades so you can compare swatches, check <strong>pastel color codes hex</strong> and <strong>pastel color codes rgb</strong> values, and copy any color in one click. Use this guide to explore <strong>aesthetic pastel color codes</strong>, <strong>canvas pastel color codes</strong>, <strong>cute pastel color codes</strong>, <strong>light pastel color codes</strong>, <strong>dark pastel color codes</strong>, and <strong>rainbow pastel color codes</strong>.
       </p>
 
-      <div class="mt-6 grid gap-5 md:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">Pastel color codes HEX and RGB explained</h3>
           <p class="mt-2 text-sm leading-6 text-body">

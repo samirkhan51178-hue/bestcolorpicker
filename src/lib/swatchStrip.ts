@@ -73,7 +73,7 @@ export function renderSwatchStrip(container: HTMLElement, options: SwatchStripOp
     }
 
     const label = document.createElement('span');
-    label.className = 'swatch-strip-label pointer-events-none block whitespace-nowrap font-mono text-base font-medium leading-none';
+    label.className = 'swatch-strip-label pointer-events-none block whitespace-nowrap font-mono text-[11px] font-medium leading-none md:text-sm lg:text-base';
     label.textContent = hex;
 
     btn.appendChild(label);
@@ -103,7 +103,7 @@ export function renderSwatchStrip(container: HTMLElement, options: SwatchStripOp
       removeBtn.setAttribute('aria-label', `Remove ${hex}`);
       removeBtn.textContent = '×';
       removeBtn.className =
-        'absolute top-1 right-1 flex h-4 w-4 cursor-pointer items-center justify-center rounded-full bg-black/25 text-[11px] leading-none text-white opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-link';
+        'swatch-strip-remove absolute top-1 right-1 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-black/30 text-xs leading-none text-white opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-link';
       removeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         onRemove(hex);

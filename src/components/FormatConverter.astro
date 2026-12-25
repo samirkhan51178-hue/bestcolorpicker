@@ -172,8 +172,8 @@ const multiRows = [
 
 <div class="format-converter" data-from={from} data-to={to}>
   <div class="rounded-[12px] border border-hairline bg-canvas-elevated shadow-whisper">
-    <div class="grid gap-6 p-4 sm:p-5 md:grid-cols-2">
-      <div class="flex flex-col gap-4">
+    <div class="grid grid-cols-1 gap-6 p-4 sm:p-5 md:grid-cols-2">
+      <div class="flex min-w-0 flex-col gap-4">
         <div>
           <p class="text-xs font-medium text-mute">Enter {inputLabel}</p>
           <div
@@ -223,7 +223,7 @@ const multiRows = [
                     max={ch.max}
                     step={ch.step}
                     value={initialChannelValues[index]}
-                    class="mt-3 w-full rounded-[6px] border border-hairline bg-canvas px-2.5 py-2 font-mono text-sm text-ink focus:border-link focus:outline-none"
+                    class="mt-3 w-full min-w-0 rounded-[6px] border border-hairline bg-canvas px-2.5 py-2 font-mono text-sm text-ink focus:border-link focus:outline-none"
                   />
                 </div>
               ))}
@@ -233,7 +233,7 @@ const multiRows = [
         )}
       </div>
 
-      <div class="flex flex-col gap-4">
+      <div class="flex min-w-0 flex-col gap-4">
         <div>
           <p class="text-xs font-medium text-mute">{outputLabel} result</p>
 

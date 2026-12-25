@@ -188,6 +188,48 @@
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.28);
 }
 
+/* Touch devices: keep remove controls reachable without hover */
+@media (hover: none) {
+  .swatch-strip-item .swatch-strip-remove {
+    opacity: 1;
+  }
+}
+
+/* Mobile: touch-friendly scrolling swatches */
+@media (max-width: 639px) {
+  .swatch-strip:not(.swatch-strip-empty) {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .swatch-strip:not(.swatch-strip-empty)::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swatch-strip-item {
+    flex: 1 0 48px;
+    height: 56px;
+  }
+
+  .swatch-strip-item:hover,
+  .swatch-strip-item:focus-within,
+  .swatch-strip-item.swatch-strip-copied {
+    flex-grow: 1.6;
+  }
+
+  .swatch-strip-palette .swatch-strip-item:hover,
+  .swatch-strip-palette .swatch-strip-item:focus-within {
+    flex-grow: 1;
+  }
+
+  .swatch-strip-empty {
+    height: 56px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .swatch-strip-item,
   .swatch-strip-label,

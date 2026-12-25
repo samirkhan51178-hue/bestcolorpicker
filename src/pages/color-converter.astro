@@ -73,7 +73,7 @@ const webAppSchema = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
   </Fragment>
 
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {CONVERTER_TOOLS.map((tool) => (
       <a
         href={tool.href}
@@ -93,7 +93,7 @@ const webAppSchema = {
       A <strong>color converter</strong> translates one color model into another while keeping the same visual color. Use this hub to choose the right conversion for web, print, or transparency, open the dedicated page, and copy the result. Every tool on this color converter page is free, works on mobile, and runs entirely in your browser.
     </p>
 
-    <div class="mt-6 grid gap-5 md:grid-cols-2">
+    <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
       <div class="rounded-[10px] border border-hairline bg-canvas p-4">
         <h3 class="text-base font-semibold text-ink">HEX and RGB color converter</h3>
         <p class="mt-2 text-sm leading-6 text-body">
