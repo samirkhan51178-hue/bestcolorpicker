@@ -222,44 +222,44 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     ],
     faqs: [
       {
+        question: 'What are the pink color codes?',
+        answer:
+          'This page collects 18 named pink and pink-adjacent colors, each with HEX, RGB, and HSL values, including Pink (#FFC0CB), Light Pink (#FFB6C1), Hot Pink (#FF69B4), and Deep Pink (#FF1493). Click any swatch above to preview a shade and copy its pink color code.',
+      },
+      {
         question: 'What is the HEX code for pink?',
         answer:
-          'The standard CSS pink is #FFC0CB. Lighter options include Light Pink at #FFB6C1, Hot Pink at #FF69B4, and Deep Pink at #FF1493.',
+          'Pink is #FFC0CB, the standard CSS pink shown first on this page. Other pink HEX codes in the list include Light Pink (#FFB6C1), Hot Pink (#FF69B4), Deep Pink (#FF1493), and Medium Violet Red (#C71585).',
       },
       {
-        question: 'What are light pink color codes?',
+        question: 'What is the RGB value of pink?',
         answer:
-          'Light Pink is #FFB6C1. For an even softer look, try Misty Rose at #FFE4E1, Lavender Blush at #FFF0F5, or Pale Violet Red at #DB7093.',
+          'The RGB value of Pink (#FFC0CB) is rgb(255, 192, 203). Select any swatch above to see its RGB and HSL values alongside the HEX code.',
       },
       {
-        question: 'What is the best baby pink color code?',
+        question: 'What is the color code for hot pink?',
         answer:
-          'The closest standard shade on this page is Light Pink at #FFB6C1. For a paler baby pink, open Light Pink in the Color Picker and lighten it to create a custom baby pink color code.',
+          'Hot Pink has the HEX code #FF69B4 and the RGB value rgb(255, 105, 180). For stronger pink accents on this page, Deep Pink is #FF1493 and Magenta is #FF00FF.',
       },
       {
-        question: 'What are the hot pink color codes?',
+        question: 'What is the color code for light pink?',
         answer:
-          'Hot Pink is #FF69B4, Deep Pink is #FF1493, and Magenta is #FF00FF. Medium Violet Red at #C71585 is a deeper, cooler option for hot pink color codes.',
+          'Light Pink is #FFB6C1, which converts to rgb(255, 182, 193). Paler choices on this page include Misty Rose (#FFE4E1) and Lavender Blush (#FFF0F5).',
       },
       {
-        question: 'What are cute pink color codes for designs?',
+        question: 'Is RGB 255, 0, 255 pink?',
         answer:
-          'Cute pink color codes lean toward soft pastels: Light Pink #FFB6C1, Misty Rose #FFE4E1, and Lavender Blush #FFF0F5 work well for cards, backgrounds, and illustrations.',
+          'RGB 255, 0, 255 is Magenta (#FF00FF), which is included in this page\'s pink palette as a vivid purple-leaning pink. It is not the standard CSS Pink, which is #FFC0CB or rgb(255, 192, 203).',
       },
       {
-        question: 'What are pretty pink color codes for a palette?',
+        question: 'How do I use a pink color code in CSS?',
         answer:
-          'Pretty pink color codes pair soft pinks with Orchid #DA70D6, Thistle #D8BFD8, or Plum #DDA0DD. Add Hot Pink #FF69B4 when you need a brighter accent.',
+          'To apply a pink in CSS, use a HEX value such as background-color: #FFC0CB; or an RGB value such as color: rgb(255, 105, 180);. You can also use the CSS keyword pink for #FFC0CB, or copy another value from the swatches above.',
       },
       {
-        question: 'How do I convert pink color codes RGB to HEX?',
+        question: 'Are these pink color codes free to use?',
         answer:
-          'Select any swatch to see its HEX and RGB values together. You can also paste an RGB value into our RGB to HEX converter to get the matching HEX code instantly.',
-      },
-      {
-        question: 'Are these all the shades of pink color codes?',
-        answer:
-          'This page lists 18 standard CSS pink and pink-adjacent color codes. CSS defines more named colors, and the Color Picker can generate custom shades, tints, and tones beyond this list.',
+          'Yes, you can browse this page and copy the pink color codes shown for your projects at no cost. This is an independent reference with no official affiliation or endorsement.',
       },
     ],
     colors: [
