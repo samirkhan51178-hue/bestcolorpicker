@@ -670,44 +670,59 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     ],
     faqs: [
       {
+        question: 'What are the purple color codes?',
+        answer:
+          'This page collects 23 purple and purple-adjacent color codes with HEX, RGB, and HSL values, including Purple (#800080), Light Purple (#CBC3E3), Dark Purple (#301934), and Lavender (#E6E6FA). Click any swatch above to preview a shade and copy its purple color code.',
+      },
+      {
         question: 'What is the HEX code for purple?',
         answer:
-          'Standard CSS Purple is #800080. Light Purple is #CBC3E3, Dark Purple is #301934, Deep Purple is #36013F, and Violet is #EE82EE.',
+          'Purple is #800080, the standard CSS purple listed first on this page. Lighter and darker purple HEX codes here include Light Purple #CBC3E3, Dark Purple #301934, and Deep Purple #36013F.',
       },
       {
-        question: 'What are light purple color codes?',
+        question: 'What color is #800080?',
         answer:
-          'Light Purple is #CBC3E3. Other light purple color codes include Lavender #E6E6FA, Thistle #D8BFD8, Plum #DDA0DD, and Violet #EE82EE.',
+          'The code #800080 is Purple, with RGB channels rgb(128, 0, 128), meaning equal red and blue and no green. It is the color browsers use for the CSS keyword purple.',
       },
       {
-        question: 'What are dark purple color codes?',
+        question: 'What are the different shades of purple?',
         answer:
-          'Dark Purple is #301934 and Deep Purple is #36013F. Deeper options include Indigo #4B0082, Dark Violet #9400D3, and Dark Slate Blue #483D8B.',
+          'This page lists 23 named purple and purple-adjacent shades, including pale Lavender (#E6E6FA), Light Purple (#CBC3E3), vivid Magenta (#FF00FF), and Dark Purple (#301934). Other examples include Violet, Plum, Indigo, Orchid, Medium Purple, and Rebecca Purple, each with HEX, RGB, and HSL values.',
       },
       {
-        question: 'What are cute purple color codes for designs?',
+        question: 'What is the color code for dark purple?',
         answer:
-          'Cute Purple is #E0B0FF. Cute purple color codes also include Light Purple #CBC3E3, Lavender #E6E6FA, Plum #DDA0DD, and Thistle #D8BFD8.',
+          'Dark Purple has the HEX code #301934 and the RGB value rgb(48, 25, 52). Deep Purple (#36013F) and Dark Violet (#9400D3) are related options on this page.',
       },
       {
-        question: 'What are aesthetic purple color codes?',
+        question: 'What is the color code for light purple?',
         answer:
-          'Aesthetic Purple is #9D8EC7, a muted dusty purple. Aesthetic purple color codes also include Rebecca Purple #663399, Medium Purple #9370DB, and Slate Blue #6A5ACD.',
+          'Light Purple is #CBC3E3, which converts to rgb(203, 195, 227). Related pale shades on this page include Lavender (#E6E6FA), Thistle (#D8BFD8), and Plum (#DDA0DD).',
       },
       {
-        question: 'How do I read purple color codes RGB and HEX values?',
+        question: 'What is the color code for lavender?',
         answer:
-          'Select any swatch to see purple color codes HEX and RGB values together, plus HSL. For example, Purple is #800080 or rgb(128, 0, 128); copy either format or open it in the Color Picker.',
+          'Lavender is #E6E6FA, which converts to rgb(230, 230, 250). Related purple shades on this page include Thistle (#D8BFD8), Plum (#DDA0DD), and Light Purple (#CBC3E3).',
       },
       {
-        question: 'What are the best purple color codes for a website?',
+        question: 'What is the difference between purple and violet?',
         answer:
-          'Good purple color codes depend on contrast. Try Light Purple #CBC3E3 for backgrounds, Deep Purple #36013F for headings, and Rebecca Purple #663399 or Medium Purple #9370DB for buttons and accents.',
+          'Strictly speaking, violet is a spectral color between blue and red on the color wheel, while purple is a non-spectral blend of red and blue. In everyday language they often overlap, but on this page Purple is #800080 and Violet is the much lighter #EE82EE.',
       },
       {
-        question: 'Are these all purple color codes?',
+        question: 'Why is purple called a royal color?',
         answer:
-          'This page lists 23 purple color codes, combining CSS names with Light, Dark, Deep, Cute, and Aesthetic Purple. Use the Color Picker to create custom purple shades beyond this list.',
+          'Purple became associated with royalty because Tyrian purple dye, made from Mediterranean sea snails, was rare and extremely expensive in ancient times. Roman emperors and other rulers wore purple to display wealth and status, and the association carried into later European courts.',
+      },
+      {
+        question: 'How do I use a purple color code in CSS?',
+        answer:
+          'For CSS, write a declaration like background-color: #CBC3E3; or border-color: rgb(128, 0, 128); to use a purple from this page. The CSS keyword purple is equivalent to #800080, and the swatches above provide copy-ready HEX and RGB strings.',
+      },
+      {
+        question: 'Are these purple color codes free to use?',
+        answer:
+          'Yes, you may freely copy and reuse the purple HEX and RGB values shown here in your own work. No official organization sponsors or endorses this page; it is an independent reference.',
       },
     ],
     colors: [
