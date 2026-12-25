@@ -1,5 +1,10 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+
+const palette = ['#FF5733', '#0070F3', '#7928CA', '#50E3C2'];
+const audience = ['Designers', 'Front-end developers', 'Digital creators'];
+const previewColors = ['#FF5733', '#F59E0B', '#50E3C2', '#0070F3', '#7928CA'];
+const formats = ['HEX', 'RGB', 'OKLCH', 'Tailwind v4'];
 ---
 
 <ToolLayout
@@ -14,9 +19,112 @@ import ToolLayout from '../layouts/ToolLayout.astro';
   ]}
   faqs={[]}
 >
-  <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 text-sm leading-6 text-body">
-    <p>
-      Whether you are matching a brand color from a screenshot, converting HEX to RGB or OKLCH, or exporting Tailwind CSS v4 tokens, The Color Picker keeps the workflow simple and accessible on both desktop and mobile.
-    </p>
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
+    <section class="relative overflow-hidden rounded-[16px] border border-hairline bg-canvas-elevated p-5 sm:p-7 lg:col-span-7 lg:p-8">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="flex h-1.5 w-24 overflow-hidden rounded-full" aria-hidden="true">
+          <span class="flex-1 bg-ink"></span>
+          <span class="flex-1 bg-[#0070F3]"></span>
+          <span class="flex-1 bg-[#7928CA]"></span>
+          <span class="flex-1 bg-[#50E3C2]"></span>
+        </span>
+        <span class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Browser-based color tools</span>
+      </div>
+
+      <p class="mt-5 max-w-2xl text-[21px] leading-8 font-semibold tracking-[-0.4px] text-ink sm:text-[26px] sm:leading-[36px] sm:tracking-[-0.7px]">
+        The Color Picker <span class="font-mono text-[0.82em] font-medium tracking-tight text-body">(thecolorpicker.com)</span> provides fast, browser-based color tools for designers, front-end developers, and digital creators.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        {audience.map((role) => (
+          <span class="rounded-[100px] border border-hairline bg-canvas px-3 py-1 text-xs font-medium text-body">
+            {role}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden rounded-[16px] border border-hairline bg-canvas-elevated p-5 sm:p-6 lg:col-span-5">
+      <div class="flex items-center justify-between gap-3">
+        <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Color palette</p>
+        <div class="flex items-center gap-1.5" aria-hidden="true">
+          <span class="h-2 w-2 rounded-full bg-hairline"></span>
+          <span class="h-2 w-2 rounded-full bg-hairline"></span>
+          <span class="h-2 w-2 rounded-full bg-hairline"></span>
+        </div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 gap-2.5" aria-hidden="true">
+        {palette.map((hex) => (
+          <div class="rounded-[10px] border border-hairline bg-canvas p-2">
+            <div class="h-16 rounded-[6px] border border-black/5" style={`background-color: ${hex};`}></div>
+            <p class="mt-2 px-1 font-mono text-[11px] text-mute">{hex}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-5 lg:gap-5">
+    <section class="rounded-[16px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Local by default</p>
+          <h2 class="mt-2 text-lg font-semibold tracking-tight text-ink sm:text-xl">Runs locally in your browser</h2>
+        </div>
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-hairline bg-canvas text-ink" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2.5 4 5v4.2c0 3.7 2.5 6.4 6 8.3 3.5-1.9 6-4.6 6-8.3V5l-6-2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="m7.5 10 1.7 1.7 3.3-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </div>
+
+      <p class="mt-4 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        All image sampling, color conversions, and palette exports run locally in your browser with no signup required.
+      </p>
+
+      <div class="mt-6 rounded-[10px] border border-hairline bg-canvas p-3" aria-hidden="true">
+        <div class="flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full bg-hairline"></span>
+          <span class="h-2 w-2 rounded-full bg-hairline"></span>
+          <span class="h-2 w-2 rounded-full bg-hairline"></span>
+          <span class="ml-auto h-2 w-14 rounded-full bg-hairline-soft"></span>
+        </div>
+        <div class="mt-3 grid grid-cols-5 gap-1.5">
+          {previewColors.map((hex) => (
+            <span class="h-7 rounded-[4px] border border-black/5" style={`background-color: ${hex};`}></span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-[16px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Desktop &amp; mobile</p>
+          <h2 class="mt-2 text-lg font-semibold tracking-tight text-ink sm:text-xl">Simple and accessible</h2>
+        </div>
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-hairline bg-canvas text-ink" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2.5" y="4" width="11.5" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+            <path d="M5.5 15h5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <rect x="14" y="8" width="3.5" height="7.5" rx="1" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+      </div>
+
+      <p class="mt-4 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        Whether you are matching a brand color from a screenshot, converting HEX to RGB or OKLCH, or exporting Tailwind CSS v4 tokens, The Color Picker keeps the workflow simple and accessible on both desktop and mobile.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        {formats.map((format) => (
+          <span class="rounded-[6px] border border-hairline bg-canvas px-2.5 py-1 font-mono text-[11px] font-medium text-body">
+            {format}
+          </span>
+        ))}
+      </div>
+    </section>
   </div>
 </ToolLayout>
