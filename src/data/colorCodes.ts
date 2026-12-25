@@ -572,44 +572,54 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     ],
     faqs: [
       {
+        question: 'What are the green color codes?',
+        answer:
+          'This page collects 29 green and green-adjacent color codes with HEX, RGB, and HSL values, including Green (#008000), Dark Green (#006400), Lime (#00FF00), and Mint Green (#98FF98). Click any swatch above to preview a color and copy its green color code.',
+      },
+      {
         question: 'What is the HEX code for green?',
         answer:
-          'Standard CSS Green is #008000, while pure full-brightness green is Lime #00FF00. Common options include Light Green #90EE90, Dark Green #006400, and Forest Green #228B22.',
+          'Green is #008000, the standard CSS green listed first on this page. Brighter green shades in the palette include Lime (#00FF00) and Light Green (#90EE90).',
       },
       {
-        question: 'What are dark green color codes?',
+        question: 'What color code is #00FF00?',
         answer:
-          'Dark Green is #006400. Deeper natural options include Forest Green #228B22, Sea Green #2E8B57, and Dark Olive Green #556B2F.',
+          'The code #00FF00 is Lime, a fully saturated pure green on this page. Lime is distinct from the standard CSS Green, which is #008000.',
       },
       {
-        question: 'What are sage green color codes?',
+        question: 'What are the different shades of green?',
         answer:
-          'Sage Green is #9CAF88, a muted gray-green. Related shades include Dark Sea Green #8FBC8F and Olive Drab #6B8E23 for earthy sage green color codes.',
+          'This page lists 29 named green and green-adjacent shades, from pale Mint Cream (#F5FFFA) and Light Green (#90EE90) to deep Dark Green (#006400) and vivid Lime (#00FF00). Other examples include Forest Green, Sea Green, Sage Green, Olive Green, Aquamarine, Honeydew, and Teal, each with HEX, RGB, and HSL values.',
       },
       {
-        question: 'What are light green color codes and mint green color codes?',
+        question: 'What is the color code for dark green?',
         answer:
-          'Light Green is #90EE90 and Pale Green is #98FB98. Mint green color codes include Mint Green #98FF98 and Mint Cream #F5FFFA.',
+          'Dark Green has the HEX code #006400 and the RGB value rgb(0, 100, 0). Related deep greens on this page include Forest Green (#228B22) and Dark Olive Green (#556B2F).',
       },
       {
-        question: 'What are lime green color codes?',
+        question: 'What is the color code for sage green?',
         answer:
-          'Lime is #00FF00 and Lime Green is #32CD32. Brighter lime green color codes include Chartreuse #7FFF00, Lawn Green #7CFC00, and Green Yellow #ADFF2F.',
+          'Sage Green has the HEX code #9CAF88 and the RGB value rgb(156, 175, 136). Related muted greens on this page include Dark Sea Green (#8FBC8F) and Olive Drab (#6B8E23).',
       },
       {
-        question: 'What are forest green and olive green color codes?',
+        question: 'What is the color code for olive green?',
         answer:
-          'Forest Green is #228B22 and Dark Green is #006400. Olive green color codes include Olive #808000, Olive Green #708238, Olive Drab #6B8E23, and Dark Olive Green #556B2F.',
+          'Olive Green has the HEX code #708238 and the RGB value rgb(112, 130, 56). Related olive shades on this page include Olive (#808000), Olive Drab (#6B8E23), and Dark Olive Green (#556B2F).',
       },
       {
-        question: 'What are pretty green color codes for designs?',
+        question: 'What is the color code for mint green?',
         answer:
-          'Pretty Green is #88D8B0. Other pretty green color codes include Mint Green #98FF98, Aquamarine #7FFFD4, Medium Aquamarine #66CDAA, and Light Green #90EE90.',
+          'Mint Green has the HEX code #98FF98 and the RGB value rgb(152, 255, 152). Related mint and pale greens on this page include Mint Cream (#F5FFFA), Honeydew (#F0FFF0), and Pale Green (#98FB98).',
       },
       {
-        question: 'How do I read green color codes HEX and RGB values?',
+        question: 'How do I use a green color code in CSS?',
         answer:
-          'Select any swatch to see green color codes HEX and RGB values together, plus HSL. Copy either format or open it in the Color Picker to adjust the shade.',
+          'To apply a green color code in CSS, place its HEX or RGB value in a declaration such as background-color: #008000; or border-color: rgb(152, 255, 152);. The CSS keyword green equals #008000, and the swatches above let you copy the exact value for any shade.',
+      },
+      {
+        question: 'Are these green color codes free to use?',
+        answer:
+          'Yes, the green values on this page are available for you to copy and use in your own projects for free. This page is an independent reference and is not officially connected to any color standards body.',
       },
     ],
     colors: [
