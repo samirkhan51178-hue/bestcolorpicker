@@ -862,44 +862,54 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     ],
     faqs: [
       {
-        question: 'What is a pastel color code?',
+        question: 'What are the pastel color codes?',
         answer:
-          'Pastel colors have high lightness and low to medium saturation, so they look soft rather than vivid. Common examples include Mint #A8E6CF, Peach #FFDAB9, Lavender #E6E6FA, Soft Pink #FFD1DC, and Baby Blue #AEE1F9.',
+          'This page collects 31 soft pastel color codes with HEX, RGB, and HSL values, including Mint (#A8E6CF), Soft Pink (#FFD1DC), Baby Blue (#AEE1F9), and Lavender (#E6E6FA). Click any swatch above to preview a shade and copy its pastel color code.',
       },
       {
-        question: 'What are light pastel color codes?',
+        question: 'What is a pastel color?',
         answer:
-          'Light pastel color codes include Light Pastel #F3E8FF, Cream #FFF8E7, Blush #FFE0E6, Cloud #F2F4F8, Ice Blue #D9F1F7, and Cotton Candy #FFD4E5.',
+          'A pastel color is a soft, pale tint made by adding white to a base hue, giving it high lightness and low to medium saturation. On this page, examples include Mint (#A8E6CF), Peach (#FFDAB9), and Lavender (#E6E6FA).',
       },
       {
-        question: 'What are dark pastel color codes?',
+        question: 'Why is it called pastel?',
         answer:
-          'Dark pastel color codes are muted mid-tones rather than truly dark. Examples include Dark Pastel #B39EB5, Mauve #E3C9E3, Sage #C9DABF, Periwinkle #C7D2FE, Apricot #FFD8B1, and Sand #F4E4C8.',
+          'The word pastel comes from the art medium: sticks of powdered pigment bound into a paste, used to make soft, light-toned drawings. The term traces through French pastel and Italian pastello to Latin pasta, meaning "paste" or "dough."',
       },
       {
-        question: 'What are cute pastel color codes for designs?',
+        question: 'Can you give me a list of pastel colors?',
         answer:
-          'Cute pastel color codes include Cute Pastel #FFE5EC, Soft Pink #FFD1DC, Cotton Candy #FFD4E5, Peach #FFDAB9, Buttercream #FFF0C9, and Mint #A8E6CF.',
+          'A few pastel colors on this page are Mint (#A8E6CF), Peach (#FFDAB9), Lavender (#E6E6FA), Baby Blue (#AEE1F9), Soft Pink (#FFD1DC), and Lemon (#FFFACD). The full palette contains 31 shades, including Sky, Lilac, Seafoam, Butter, Rose, Sage, Apricot, Periwinkle, Cream, and Dark Pastel.',
       },
       {
-        question: 'What are aesthetic pastel color codes?',
+        question: 'What is the color code for pastel pink?',
         answer:
-          'Aesthetic pastel color codes use muted, dusty tones such as Aesthetic Pastel #E8D7E8, Lilac #D8C8F0, Sage #C9DABF, Mauve #E3C9E3, Seafoam #B2F2E4, and Canvas Pastel #F3E5D0.',
+          'The pink pastel shade on this page is Soft Pink, with HEX #FFD1DC and RGB rgb(255, 209, 220). Related pinks here include Rose (#FFC9DE) and Blush (#FFE0E6).',
       },
       {
-        question: 'What are canvas pastel color codes?',
+        question: 'What is the color code for pastel blue?',
         answer:
-          'Canvas pastel color codes are warm, neutral tones that look like painted canvas: Canvas Pastel #F3E5D0, Sand #F4E4C8, Cream #FFF8E7, Buttercream #FFF0C9, and Butter #FFF1A8.',
+          'The blue pastel shade on this page is Baby Blue, with HEX #AEE1F9 and RGB rgb(174, 225, 249). Other blue-leaning pastels in the palette include Sky (#CDEBFF), Powder Blue (#C7E3F4), and Ice Blue (#D9F1F7).',
       },
       {
-        question: 'How do I build rainbow pastel color codes?',
+        question: 'What is the color code for mint?',
         answer:
-          'Combine Mint #A8E6CF, Sky #CDEBFF, Lavender #E6E6FA, Soft Pink #FFD1DC, Lemon #FFFACD, and Peach #FFDAB9. These rainbow pastel color codes keep the full spectrum soft and gentle.',
+          'Mint is #A8E6CF, which converts to rgb(168, 230, 207). Related soft greens on this page include Seafoam (#B2F2E4), Sage (#C9DABF), and Pistachio (#D6F0C2).',
       },
       {
-        question: 'Can I use these pastel color codes in CSS?',
+        question: 'What is the color code for lavender?',
         answer:
-          'Yes. Every HEX value on this page works directly in CSS, design tools, or image editors. Select any tile to copy its pastel color codes HEX, RGB, or HSL value, and use dark text for contrast on pale backgrounds.',
+          'Lavender is #E6E6FA, which converts to rgb(230, 230, 250). Related purple pastels on this page include Lilac (#D8C8F0), Mauve (#E3C9E3), and Light Pastel (#F3E8FF).',
+      },
+      {
+        question: 'How do I use a pastel color code in CSS?',
+        answer:
+          'To use these pastel colors in CSS, assign a HEX or RGB value to a property, for example background-color: #A8E6CF; or color: rgb(174, 225, 249);. Most of these pale shades work best with dark text for readable contrast.',
+      },
+      {
+        question: 'Are these pastel color codes free to use?',
+        answer:
+          'Yes, these pastel color codes are available for you to copy into designs, websites, or apps for free. The page is an independent resource, and no official body endorses or sponsors it.',
       },
     ],
     colors: [
