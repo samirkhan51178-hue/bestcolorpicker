@@ -101,7 +101,7 @@ const webAppSchema =
           {page.colors.map((color, index) => (
             <button
               type="button"
-              class="color-tile group flex cursor-pointer flex-col overflow-hidden rounded-[12px] border border-hairline bg-canvas text-left transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+              class="color-tile group flex cursor-pointer flex-col overflow-hidden rounded-[12px] border border-hairline bg-canvas text-left transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border"
               data-color-tile
               data-hex={color.hex}
               data-name={color.name}
@@ -151,7 +151,7 @@ const webAppSchema =
               type="button"
               data-copy-target="selected-hex"
               aria-label="Copy HEX value"
-              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-control-border"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
@@ -169,7 +169,7 @@ const webAppSchema =
               type="button"
               data-copy-target="selected-rgb"
               aria-label="Copy RGB value"
-              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-control-border"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
@@ -187,7 +187,7 @@ const webAppSchema =
               type="button"
               data-copy-target="selected-hsl"
               aria-label="Copy HSL value"
-              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-control-border"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
@@ -206,7 +206,7 @@ const webAppSchema =
                 type="button"
                 data-copy-target="selected-code"
                 aria-label="Copy Minecraft color code"
-                class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+                class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-control-border"
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
@@ -220,7 +220,7 @@ const webAppSchema =
         <a
           id="open-picker-link"
           href={pickerHref}
-          class="mt-4 flex w-full items-center justify-center rounded-[8px] bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
+          class="mt-4 flex w-full items-center justify-center rounded-[8px] bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border"
         >
           Open in Color Picker
         </a>
@@ -704,8 +704,9 @@ const webAppSchema =
 
 <style>
   .color-tile[aria-pressed='true'] {
-    border-color: var(--color-ink);
-    box-shadow: 0 0 0 1px var(--color-ink);
+    border-color: var(--color-control-border);
+    background-color: var(--color-hairline-soft);
+    box-shadow: 0 0 0 1px var(--color-control-border);
   }
 </style>
 

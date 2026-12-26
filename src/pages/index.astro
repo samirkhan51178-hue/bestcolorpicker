@@ -184,7 +184,7 @@ const colorFormats = [
         </div>
         <a
           href="/image-color-picker"
-          class="inline-flex w-full shrink-0 items-center justify-center rounded-[100px] bg-primary px-5 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link sm:w-auto"
+          class="inline-flex w-full shrink-0 items-center justify-center rounded-[100px] bg-primary px-5 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border sm:w-auto"
         >
           Open Image Color Picker
         </a>
@@ -296,16 +296,16 @@ const colorFormats = [
           Other free color tools
         </h2>
         <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <a href="/image-color-picker" class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink">
-            <h3 class="text-base font-semibold text-ink group-hover:text-link">Image Color Picker</h3>
+          <a href="/image-color-picker" class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border sm:p-5">
+            <h3 class="text-base font-semibold text-ink">Image Color Picker</h3>
             <p class="mt-2 text-sm leading-6 text-body">Upload, paste, or link an image to sample exact pixels and extract dominant palettes.</p>
           </a>
-          <a href="/color-converter" class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink">
-            <h3 class="text-base font-semibold text-ink group-hover:text-link">Color Converter</h3>
+          <a href="/color-converter" class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border sm:p-5">
+            <h3 class="text-base font-semibold text-ink">Color Converter</h3>
             <p class="mt-2 text-sm leading-6 text-body">Convert between HEX, RGB, HSL, CMYK, and OKLCH with formulas and worked examples.</p>
           </a>
-          <a href="/color-codes" class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink">
-            <h3 class="text-base font-semibold text-ink group-hover:text-link">Color Codes</h3>
+          <a href="/color-codes" class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border sm:p-5">
+            <h3 class="text-base font-semibold text-ink">Color Codes</h3>
             <p class="mt-2 text-sm leading-6 text-body">Browse named palettes with ready-made HEX, RGB, and HSL values you can copy in one click.</p>
           </a>
         </div>
@@ -320,8 +320,8 @@ const colorFormats = [
         </h2>
         <div class="mt-6 divide-y divide-hairline rounded-[12px] border border-hairline bg-canvas-elevated">
           {faqs.map((faq, idx) => (
-            <details open={idx === 0} class="group p-4 sm:p-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink focus-visible:outline-2 focus-visible:outline-link">
+            <details open={idx === 0} class="group p-4 transition-colors hover:bg-hairline-soft hover:ring-1 hover:ring-inset hover:ring-control-border open:bg-hairline-soft open:ring-1 open:ring-inset open:ring-control-border sm:p-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border">
                 <span>{faq.question}</span>
                 <span class="shrink-0 font-mono text-sm text-mute transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>

@@ -194,9 +194,9 @@ const multiRows = [
                 placeholder="#FF5733, #FF573380, or F53"
                 spellcheck="false"
                 autocomplete="off"
-                class="min-w-0 flex-1 rounded-[6px] border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink placeholder:text-faint focus:border-link focus:outline-none"
+                class="min-w-0 flex-1 rounded-[6px] border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink placeholder:text-faint hover:border-control-border focus:border-control-border focus:outline-2 focus:outline-offset-2 focus:outline-control-border"
               />
-              <label class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-hairline-soft focus-within:outline-2 focus-within:outline-link">
+              <label class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-sm font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-within:border-control-border focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-control-border">
                 <span>Pick</span>
                 <input
                   id="fc-native-picker"
@@ -223,7 +223,7 @@ const multiRows = [
                     max={ch.max}
                     step={ch.step}
                     value={initialChannelValues[index]}
-                    class="mt-3 w-full min-w-0 rounded-[6px] border border-hairline bg-canvas px-2.5 py-2 font-mono text-sm text-ink focus:border-link focus:outline-none"
+                    class="mt-3 w-full min-w-0 rounded-[6px] border border-hairline bg-canvas px-2.5 py-2 font-mono text-sm text-ink hover:border-control-border focus:border-control-border focus:outline-2 focus:outline-offset-2 focus:outline-control-border"
                   />
                 </div>
               ))}
@@ -301,7 +301,7 @@ const multiRows = [
                   <button
                     type="button"
                     data-copy-target={`fc-out-${row.key}`}
-                    class="fc-copy-btn inline-flex shrink-0 cursor-pointer items-center rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+                    class="fc-copy-btn inline-flex shrink-0 cursor-pointer items-center rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-control-border"
                   >
                     Copy
                   </button>
@@ -333,7 +333,7 @@ const multiRows = [
               <button
                 type="button"
                 data-copy-target="fc-full-value"
-                class="fc-copy-btn inline-flex shrink-0 cursor-pointer items-center rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+                class="fc-copy-btn inline-flex shrink-0 cursor-pointer items-center rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-control-border"
               >
                 Copy
               </button>
@@ -341,7 +341,7 @@ const multiRows = [
             <button
               type="button"
               data-copy-target="fc-full-value"
-              class="fc-copy-btn w-full cursor-pointer rounded-[6px] bg-primary px-3 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
+              class="fc-copy-btn w-full cursor-pointer rounded-[6px] bg-primary px-3 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-control-border"
             >
               Copy {copyFormatLabel}
             </button>
@@ -351,7 +351,7 @@ const multiRows = [
             <button
               type="button"
               data-copy-target="fc-out-hex"
-              class="fc-copy-btn w-full cursor-pointer rounded-[6px] bg-primary px-3 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
+              class="fc-copy-btn w-full cursor-pointer rounded-[6px] bg-primary px-3 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-control-border"
             >
               Copy HEX
             </button>

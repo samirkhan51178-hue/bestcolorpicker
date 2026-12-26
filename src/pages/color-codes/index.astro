@@ -65,7 +65,7 @@ function pickSix(colors: ColorCode[]): string[] {
     {COLOR_CODE_PAGES.map((page) => (
       <a
         href={`/${page.slug}-color-codes`}
-        class="group flex h-full flex-col rounded-[16px] border border-hairline bg-canvas-elevated p-4 transition-colors hover:border-ink sm:p-5"
+        class="group flex h-full flex-col rounded-[16px] border border-hairline bg-canvas-elevated p-4 transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border sm:p-5"
       >
         <span class="flex h-[72px] w-full overflow-hidden rounded-[10px]" aria-hidden="true">
           {pickSix(page.colors).map((hex) => (
@@ -75,7 +75,7 @@ function pickSix(colors: ColorCode[]): string[] {
         <span class="mt-5 font-mono text-xs font-medium uppercase tracking-wider text-mute">
           {page.label}
         </span>
-        <h2 class="mt-2 text-xl font-semibold tracking-tight text-ink group-hover:text-link">
+        <h2 class="mt-2 text-xl font-semibold tracking-tight text-ink">
           {page.name}
         </h2>
         <span class="mt-4 text-sm text-body transition-colors group-hover:text-ink">
