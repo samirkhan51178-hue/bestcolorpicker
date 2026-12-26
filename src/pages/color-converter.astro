@@ -77,10 +77,10 @@ const webAppSchema = {
     {CONVERTER_TOOLS.map((tool) => (
       <a
         href={tool.href}
-        class="group flex h-full min-h-[120px] flex-col items-center justify-center gap-3 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 text-center transition-colors hover:border-ink"
+        class="hub-card flex h-full min-h-[120px] flex-col items-center justify-center gap-3 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 text-center"
       >
         <p class="font-mono text-[11px] uppercase tracking-wider text-mute">CONVERTER</p>
-        <h2 class="text-xl font-semibold tracking-tight text-ink group-hover:text-link">{tool.name}</h2>
+        <h2 class="hub-card-title text-xl font-semibold tracking-tight text-ink">{tool.name}</h2>
       </a>
     ))}
   </div>

@@ -84,6 +84,32 @@
   }
 }
 
+/* Hub link cards: dim border-only interaction, titles keep ink color */
+.hub-card {
+  --hub-card-state-border: rgba(23, 23, 23, 0.2);
+  transition: border-color 0.2s ease;
+}
+
+:root.dark .hub-card {
+  --hub-card-state-border: rgba(255, 255, 255, 0.2);
+}
+
+.hub-card:hover,
+.hub-card:focus,
+.hub-card:focus-visible,
+.hub-card:active {
+  border-color: var(--hub-card-state-border);
+  outline: none;
+}
+
+.hub-card .hub-card-title,
+.hub-card:hover .hub-card-title,
+.hub-card:focus .hub-card-title,
+.hub-card:focus-visible .hub-card-title,
+.hub-card:active .hub-card-title {
+  color: var(--color-ink);
+}
+
 /* Hero mesh gradient — confined to the hero per DESIGN.md */
 .hero-mesh-gradient {
   background:
