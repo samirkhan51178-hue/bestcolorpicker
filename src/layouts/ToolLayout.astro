@@ -23,9 +23,10 @@ interface Props {
   disclaimer?: string;
   breadcrumb?: { label: string; href?: string }[];
   ogImageAlt?: string;
+  showRelatedTools?: boolean;
 }
 
-const { title, description, h1, faqs, slug, eyebrow, subtitle, badges, centeredHero, disclaimer, breadcrumb, ogImageAlt } = Astro.props;
+const { title, description, h1, faqs, slug, eyebrow, subtitle, badges, centeredHero, disclaimer, breadcrumb, ogImageAlt, showRelatedTools = true } = Astro.props;
 const heroBadges = badges ?? ['Free', 'No signup', 'Works in your browser'];
 
 const siteUrl = 'https://thecolorpicker.com';
@@ -165,7 +166,7 @@ const faqSchema = faqs.length > 0 ? {
       <slot />
     </section>
 
-    <!-- FAQs + Related Tools -->
+    {(faqs.length > 0 || showRelatedTools || disclaimer) && (
     <section class="border-t border-hairline bg-canvas">
       <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
         {faqs.length > 0 && (
@@ -188,30 +189,33 @@ const faqSchema = faqs.length > 0 ? {
         )}
 
         <!-- Related Tools -->
-        <div class="mt-12 border-t border-hairline pt-10">
-          <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
-            Related tools
-          </h2>
-          <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {relatedTools.map((tool) => (
-              <a
-                href={tool.href}
-                class="group flex h-full flex-col gap-1.5 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink"
-              >
-                <p class="text-sm font-semibold text-ink group-hover:text-link">{tool.name}</p>
-                <p class="text-xs leading-5 text-body">{tool.shortDescription}</p>
-              </a>
-            ))}
+        {showRelatedTools && (
+          <div class={faqs.length > 0 ? 'mt-12 border-t border-hairline pt-10' : ''}>
+            <h2 class="text-[24px] leading-[32px] font-semibold tracking-[-0.8px] text-ink md:text-[28px] md:leading-[36px]">
+              Related tools
+            </h2>
+            <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {relatedTools.map((tool) => (
+                <a
+                  href={tool.href}
+                  class="group flex h-full flex-col gap-1.5 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink"
+                >
+                  <p class="text-sm font-semibold text-ink group-hover:text-link">{tool.name}</p>
+                  <p class="text-xs leading-5 text-body">{tool.shortDescription}</p>
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {disclaimer && (
-          <p class="mt-10 border-t border-hairline pt-6 text-center text-xs leading-5 text-mute">
+          <p class={`${faqs.length > 0 || showRelatedTools ? 'mt-10 border-t border-hairline pt-6' : ''} text-center text-xs leading-5 text-mute`}>
             {disclaimer}
           </p>
         )}
       </div>
     </section>
+    )}
   </main>
   <Footer />
 </Layout>

@@ -27,7 +27,7 @@ export const MAIN_TOOLS: ToolItem[] = [
     slug: 'color-converter',
     href: '/color-converter',
     name: 'Color Converter',
-    shortDescription: 'Convert between HEX, RGB, HSL, CMYK, and OKLCH color formats.',
+    shortDescription: 'Convert between HEX, RGB, RGBA, HSL, HSV, and CMYK color formats.',
     category: 'Main',
   },
   {

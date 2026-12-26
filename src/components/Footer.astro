@@ -1,14 +1,5 @@
 ---
-import { MAIN_TOOLS } from '../data/tools';
-
-const footerConverters = [
-  { href: '/hex-to-rgb', name: 'HEX to RGB' },
-  { href: '/rgb-to-hex', name: 'RGB to HEX' },
-  { href: '/hex-to-rgba', name: 'HEX to RGBA' },
-  { href: '/rgba-to-hex', name: 'RGBA to HEX' },
-  { href: '/hex-to-hsl', name: 'HEX to HSL' },
-  { href: '/hex-to-cmyk', name: 'HEX to CMYK' },
-];
+import { MAIN_TOOLS, CONVERTER_TOOLS } from '../data/tools';
 
 const companyLinks = [
   { href: '/about', name: 'About' },
@@ -20,8 +11,8 @@ const companyLinks = [
 
 <footer class="border-t border-hairline bg-canvas">
   <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-14">
-    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-5">
-      <div class="sm:col-span-2">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="order-1 sm:col-span-2 lg:col-span-4">
         <div class="flex items-center gap-2.5">
           <span class="inline-flex h-6 w-6 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -33,13 +24,12 @@ const companyLinks = [
           </span>
           <span class="text-sm font-semibold text-ink">The Color Picker</span>
         </div>
-        <p class="mt-3 max-w-sm text-sm leading-6 text-body">
-          Free image color extraction and palette tools on
-          <span class="font-mono text-xs text-ink">thecolorpicker.com</span>. No signup required — your image stays in your browser.
+        <p class="mt-3 max-w-xs text-sm leading-6 text-body">
+          Pick any color from a screen or image, then copy the code you actually need.
         </p>
       </div>
 
-      <div>
+      <div class="order-2 lg:col-span-2">
         <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Tools</p>
         <ul class="mt-3 space-y-2 text-sm text-body">
           {MAIN_TOOLS.map((tool) => (
@@ -48,16 +38,7 @@ const companyLinks = [
         </ul>
       </div>
 
-      <div>
-        <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Converters</p>
-        <ul class="mt-3 space-y-2 text-sm text-body">
-          {footerConverters.map((tool) => (
-            <li><a href={tool.href} class="hover:text-ink">{tool.name}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <div>
+      <div class="order-4 sm:order-3 sm:col-span-1 lg:order-4 lg:col-span-2">
         <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Help &amp; Legal</p>
         <ul class="mt-3 space-y-2 text-sm text-body">
           {companyLinks.map((item) => (
@@ -65,11 +46,19 @@ const companyLinks = [
           ))}
         </ul>
       </div>
+
+      <div class="order-3 sm:order-4 sm:col-span-2 lg:order-3 lg:col-span-4">
+        <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Converters</p>
+        <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-body">
+          {CONVERTER_TOOLS.map((tool) => (
+            <li class="min-w-0"><a href={tool.href} class="hover:text-ink">{tool.name}</a></li>
+          ))}
+        </ul>
+      </div>
     </div>
 
     <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-hairline pt-6 text-xs text-mute sm:flex-row sm:items-center">
-      <p>© {new Date().getFullYear()} The Color Picker (thecolorpicker.com). Image stays in your browser.</p>
-      <p class="font-mono">HEX · RGB · RGBA · HSL · CMYK · OKLCH</p>
+      <p>© {new Date().getFullYear()} The Color Picker. Free to use, no account needed.</p>
     </div>
   </div>
 </footer>

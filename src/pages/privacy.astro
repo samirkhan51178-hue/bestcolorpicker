@@ -4,22 +4,74 @@ import ToolLayout from '../layouts/ToolLayout.astro';
 
 <ToolLayout
   title="Privacy Policy — The Color Picker"
-  description="Read the Privacy Policy for The Color Picker (thecolorpicker.com). Images are processed locally in your browser."
+  description="Read the Privacy Policy for The Color Picker (thecolorpicker.com). Images are processed locally in your browser and preferences are stored in localStorage."
   h1="Privacy Policy"
-  eyebrow="COMPANY · LEGAL"
+  subtitle="How The Color Picker handles your images, preferences, and browser data."
+  centeredHero
   slug="privacy"
-  intro={[
-    'Your privacy matters to us. Images you upload, paste, or load into The Color Picker are processed locally in your browser via the HTML5 Canvas API and are never uploaded to our servers.',
-    'Saved color palettes and theme preferences (light or dark mode) are stored only in your browser localStorage.',
-  ]}
+  showRelatedTools={false}
   faqs={[]}
 >
-  <div class="space-y-3 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 text-sm leading-6 text-body">
-    <p>
-      We may use standard web analytics and third-party advertising partners (such as Google AdSense) in the future to keep this service free. Any third-party cookies or ad personalization settings can be managed through your browser or Google Ad Settings.
-    </p>
-    <p>
-      If you have questions about this policy, contact <a href="mailto:hello@thecolorpicker.com" class="font-mono text-link hover:underline">hello@thecolorpicker.com</a>.
-    </p>
+  <div class="space-y-4">
+    <section class="rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Last updated: December 26, 2026</p>
+      <h2 class="mt-3 text-xl font-semibold tracking-tight text-ink sm:text-2xl">Overview</h2>
+      <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        The Color Picker runs entirely in your browser. The site does not require an account and does not upload the images you load into it to our servers.
+      </p>
+    </section>
+
+    <section class="rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">Images and files</h2>
+      <div class="mt-3 space-y-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        <p>
+          Images you upload, drag and drop, or paste from your clipboard are read locally in your browser using the FileReader and HTML5 Canvas APIs. Pixel sampling, palette extraction, and image exports all happen on your device.
+        </p>
+        <p>
+          If you load an image from a URL, your browser requests that image directly from the external website hosting it. The image is not sent through this site's server, and it can only be sampled when the external server allows cross-origin access.
+        </p>
+        <p>
+          Copy buttons use your browser's clipboard API only when you click them. The clipboard paste button and the browser eye dropper, where available, are also used only when you choose them.
+        </p>
+      </div>
+    </section>
+
+    <section class="rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">Stored in your browser</h2>
+      <div class="mt-3 space-y-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        <p>
+          The site saves the following values in your browser's localStorage so your work is still there when you return:
+        </p>
+        <ul class="list-disc space-y-1 pl-5">
+          <li><span class="font-mono text-xs text-ink">thecolorpicker_palette</span> — your saved image picker palette.</li>
+          <li><span class="font-mono text-xs text-ink">thecolorpicker_spectrum_palette</span> — your saved color picker palette.</li>
+          <li><span class="font-mono text-xs text-ink">thecolorpicker_last_color</span> — the last color selected in the picker.</li>
+          <li><span class="font-mono text-xs text-ink">thecolorpicker_theme</span> — your light or dark theme choice.</li>
+        </ul>
+        <p>
+          These values stay in your browser and are not sent to us. You can remove them at any time by clearing this site's data in your browser settings.
+        </p>
+      </div>
+    </section>
+
+    <section class="rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">Cookies, analytics, and fonts</h2>
+      <div class="mt-3 space-y-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        <p>
+          This site does not set cookies and does not currently include analytics or advertising scripts.
+        </p>
+        <p>
+          The site loads the Geist and Geist Mono fonts from Google Fonts (fonts.googleapis.com and fonts.gstatic.com), which means your browser makes a request to Google to fetch those font files.
+        </p>
+      </div>
+    </section>
+
+    <section class="rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">Contact</h2>
+      <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
+        Questions about this policy? Visit our <a href="/contact" class="text-link hover:underline">Contact page</a> or email{' '}
+        <a href="mailto:hello@thecolorpicker.com" class="break-all font-mono text-link hover:underline">hello@thecolorpicker.com</a>.
+      </p>
+    </section>
   </div>
 </ToolLayout>
