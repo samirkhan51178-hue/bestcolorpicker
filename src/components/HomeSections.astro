@@ -179,9 +179,9 @@ const faqSchema = {
       {otherTools.map((tool) => (
         <a
           href={tool.href}
-          class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border sm:p-5"
+          class="group rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-link"
         >
-          <h3 class="text-base font-semibold text-ink">{tool.title}</h3>
+          <h3 class="text-base font-semibold text-ink group-hover:text-link">{tool.title}</h3>
           <p class="mt-2 text-sm leading-6 text-body">{tool.description}</p>
         </a>
       ))}
@@ -198,8 +198,8 @@ const faqSchema = {
 
     <div class="mt-6 divide-y divide-hairline rounded-[12px] border border-hairline bg-canvas-elevated">
       {faqs.map((faq, idx) => (
-        <details open={idx === 0} class="group p-4 transition-colors hover:bg-hairline-soft hover:ring-1 hover:ring-inset hover:ring-control-border open:bg-hairline-soft open:ring-1 open:ring-inset open:ring-control-border sm:p-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border">
+        <details open={idx === 0} class="group p-4 sm:p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink focus-visible:outline-2 focus-visible:outline-link">
             <span>{faq.question}</span>
             <span class="shrink-0 font-mono text-sm text-mute transition-transform group-open:rotate-45" aria-hidden="true">+</span>
           </summary>

@@ -30,7 +30,7 @@ const strips = [
                 type="button"
                 aria-expanded="false"
                 aria-haspopup="true"
-                class="sp-var-export-btn inline-flex cursor-pointer items-center gap-1 rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border"
+                class="sp-var-export-btn inline-flex cursor-pointer items-center gap-1 rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-opacity duration-300 hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
               >
                 <span class="sp-var-export-label">Export</span>
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -63,7 +63,7 @@ const strips = [
 
     <!-- Mobile tabs + selected variation list -->
     <div class="mt-5 md:hidden">
-      <div class="flex items-stretch gap-1.5 border-b border-hairline">
+      <div class="flex items-stretch gap-1.5 border-b border-[#242424]">
         <div role="tablist" aria-label="Color variations" class="flex min-w-0 flex-1 items-stretch justify-between gap-1">
           {strips.map((strip) => {
             const isSelected = strip.key === 'tailwind';
@@ -76,7 +76,7 @@ const strips = [
                 aria-controls="sp-mobile-list"
                 tabindex={isSelected ? '0' : '-1'}
                 data-var-tab={strip.key}
-                class="sp-var-tab inline-flex h-11 min-w-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-t-[6px] border border-transparent border-b-2 px-1.5 text-[15px] font-semibold leading-none tracking-tight text-mute transition-colors hover:border-control-border hover:bg-hairline-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border aria-selected:border-control-border aria-selected:bg-hairline-soft aria-selected:text-ink"
+                class="sp-var-tab inline-flex h-11 min-w-0 cursor-pointer items-center justify-center whitespace-nowrap border-b-2 border-transparent px-0 text-[15px] font-semibold leading-none tracking-tight text-[#b0b0b0] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link aria-selected:border-white aria-selected:text-white"
               >
                 {strip.label}
               </button>
@@ -90,7 +90,7 @@ const strips = [
             aria-label="Export"
             aria-expanded="false"
             aria-haspopup="true"
-            class="sp-var-export-btn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[6px] border border-transparent bg-transparent p-0 text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border"
+            class="sp-var-export-btn inline-flex h-11 w-11 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-ink focus-visible:outline-2 focus-visible:outline-link"
           >
             <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 2.25V9.75M8 9.75L5.25 7M8 9.75L10.75 7M2.75 13H13.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
@@ -193,7 +193,7 @@ const strips = [
     renderSwatchStrip(container, {
       colors,
       selectedHex,
-      dotColor: 'var(--color-control-border)',
+      dotColor: '#FFFFFF',
       containerClass: 'swatch-strip-variations',
       onSelect: (hex) => setStatus(`Copied ${hex}`),
     });
@@ -209,7 +209,7 @@ const strips = [
       const row = document.createElement('button');
       row.type = 'button';
       row.className =
-        'flex h-[52px] w-full cursor-pointer items-center justify-center px-3 font-mono text-sm font-medium tracking-tight hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-control-border';
+        'flex h-[52px] w-full cursor-pointer items-center justify-center px-3 font-mono text-sm font-medium tracking-tight focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-link';
       row.style.backgroundColor = hex;
       row.style.color = getContrastTextColor(rgb);
       row.setAttribute('aria-label', `Copy ${hex}`);

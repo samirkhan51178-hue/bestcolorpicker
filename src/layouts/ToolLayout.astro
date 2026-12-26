@@ -109,7 +109,7 @@ const faqSchema = faqs.length > 0 ? {
                 <Fragment>
                   {index > 0 && <span aria-hidden="true">/</span>}
                   {item.href ? (
-                    <a href={item.href} class="-mx-1 rounded-[4px] px-1 transition-colors hover:bg-hairline-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border">
+                    <a href={item.href} class="transition-colors hover:text-ink">
                       {item.label}
                     </a>
                   ) : (
@@ -140,7 +140,7 @@ const faqSchema = faqs.length > 0 ? {
       <section class="hero-mesh-gradient border-b border-hairline">
         <div class="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 md:py-16">
           <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 font-mono text-xs text-mute">
-            <a href="/" class="-mx-1 rounded-[4px] px-1 transition-colors hover:bg-hairline-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border">Home</a>
+            <a href="/" class="hover:text-ink">Home</a>
             <span aria-hidden="true">/</span>
             {currentTool && (
               <>
@@ -176,8 +176,8 @@ const faqSchema = faqs.length > 0 ? {
             </h2>
             <div class="mt-6 divide-y divide-hairline rounded-[12px] border border-hairline bg-canvas-elevated">
               {faqs.map((faq, idx) => (
-                <details open={idx === 0} class="group p-4 transition-colors hover:bg-hairline-soft hover:ring-1 hover:ring-inset hover:ring-control-border open:bg-hairline-soft open:ring-1 open:ring-inset open:ring-control-border sm:p-5">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border">
+                <details open={idx === 0} class="group p-4 sm:p-5">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink focus-visible:outline-2 focus-visible:outline-link">
                     <span>{faq.question}</span>
                     <span class="shrink-0 font-mono text-sm text-mute transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                   </summary>
@@ -198,9 +198,9 @@ const faqSchema = faqs.length > 0 ? {
               {relatedTools.map((tool) => (
                 <a
                   href={tool.href}
-                  class="group flex h-full flex-col gap-1.5 rounded-[12px] border border-hairline bg-canvas-elevated p-4 transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border sm:p-5"
+                  class="group flex h-full flex-col gap-1.5 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink"
                 >
-                  <p class="text-sm font-semibold text-ink">{tool.name}</p>
+                  <p class="text-sm font-semibold text-ink group-hover:text-link">{tool.name}</p>
                   <p class="text-xs leading-5 text-body">{tool.shortDescription}</p>
                 </a>
               ))}

@@ -52,7 +52,7 @@ export function renderSwatchStrip(container: HTMLElement, options: SwatchStripOp
     const shouldAnimateIn = isPalette && normalizedAnimateIn === hex;
 
     const item = document.createElement('div');
-    item.className = `swatch-strip-item group${isSelected ? ' swatch-strip-selected' : ''}`;
+    item.className = 'swatch-strip-item group';
     item.style.backgroundColor = hex;
     item.style.color = textColor;
     if (shouldAnimateIn) item.style.flexGrow = '0';
@@ -62,13 +62,13 @@ export function renderSwatchStrip(container: HTMLElement, options: SwatchStripOp
     btn.setAttribute('aria-label', `Copy ${hex}`);
     btn.style.color = textColor;
     btn.className =
-      'relative flex h-full w-full cursor-pointer items-center justify-center p-2 text-center focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-control-border';
+      'relative flex h-full w-full cursor-pointer items-center justify-center p-2 text-center focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-link';
 
     if (isSelected) {
       const dot = document.createElement('span');
       dot.setAttribute('aria-hidden', 'true');
       dot.className = 'swatch-strip-dot absolute top-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full';
-      dot.style.backgroundColor = dotColor ?? 'var(--color-control-border)';
+      dot.style.backgroundColor = dotColor ?? textColor;
       btn.appendChild(dot);
     }
 
@@ -103,7 +103,7 @@ export function renderSwatchStrip(container: HTMLElement, options: SwatchStripOp
       removeBtn.setAttribute('aria-label', `Remove ${hex}`);
       removeBtn.textContent = '×';
       removeBtn.className =
-        'swatch-strip-remove absolute top-1 right-1 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-black/30 text-xs leading-none text-white opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-control-border';
+        'swatch-strip-remove absolute top-1 right-1 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-black/30 text-xs leading-none text-white opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-link';
       removeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         onRemove(hex);

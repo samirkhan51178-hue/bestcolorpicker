@@ -10,7 +10,7 @@
         <button
           type="button"
           id="upload-btn"
-          class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] bg-primary px-3.5 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] bg-primary px-3.5 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         >
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 2.5V10.5M8 2.5L5 5.5M8 2.5L11 5.5M2.5 11.5V12.5C2.5 13.0523 2.94772 13.5 3.5 13.5H12.5C13.0523 13.5 13.5 13.0523 13.5 12.5V11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
@@ -22,7 +22,7 @@
           type="button"
           id="paste-btn"
           aria-label="Paste image from clipboard (Ctrl+V)"
-          class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-sm font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         >
           <span>Paste</span>
           <kbd class="rounded border border-hairline bg-canvas-elevated px-1.5 py-0.5 font-mono text-xs text-mute">Ctrl+V</kbd>
@@ -33,7 +33,7 @@
           id="eyedropper-btn"
           aria-label="Pick color from screen"
           title="Pick color from screen"
-          class="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border"
+          class="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         >
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M13.5 2.5C12.7 1.7 11.4 1.7 10.6 2.5L8.5 4.6L7.4 3.5L6.3 4.6L7.4 5.7L2.8 10.3C2.4 10.7 2.2 11.2 2.2 11.8V13.8H4.2C4.8 13.8 5.3 13.6 5.7 13.2L10.3 8.6L11.4 9.7L12.5 8.6L11.4 7.5L13.5 5.4C14.3 4.6 14.3 3.3 13.5 2.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
@@ -47,11 +47,11 @@
           id="image-url-input"
           placeholder="Paste an image URL..."
           aria-label="Image URL"
-          class="min-w-0 w-full flex-1 rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-sm text-ink placeholder:text-faint hover:border-control-border focus:border-control-border focus:outline-2 focus:outline-offset-2 focus:outline-control-border"
+          class="min-w-0 w-full flex-1 rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-sm text-ink placeholder:text-faint focus:border-link focus:outline-none"
         />
         <button
           type="submit"
-          class="shrink-0 cursor-pointer rounded-[6px] border border-hairline bg-canvas px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border"
+          class="shrink-0 cursor-pointer rounded-[6px] border border-hairline bg-canvas px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         >
           Load
         </button>
@@ -72,19 +72,19 @@
             id="image-canvas"
             tabindex="0"
             aria-label="Interactive image color picker canvas. Click, or press and drag, to pick a pixel; use arrow keys to nudge."
-            class="block cursor-crosshair touch-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-control-border"
+            class="block cursor-crosshair touch-none focus-visible:outline-2 focus-visible:outline-link"
           ></canvas>
 
           <!-- Locked Pixel Crosshair Marker -->
           <div
             id="pixel-marker"
-            class="pointer-events-none absolute hidden h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-control-border shadow-[0_0_0_1.5px_var(--color-control-border)]"
+            class="pointer-events-none absolute hidden h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1.5px_#171717]"
           ></div>
 
           <!-- 11x11 Pixel Magnifier Loupe -->
           <div
             id="magnifier-loupe"
-            class="pointer-events-none absolute z-20 hidden overflow-hidden rounded-[10px] border border-control-border bg-canvas-elevated shadow-floating"
+            class="pointer-events-none absolute z-20 hidden overflow-hidden rounded-[10px] border border-ink bg-canvas-elevated shadow-floating"
           >
             <canvas id="loupe-canvas" width="110" height="110" class="block"></canvas>
             <div class="border-t border-hairline bg-canvas-elevated px-2 py-1 text-center font-mono text-xs font-medium text-ink">
@@ -99,7 +99,7 @@
             <button
               type="button"
               data-sample="sunset"
-              class="sample-btn cursor-pointer rounded-[6px] border border-hairline bg-canvas px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-control-border"
+              class="sample-btn cursor-pointer rounded-[6px] border border-hairline bg-canvas px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
             >
               Sunset
             </button>
@@ -126,7 +126,7 @@
               type="button"
               id="copy-hex-block-btn"
               aria-label="Copy HEX color code"
-              class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-current/25 bg-black/10 px-2.5 py-1 text-xs font-medium backdrop-blur-xs transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border"
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-current/25 bg-black/10 px-2.5 py-1 text-xs font-medium backdrop-blur-xs transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
             >
               <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
@@ -145,7 +145,7 @@
                 type="button"
                 data-copy-target="code-rgb"
                 aria-label="Copy RGB value"
-                class="copy-btn inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-control-border"
+                class="copy-btn inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
               >
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
@@ -162,7 +162,7 @@
                 type="button"
                 data-copy-target="code-hsl"
                 aria-label="Copy HSL value"
-                class="copy-btn inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-control-border"
+                class="copy-btn inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
               >
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
@@ -179,7 +179,7 @@
                 type="button"
                 data-copy-target="code-oklch"
                 aria-label="Copy OKLCH value"
-                class="copy-btn inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-control-border"
+                class="copy-btn inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[6px] px-2 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
               >
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
@@ -194,7 +194,7 @@
         <button
           type="button"
           id="add-to-palette-btn"
-          class="w-full cursor-pointer rounded-[6px] bg-primary py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-control-border"
+          class="w-full cursor-pointer rounded-[6px] bg-primary py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         >
           Add to palette
         </button>
@@ -207,15 +207,15 @@
         <h2 id="palette-heading" class="text-sm font-semibold text-ink">Palette · 0 colors</h2>
 
         <div class="flex flex-wrap items-center gap-2">
-          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-hairline bg-canvas px-2.5 py-1.5 text-xs font-medium text-ink transition-colors select-none hover:border-control-border hover:bg-hairline-soft focus-within:border-control-border focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-control-border">
-            <input type="checkbox" id="auto-add-toggle" class="h-3.5 w-3.5 accent-control-border" />
+          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-hairline bg-canvas px-2.5 py-1.5 text-xs font-medium text-ink select-none">
+            <input type="checkbox" id="auto-add-toggle" class="h-3.5 w-3.5 accent-link" />
             <span>Auto-add</span>
           </label>
 
           <button
             type="button"
             id="extract-btn"
-            class="cursor-pointer rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-control-border"
+            class="cursor-pointer rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
           >
             Extract
           </button>
@@ -228,7 +228,7 @@
               aria-expanded="false"
               aria-haspopup="true"
               aria-controls="export-menu-panel"
-              class="inline-flex cursor-pointer items-center gap-1 rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-opacity duration-300 hover:border-control-border hover:bg-hairline-soft disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-canvas disabled:hover:text-ink focus-visible:outline-2 focus-visible:outline-control-border"
+              class="inline-flex cursor-pointer items-center gap-1 rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-opacity duration-300 hover:bg-hairline-soft disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-canvas disabled:hover:text-ink focus-visible:outline-2 focus-visible:outline-link"
             >
               <span id="export-btn-label">Export</span>
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -241,16 +241,16 @@
               aria-labelledby="export-menu-btn"
               class="absolute right-0 bottom-full z-30 mb-1.5 hidden w-48 max-w-[calc(100vw-2rem)] rounded-[10px] border border-hairline bg-canvas-elevated p-1.5 shadow-floating"
             >
-              <button type="button" data-export-action="css" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:border-control-border hover:bg-hairline-soft">
+              <button type="button" data-export-action="css" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:bg-hairline-soft">
                 Copy CSS variables
               </button>
-              <button type="button" data-export-action="tailwind" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:border-control-border hover:bg-hairline-soft">
+              <button type="button" data-export-action="tailwind" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:bg-hairline-soft">
                 Copy Tailwind v4 @theme
               </button>
-              <button type="button" data-export-action="svg" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:border-control-border hover:bg-hairline-soft">
+              <button type="button" data-export-action="svg" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:bg-hairline-soft">
                 Download SVG
               </button>
-              <button type="button" data-export-action="png" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:border-control-border hover:bg-hairline-soft">
+              <button type="button" data-export-action="png" role="menuitem" class="export-option w-full cursor-pointer rounded-[6px] px-2.5 py-1.5 text-left text-xs font-medium text-ink hover:bg-hairline-soft">
                 Download PNG
               </button>
             </div>
@@ -261,7 +261,7 @@
             id="clear-palette-btn"
             aria-label="Clear palette"
             title="Clear palette"
-            class="cursor-pointer rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-control-border hover:bg-hairline-soft hover:text-error disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-canvas disabled:hover:text-ink focus-visible:outline-2 focus-visible:outline-control-border"
+            class="cursor-pointer rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft hover:text-error disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-canvas disabled:hover:text-ink focus-visible:outline-2 focus-visible:outline-link"
           >
             Clear
           </button>
@@ -694,14 +694,14 @@
 
   dropZone.addEventListener('dragover', (e) => {
     e.preventDefault();
-    dropZone.classList.add('border-control-border');
+    dropZone.classList.add('border-link');
   });
   dropZone.addEventListener('dragleave', () => {
-    dropZone.classList.remove('border-control-border');
+    dropZone.classList.remove('border-link');
   });
   dropZone.addEventListener('drop', (e) => {
     e.preventDefault();
-    dropZone.classList.remove('border-control-border');
+    dropZone.classList.remove('border-link');
     const file = e.dataTransfer?.files?.[0];
     if (file) loadFile(file);
   });
