@@ -1,0 +1,395 @@
+---
+import { clamp, formatColorCodes, type RGB } from '../lib/color';
+import { getContrastTextColor } from '../lib/swatchStrip';
+
+interface Props {
+  initialChannels?: number[];
+}
+
+const { initialChannels = [255, 87, 51] } = Astro.props;
+
+const initialRgb: RGB = {
+  r: clamp(Math.round(initialChannels[0] ?? 255), 0, 255),
+  g: clamp(Math.round(initialChannels[1] ?? 87), 0, 255),
+  b: clamp(Math.round(initialChannels[2] ?? 51), 0, 255),
+};
+
+const formats = formatColorCodes(initialRgb.r, initialRgb.g, initialRgb.b);
+const previewTextColor = getContrastTextColor(initialRgb);
+
+const channels = [
+  { key: 'r' as const, label: 'Red' },
+  { key: 'g' as const, label: 'Green' },
+  { key: 'b' as const, label: 'Blue' },
+];
+
+const channelRows = channels.map((channel) => {
+  const gradient =
+    channel.key === 'r'
+      ? `linear-gradient(to right, rgb(0, ${initialRgb.g}, ${initialRgb.b}), rgb(255, ${initialRgb.g}, ${initialRgb.b}))`
+      : channel.key === 'g'
+        ? `linear-gradient(to right, rgb(${initialRgb.r}, 0, ${initialRgb.b}), rgb(${initialRgb.r}, 255, ${initialRgb.b}))`
+        : `linear-gradient(to right, rgb(${initialRgb.r}, ${initialRgb.g}, 0), rgb(${initialRgb.r}, ${initialRgb.g}, 255))`;
+  return { ...channel, value: initialRgb[channel.key], gradient };
+});
+---
+
+<div class="rgb-hex-converter" data-rgb-hex data-initial-rgb={`${initialRgb.r},${initialRgb.g},${initialRgb.b}`}>
+  <div class="rounded-[12px] border border-hairline bg-canvas-elevated shadow-whisper">
+    <div class="grid grid-cols-1 gap-6 p-4 sm:p-5 md:grid-cols-2 md:gap-8 md:p-6">
+      <div class="order-2 flex min-w-0 flex-col gap-6 md:order-1">
+        <div>
+          <label for="rh-paste" class="block text-xs font-medium text-mute">Paste RGB</label>
+          <input
+            id="rh-paste"
+            type="text"
+            value={formats.rgb}
+            placeholder="rgb(160, 205, 130)"
+            spellcheck="false"
+            autocomplete="off"
+            aria-label="Paste RGB color"
+            class="mt-2 w-full min-w-0 rounded-[6px] border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink placeholder:text-faint focus:border-link focus:outline-none"
+          />
+          <p id="rh-error" class="mt-2 hidden text-xs font-medium text-error" role="alert"></p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          {channelRows.map((row) => (
+            <div class="grid grid-cols-[44px_minmax(0,1fr)_56px] items-center gap-3">
+              <label for={`rh-number-${row.key}`} class="text-sm font-medium text-body">{row.label}</label>
+              <input
+                id={`rh-slider-${row.key}`}
+                data-rh-slider={row.key}
+                type="range"
+                min="0"
+                max="255"
+                step="1"
+                value={row.value}
+                aria-label={`${row.label} channel slider, 0 to 255`}
+                class="rgb-hex-slider w-full min-w-0"
+                style={`--rgb-track: ${row.gradient};`}
+              />
+              <input
+                id={`rh-number-${row.key}`}
+                data-rh-number={row.key}
+                type="number"
+                inputmode="numeric"
+                min="0"
+                max="255"
+                step="1"
+                value={row.value}
+                aria-label={`${row.label} channel value, 0 to 255`}
+                class="rgb-hex-number w-[56px] min-w-0 rounded-[6px] border border-hairline bg-canvas px-1 py-2 text-center font-mono text-sm text-ink focus:border-link focus:outline-none"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="order-1 flex min-w-0 flex-col gap-3 md:order-2">
+        <div
+          id="rh-preview"
+          class="flex min-h-[200px] flex-1 flex-col justify-end rounded-[10px] border border-hairline p-4 transition-[background-color] sm:p-5"
+          style={`background-color: ${formats.rgb}; color: ${previewTextColor};`}
+        >
+          <p class="text-xs font-medium">HEX</p>
+          <p id="rh-hex" class="mt-1 font-mono text-3xl font-bold tracking-tight sm:text-4xl">{formats.hex}</p>
+        </div>
+
+        <button
+          id="rh-copy-hex"
+          type="button"
+          aria-label="Copy HEX code"
+          class="w-full cursor-pointer rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+        >
+          Copy HEX
+        </button>
+
+        <div class="flex items-center justify-between gap-2 rounded-[6px] border border-hairline bg-canvas px-3 py-2">
+          <code id="rh-rgb" class="min-w-0 truncate font-mono text-sm text-ink">{formats.rgb}</code>
+          <button
+            id="rh-copy-rgb"
+            type="button"
+            aria-label="Copy RGB value"
+            class="min-w-[72px] shrink-0 cursor-pointer rounded-[6px] px-2 py-1 text-center text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+          >
+            Copy RGB
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { clamp, formatColorCodes, type RGB } from '../lib/color';
+  import { getContrastTextColor } from '../lib/swatchStrip';
+
+  const root = document.querySelector<HTMLElement>('[data-rgb-hex]');
+
+  if (root) {
+    const pasteInput = root.querySelector<HTMLInputElement>('#rh-paste');
+    const errorEl = root.querySelector<HTMLParagraphElement>('#rh-error');
+    const preview = root.querySelector<HTMLDivElement>('#rh-preview');
+    const hexEl = root.querySelector<HTMLElement>('#rh-hex');
+    const rgbEl = root.querySelector<HTMLElement>('#rh-rgb');
+    const hexCopyButton = root.querySelector<HTMLButtonElement>('#rh-copy-hex');
+    const rgbCopyButton = root.querySelector<HTMLButtonElement>('#rh-copy-rgb');
+
+    const slidersByChannel = new Map<string, HTMLInputElement>();
+    const numberInputsByChannel = new Map<string, HTMLInputElement>();
+
+    root.querySelectorAll<HTMLInputElement>('[data-rh-slider]').forEach((slider) => {
+      const key = slider.dataset.rhSlider;
+      if (key) slidersByChannel.set(key, slider);
+    });
+
+    root.querySelectorAll<HTMLInputElement>('[data-rh-number]').forEach((input) => {
+      const key = input.dataset.rhNumber;
+      if (key) numberInputsByChannel.set(key, input);
+    });
+
+    const initialParts = (root.dataset.initialRgb ?? '255,87,51').split(',').map(Number);
+    let currentRgb: RGB = {
+      r: clampChannel(initialParts[0] ?? 255),
+      g: clampChannel(initialParts[1] ?? 87),
+      b: clampChannel(initialParts[2] ?? 51),
+    };
+
+    const pasteErrorMessage = 'Enter RGB like rgb(160, 205, 130).';
+    const copyTimers: Record<'hex' | 'rgb', number | undefined> = { hex: undefined, rgb: undefined };
+
+    function clampChannel(value: number): number {
+      return clamp(Math.round(value), 0, 255);
+    }
+
+    function parsePasteRgb(value: string): RGB | null {
+      const trimmed = value.trim();
+      if (!trimmed) return null;
+
+      let body = trimmed;
+      const wrapped = trimmed.match(/^rgb\(\s*(.*?)\s*\)$/i);
+      if (wrapped) {
+        body = wrapped[1];
+      } else if (/^rgb\(/i.test(trimmed) || trimmed.includes('(') || trimmed.includes(')')) {
+        return null;
+      }
+
+      const parts = body.includes(',')
+        ? body.split(',').map((part) => part.trim())
+        : body.split(/\s+/);
+
+      if (parts.length !== 3) return null;
+
+      const values: number[] = [];
+      for (const part of parts) {
+        if (!/^\d+(?:\.\d+)?$/.test(part)) return null;
+        const num = Number(part);
+        if (!Number.isFinite(num) || num < 0 || num > 255) return null;
+        values.push(Math.round(num));
+      }
+
+      return { r: values[0], g: values[1], b: values[2] };
+    }
+
+    function setPasteError(show: boolean) {
+      if (errorEl) {
+        errorEl.textContent = show ? pasteErrorMessage : '';
+        errorEl.classList.toggle('hidden', !show);
+      }
+      if (pasteInput) {
+        pasteInput.classList.toggle('border-error', show);
+        if (show) pasteInput.setAttribute('aria-invalid', 'true');
+        else pasteInput.removeAttribute('aria-invalid');
+      }
+    }
+
+    function renderColor(rgb: RGB, options: { updatePaste: boolean }) {
+      const formats = formatColorCodes(rgb.r, rgb.g, rgb.b);
+
+      if (preview) {
+        preview.style.backgroundColor = formats.rgb;
+        preview.style.color = getContrastTextColor(rgb);
+      }
+      if (hexEl) hexEl.textContent = formats.hex;
+      if (rgbEl) rgbEl.textContent = formats.rgb;
+      if (options.updatePaste && pasteInput) pasteInput.value = formats.rgb;
+
+      (['r', 'g', 'b'] as const).forEach((key) => {
+        const slider = slidersByChannel.get(key);
+        if (slider) {
+          slider.value = String(rgb[key]);
+          const start =
+            key === 'r'
+              ? `rgb(0, ${rgb.g}, ${rgb.b})`
+              : key === 'g'
+                ? `rgb(${rgb.r}, 0, ${rgb.b})`
+                : `rgb(${rgb.r}, ${rgb.g}, 0)`;
+          const end =
+            key === 'r'
+              ? `rgb(255, ${rgb.g}, ${rgb.b})`
+              : key === 'g'
+                ? `rgb(${rgb.r}, 255, ${rgb.b})`
+                : `rgb(${rgb.r}, ${rgb.g}, 255)`;
+          slider.style.setProperty('--rgb-track', `linear-gradient(to right, ${start}, ${end})`);
+        }
+
+        const numberInput = numberInputsByChannel.get(key);
+        if (numberInput && document.activeElement !== numberInput) {
+          numberInput.value = String(rgb[key]);
+        }
+      });
+    }
+
+    (['r', 'g', 'b'] as const).forEach((key) => {
+      const slider = slidersByChannel.get(key);
+      const numberInput = numberInputsByChannel.get(key);
+
+      slider?.addEventListener('input', () => {
+        currentRgb = { ...currentRgb, [key]: clampChannel(Number(slider.value)) };
+        renderColor(currentRgb, { updatePaste: true });
+      });
+
+      numberInput?.addEventListener('input', () => {
+        const raw = numberInput.value.trim();
+        if (raw === '') return;
+        const parsed = Number(raw);
+        if (!Number.isFinite(parsed)) return;
+        currentRgb = { ...currentRgb, [key]: clampChannel(parsed) };
+        renderColor(currentRgb, { updatePaste: true });
+      });
+
+      const normalizeNumber = () => {
+        const raw = numberInput?.value.trim() ?? '';
+        const parsed = raw === '' ? Number.NaN : Number(raw);
+        const next = Number.isFinite(parsed) ? clampChannel(parsed) : currentRgb[key];
+        currentRgb = { ...currentRgb, [key]: next };
+        if (numberInput) numberInput.value = String(next);
+        renderColor(currentRgb, { updatePaste: true });
+      };
+
+      numberInput?.addEventListener('blur', normalizeNumber);
+      numberInput?.addEventListener('change', normalizeNumber);
+    });
+
+    pasteInput?.addEventListener('input', () => {
+      const parsed = parsePasteRgb(pasteInput.value);
+      if (!parsed) {
+        setPasteError(true);
+        return;
+      }
+      setPasteError(false);
+      currentRgb = parsed;
+      renderColor(currentRgb, { updatePaste: false });
+    });
+
+    pasteInput?.addEventListener('blur', () => {
+      const parsed = parsePasteRgb(pasteInput.value);
+      if (!parsed) return;
+      setPasteError(false);
+      currentRgb = parsed;
+      pasteInput.value = formatColorCodes(parsed.r, parsed.g, parsed.b).rgb;
+      renderColor(currentRgb, { updatePaste: false });
+    });
+
+    async function copyValue(
+      button: HTMLButtonElement,
+      value: string,
+      originalLabel: string,
+      key: 'hex' | 'rgb'
+    ) {
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        return;
+      }
+      button.textContent = 'Copied!';
+      if (copyTimers[key] !== undefined) window.clearTimeout(copyTimers[key]);
+      copyTimers[key] = window.setTimeout(() => {
+        button.textContent = originalLabel;
+        copyTimers[key] = undefined;
+      }, 1500);
+    }
+
+    hexCopyButton?.addEventListener('click', () => {
+      const formats = formatColorCodes(currentRgb.r, currentRgb.g, currentRgb.b);
+      void copyValue(hexCopyButton, formats.hex, 'Copy HEX', 'hex');
+    });
+
+    rgbCopyButton?.addEventListener('click', () => {
+      const formats = formatColorCodes(currentRgb.r, currentRgb.g, currentRgb.b);
+      void copyValue(rgbCopyButton, formats.rgb, 'Copy RGB', 'rgb');
+    });
+
+    renderColor(currentRgb, { updatePaste: true });
+  }
+</script>
+
+<style>
+  .rgb-hex-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .rgb-hex-slider::-webkit-slider-runnable-track {
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--rgb-track);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    box-sizing: border-box;
+  }
+
+  .rgb-hex-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -5px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1.5px solid rgba(23, 23, 23, 0.45);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    box-sizing: border-box;
+  }
+
+  .rgb-hex-slider::-moz-range-track {
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--rgb-track);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    box-sizing: border-box;
+  }
+
+  .rgb-hex-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1.5px solid rgba(23, 23, 23, 0.45);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    box-sizing: border-box;
+  }
+
+  .rgb-hex-slider:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: -2px;
+    border-radius: 9999px;
+  }
+
+  .rgb-hex-number {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  .rgb-hex-number::-webkit-outer-spin-button,
+  .rgb-hex-number::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+</style>
