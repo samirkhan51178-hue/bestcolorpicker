@@ -13,6 +13,10 @@ function pickSix(colors: ColorCode[]): string[] {
     return colors[position].hex;
   });
 }
+
+function getCardTitle(name: string): string {
+  return `Shades of ${name.replace(/ Color Codes$/, '')}`;
+}
 ---
 
 <ToolLayout
@@ -71,11 +75,8 @@ function pickSix(colors: ColorCode[]): string[] {
             <span class="h-full flex-1" style={`background-color:${hex}`}></span>
           ))}
         </span>
-        <span class="mt-5 font-mono text-xs font-medium uppercase tracking-wider text-mute">
-          {page.label}
-        </span>
-        <h2 class="hub-card-title mt-2 text-xl font-semibold tracking-tight text-ink">
-          {page.name}
+        <h2 class="hub-card-title mt-5 text-xl font-semibold tracking-tight text-ink">
+          {getCardTitle(page.name)}
         </h2>
         <span class="mt-4 text-sm text-body transition-colors group-hover:text-ink">
           View codes →

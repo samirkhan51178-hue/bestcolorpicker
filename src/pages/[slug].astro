@@ -39,7 +39,7 @@ const ogImageAlt =
   page.slug === 'roblox'
     ? 'Roblox color codes: all BrickColor names with HEX and RGB values'
     : page.slug === 'pink'
-      ? 'Shades of pink: light, baby, cute and hot pink HEX and RGB color values'
+      ? 'Shades of pink: 18 pink color codes with HEX, RGB and HSL values'
       : page.slug === 'red'
         ? 'Red color codes: bright, light, dark and deep red HEX and RGB values'
         : page.slug === 'yellow'
@@ -107,7 +107,10 @@ const webAppSchema =
   )}
   <div class="rounded-[16px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <section class="order-2 min-w-0 lg:order-1" aria-label={`${page.name} swatches`}>
+      <section
+        class:list={['order-2 min-w-0 lg:order-1', page.slug === 'pink' && 'pink-swatches']}
+        aria-label={`${page.name} swatches`}
+      >
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
           {page.colors.map((color, index) => (
             <button
@@ -346,9 +349,9 @@ const webAppSchema =
         </div>
 
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
-          <h3 class="text-base font-semibold text-ink">Light pink color codes and baby pink color codes</h3>
+          <h3 class="text-base font-semibold text-ink">Light pink color codes: Light Pink, Misty Rose, and Lavender Blush</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            For soft interfaces and gentle illustrations, start with <strong>light pink color codes</strong> such as Light Pink (<code class="font-mono text-xs text-ink">#FFB6C1</code>), Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), and Lavender Blush (<code class="font-mono text-xs text-ink">#FFF0F5</code>). <strong>Baby pink color codes</strong> sit in the same pale range: Light Pink is the closest standard match, and you can open it in the Color Picker to lighten it into a custom baby pink. Use these pale shades of pink for backgrounds, cards, and borders, then reserve stronger pinks for buttons and headings.
+            For soft interfaces and gentle illustrations, start with <strong>light pink color codes</strong> such as Light Pink (<code class="font-mono text-xs text-ink">#FFB6C1</code>), Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), and Lavender Blush (<code class="font-mono text-xs text-ink">#FFF0F5</code>). Use these pale shades of pink for backgrounds, cards, and borders, then reserve stronger pinks for buttons and headings.
           </p>
         </div>
 
@@ -360,16 +363,16 @@ const webAppSchema =
         </div>
 
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
-          <h3 class="text-base font-semibold text-ink">Cute pink color codes and pretty pink color codes</h3>
+          <h3 class="text-base font-semibold text-ink">Soft pink color codes for gentle palettes</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            Pair <strong>cute pink color codes</strong> like Lavender Blush (<code class="font-mono text-xs text-ink">#FFF0F5</code>), Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), and Light Pink (<code class="font-mono text-xs text-ink">#FFB6C1</code>) with softer purples such as Thistle (<code class="font-mono text-xs text-ink">#D8BFD8</code>) and Plum (<code class="font-mono text-xs text-ink">#DDA0DD</code>) for a gentle look. For <strong>pretty pink color codes</strong> with more contrast, add Orchid (<code class="font-mono text-xs text-ink">#DA70D6</code>) or Pale Violet Red (<code class="font-mono text-xs text-ink">#DB7093</code>). Open any swatch in the Color Picker to generate tints, tones, and matching palettes before finalizing your colors.
+            Pair soft pink color codes like Lavender Blush (<code class="font-mono text-xs text-ink">#FFF0F5</code>), Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), and Light Pink (<code class="font-mono text-xs text-ink">#FFB6C1</code>) with softer purples such as Thistle (<code class="font-mono text-xs text-ink">#D8BFD8</code>) and Plum (<code class="font-mono text-xs text-ink">#DDA0DD</code>) for a gentle look. For more contrast, add Orchid (<code class="font-mono text-xs text-ink">#DA70D6</code>) or Pale Violet Red (<code class="font-mono text-xs text-ink">#DB7093</code>). Open any swatch in the Color Picker to generate tints, tones, and matching palettes before finalizing your colors.
           </p>
         </div>
 
         <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
-          <h3 class="text-base font-semibold text-ink">All shades of pink names in one list</h3>
+          <h3 class="text-base font-semibold text-ink">Shades of pink names in one list</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            The tool covers all shades of pink names from standard CSS Pink and Light Pink through Hot Pink, Deep Pink, Medium Violet Red, Pale Violet Red, Misty Rose, Lavender Blush, Light Coral, Salmon, Light Salmon, Rosy Brown, Thistle, Plum, Orchid, Violet, Magenta, and Indian Red. Grouping all shades of pink in one place makes it easier to compare warm blush tones, cool violet-leaning pinks, and vivid accents before choosing a palette.
+            The tool includes 18 shades of pink names, from standard CSS Pink and Light Pink through Hot Pink, Deep Pink, Medium Violet Red, Pale Violet Red, Misty Rose, Lavender Blush, Light Coral, Salmon, Light Salmon, Rosy Brown, Thistle, Plum, Orchid, Violet, Magenta, and Indian Red. Grouping these shades of pink in one place makes it easier to compare warm blush tones, cool violet-leaning pinks, and vivid accents before choosing a palette.
           </p>
         </div>
 
@@ -724,6 +727,11 @@ const webAppSchema =
   .color-tile[aria-pressed='true'] {
     border-color: var(--color-ink);
     box-shadow: 0 0 0 1px var(--color-ink);
+  }
+
+  .pink-swatches .color-tile[aria-pressed='true'] {
+    border-color: var(--color-mute);
+    box-shadow: 0 0 0 1px var(--color-mute);
   }
 </style>
 
