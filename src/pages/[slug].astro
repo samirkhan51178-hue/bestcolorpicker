@@ -41,7 +41,7 @@ const ogImageAlt =
     : page.slug === 'pink'
       ? 'Shades of pink: 18 pink color codes with HEX, RGB and HSL values'
       : page.slug === 'red'
-        ? 'Red color codes: bright, light, dark and deep red HEX and RGB values'
+        ? 'Shades of red: 18 red and red-adjacent shades with HEX, RGB and HSL values'
         : page.slug === 'yellow'
           ? 'Yellow color codes: light, butter, bright and neon yellow HEX and RGB values'
           : page.slug === 'blue'
@@ -108,7 +108,7 @@ const webAppSchema =
   <div class="rounded-[16px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <section
-        class:list={['order-2 min-w-0 lg:order-1', page.slug === 'pink' && 'pink-swatches']}
+        class:list={['order-2 min-w-0 lg:order-1', (page.slug === 'pink' || page.slug === 'red') && 'pink-swatches']}
         aria-label={`${page.name} swatches`}
       >
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
@@ -388,46 +388,58 @@ const webAppSchema =
 
   {page.slug === 'red' && (
     <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
-      <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-        Complete guide to red color codes
-      </h2>
-      <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
-        Red is one of the most visible colors on the web, ranging from soft coral to deep maroon. The interactive <strong>red color codes</strong> list above collects 18 standard CSS shades so you can compare swatches, check <strong>red color codes hex</strong> and <strong>red color codes rgb</strong> values, and copy the right color in one click. Use this guide to explore <strong>shades of red color codes</strong>, including <strong>bright red color codes</strong>, <strong>dark red color codes</strong>, <strong>light red color codes</strong>, and <strong>all red color codes</strong> in the table.
+      <p class="text-sm leading-6 text-body sm:text-base sm:leading-7">
+        Red is one of the strongest colors in visual design, spanning soft coral, warm tomato, vivid signal red, and deep maroon. The interactive palette above gathers 18 <strong>shades of red</strong> with their exact HEX, RGB, and HSL values so you can compare <strong>different shades of red</strong> side by side and copy any code in one click.
       </p>
 
-      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
-          <h3 class="text-base font-semibold text-ink">Red color codes HEX and RGB explained</h3>
+      <div class="mt-6 space-y-6">
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 sm:p-5">
+          <h2 class="text-lg font-semibold tracking-tight text-ink sm:text-xl">Red color names</h2>
           <p class="mt-2 text-sm leading-6 text-body">
-            Each swatch pairs a standard CSS name with its exact hex and rgb values. Pure Red is <code class="font-mono text-xs text-ink">#FF0000</code> or <code class="font-mono text-xs text-ink">rgb(255, 0, 0)</code>, Crimson is <code class="font-mono text-xs text-ink">#DC143C</code> or <code class="font-mono text-xs text-ink">rgb(220, 20, 60)</code>, Fire Brick is <code class="font-mono text-xs text-ink">#B22222</code> or <code class="font-mono text-xs text-ink">rgb(178, 34, 34)</code>, and Dark Red is <code class="font-mono text-xs text-ink">#8B0000</code> or <code class="font-mono text-xs text-ink">rgb(139, 0, 0)</code>. Select a tile to see HEX, RGB, and HSL, then copy the <strong>red color codes HEX</strong> or RGB string for CSS or a design file.
+            Having clear <strong>shades of red names</strong> makes it much easier to pick and discuss colors across a team. This collection includes 18 standard CSS-named reds and red-adjacent tones: Red (<code class="font-mono text-xs text-ink">#FF0000</code>), Dark Red (<code class="font-mono text-xs text-ink">#8B0000</code>), Crimson (<code class="font-mono text-xs text-ink">#DC143C</code>), Fire Brick (<code class="font-mono text-xs text-ink">#B22222</code>), Indian Red (<code class="font-mono text-xs text-ink">#CD5C5C</code>), Light Coral (<code class="font-mono text-xs text-ink">#F08080</code>), Salmon (<code class="font-mono text-xs text-ink">#FA8072</code>), Dark Salmon (<code class="font-mono text-xs text-ink">#E9967A</code>), Tomato (<code class="font-mono text-xs text-ink">#FF6347</code>), Coral (<code class="font-mono text-xs text-ink">#FF7F50</code>), Orange Red (<code class="font-mono text-xs text-ink">#FF4500</code>), Maroon (<code class="font-mono text-xs text-ink">#800000</code>), Rosy Brown (<code class="font-mono text-xs text-ink">#BC8F8F</code>), Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), Light Salmon (<code class="font-mono text-xs text-ink">#FFA07A</code>), Brown (<code class="font-mono text-xs text-ink">#A52A2A</code>), Saddle Brown (<code class="font-mono text-xs text-ink">#8B4513</code>), and Sienna (<code class="font-mono text-xs text-ink">#A0522D</code>).
+          </p>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Grouping these reds in one grid lets you spot subtle shifts between cool blue-reds like Crimson (which includes a small blue channel of <code class="font-mono text-xs text-ink">60</code>), warm orange-reds like Tomato and Orange Red, and earthy browns like Sienna and Saddle Brown before committing to a palette.
           </p>
         </div>
 
-        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
-          <h3 class="text-base font-semibold text-ink">Bright red color codes for attention and CTAs</h3>
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 sm:p-5">
+          <h2 class="text-lg font-semibold tracking-tight text-ink sm:text-xl">Dark shades of red</h2>
           <p class="mt-2 text-sm leading-6 text-body">
-            <strong>Bright red color codes</strong> bring urgency and energy to calls to action, sale badges, notifications, and error states. Red (<code class="font-mono text-xs text-ink">#FF0000</code>), Orange Red (<code class="font-mono text-xs text-ink">#FF4500</code>), Crimson (<code class="font-mono text-xs text-ink">#DC143C</code>), and Tomato (<code class="font-mono text-xs text-ink">#FF6347</code>) range from pure signal red to warm coral-red. Because these shades are intense, use them in small areas such as buttons, links, and icons, and test text contrast carefully before placing white or dark text on top.
+            <strong>Dark shades of red</strong> bring weight, warmth, and an editorial feel without the visual harshness of pure signal red. Maroon (<code class="font-mono text-xs text-ink">#800000</code>, <code class="font-mono text-xs text-ink">rgb(128, 0, 0)</code>) is the deepest red on this page, sitting at 25% lightness in HSL, followed closely by Dark Red (<code class="font-mono text-xs text-ink">#8B0000</code>, <code class="font-mono text-xs text-ink">rgb(139, 0, 0)</code>) at 27% lightness. Fire Brick (<code class="font-mono text-xs text-ink">#B22222</code>) and Brown (<code class="font-mono text-xs text-ink">#A52A2A</code>) soften the intensity slightly while keeping strong saturation, and Saddle Brown (<code class="font-mono text-xs text-ink">#8B4513</code>) and Sienna (<code class="font-mono text-xs text-ink">#A0522D</code>) shift into rich terracotta and wood tones.
+          </p>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Maroon and Dark Red pass WCAG contrast checks with white text on buttons or banners, and work well for error text and borders on light backgrounds. In dark mode, use lighter reds such as Light Coral or Salmon for text.
           </p>
         </div>
 
-        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
-          <h3 class="text-base font-semibold text-ink">Dark red and deep red color codes</h3>
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 sm:p-5">
+          <h2 class="text-lg font-semibold tracking-tight text-ink sm:text-xl">Light and bright reds</h2>
           <p class="mt-2 text-sm leading-6 text-body">
-            <strong>Dark red color codes</strong> convey depth, warmth, and a more premium tone. Dark Red (<code class="font-mono text-xs text-ink">#8B0000</code>), Maroon (<code class="font-mono text-xs text-ink">#800000</code>), Fire Brick (<code class="font-mono text-xs text-ink">#B22222</code>), Brown (<code class="font-mono text-xs text-ink">#A52A2A</code>), and Saddle Brown (<code class="font-mono text-xs text-ink">#8B4513</code>) work well for headings, borders, gradients, and dark-mode surfaces. Pair <strong>deep red color codes</strong> with cream, soft grey, or muted gold for readable contrast, and use HSL values from the preview panel to fine-tune lightness without losing the red character.
+            Bright reds grab immediate attention in user interfaces. Pure Red (<code class="font-mono text-xs text-ink">#FF0000</code>, <code class="font-mono text-xs text-ink">hsl(0, 100%, 50%)</code>) and Orange Red (<code class="font-mono text-xs text-ink">#FF4500</code>) deliver maximum energy for alerts, notification badges, and primary calls to action. Crimson (<code class="font-mono text-xs text-ink">#DC143C</code>) adds a slightly cooler, refined edge, while Tomato (<code class="font-mono text-xs text-ink">#FF6347</code>) and Coral (<code class="font-mono text-xs text-ink">#FF7F50</code>) lean warm and approachable.
+          </p>
+          <p class="mt-2 text-sm leading-6 text-body">
+            When you need softer surfaces, lighter tones such as Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), Light Coral (<code class="font-mono text-xs text-ink">#F08080</code>), Salmon (<code class="font-mono text-xs text-ink">#FA8072</code>), Light Salmon (<code class="font-mono text-xs text-ink">#FFA07A</code>), Dark Salmon (<code class="font-mono text-xs text-ink">#E9967A</code>), Indian Red (<code class="font-mono text-xs text-ink">#CD5C5C</code>), and Rosy Brown (<code class="font-mono text-xs text-ink">#BC8F8F</code>) work well for cards, tinted error backgrounds, and warm illustrations. Pair pale backgrounds like Misty Rose with dark charcoal or Maroon text so labels stay legible.
           </p>
         </div>
 
-        <div class="rounded-[10px] border border-hairline bg-canvas p-4">
-          <h3 class="text-base font-semibold text-ink">Light red and cute red color codes</h3>
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 sm:p-5">
+          <h2 class="text-lg font-semibold tracking-tight text-ink sm:text-xl">Using HEX, RGB, and HSL codes</h2>
           <p class="mt-2 text-sm leading-6 text-body">
-            <strong>Light red color codes</strong> and <strong>cute red color codes</strong> soften the intensity of pure red. Light Coral (<code class="font-mono text-xs text-ink">#F08080</code>), Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), Salmon (<code class="font-mono text-xs text-ink">#FA8072</code>), Light Salmon (<code class="font-mono text-xs text-ink">#FFA07A</code>), and Rosy Brown (<code class="font-mono text-xs text-ink">#BC8F8F</code>) suit cards, backgrounds, illustrations, and friendly branding. These shades also pair naturally with warm neutrals and soft pinks. Open any swatch in the Color Picker to create matching tints and hover states.
+            Every swatch above shows the HEX code alongside RGB and HSL so you can drop the exact format into your workflow. Use <strong>red color codes</strong> in HEX (such as <code class="font-mono text-xs text-ink">background-color: #DC143C;</code>) for compact CSS variables, Tailwind config tokens, and SVG fills. Switch to RGB (<code class="font-mono text-xs text-ink">rgb(220, 20, 60)</code>) when you need numeric channels for HTML5 canvas drawing, shaders, or CSS transparency (<code class="font-mono text-xs text-ink">rgb(220 20 60 / 12%)</code>).
+          </p>
+          <p class="mt-2 text-sm leading-6 text-body">
+            HSL is ideal when building interactive states: keeping Hue and Saturation steady while lowering Lightness by 8%–10% creates natural hover and pressed states from any base red. For example, Crimson starts at <code class="font-mono text-xs text-ink">hsl(348, 83%, 47%)</code>, so dropping Lightness to <code class="font-mono text-xs text-ink">38%</code> yields a cohesive darker hover state without shifting the hue. You can also convert values with our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, or <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> tools, or click <em>Open in Color Picker</em> to fine-tune a shade visually.
           </p>
         </div>
 
-        <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
-          <h3 class="text-base font-semibold text-ink">Choosing good and best red color codes for design</h3>
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 sm:p-5">
+          <h2 class="text-lg font-semibold tracking-tight text-ink sm:text-xl">Colors that go with red</h2>
           <p class="mt-2 text-sm leading-6 text-body">
-            There is no single <strong>best red color code</strong> for every project. Bright red works for decisive actions, deep red fits premium brands, and light red keeps interfaces gentle. When comparing <strong>good red color codes</strong>, check contrast, test the color in context, and limit yourself to two or three red shades per palette. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate red color codes for any workflow, and the <a href="/color-library" class="text-link hover:underline">Color Library</a> hub lists related palettes. For custom shades, click <em>Open in Color Picker</em> and export the finished value.
+            Because red carries high visual weight, it works best when balanced with calm neutrals or intentional contrast. Crisp white, off-white, warm cream, charcoal, and slate gray let bright reds like Crimson and Tomato stand out cleanly without overwhelming a layout. For a classic, grounded palette, pair dark reds such as Maroon or Fire Brick with warm gold, sand, or deep navy.
+          </p>
+          <p class="mt-2 text-sm leading-6 text-body">
+            If you want complementary contrast, pair red with sage, mint, or deep teal—keeping one color dominant and the other as an accent. When designing full UI themes, reserve vivid reds for primary actions or status indicators and let neutral surfaces carry the rest of the page. You can also explore neighboring hues in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, including <a href="/color-library/shades-of-pink" class="text-link hover:underline">Shades of Pink</a>, <a href="/color-library/shades-of-orange" class="text-link hover:underline">Shades of Orange</a>, and <a href="/color-library/shades-of-green" class="text-link hover:underline">Shades of Green</a>.
           </p>
         </div>
       </div>
