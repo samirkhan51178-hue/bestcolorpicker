@@ -12,6 +12,7 @@ export interface ColorCode {
 export interface ColorCodePage {
   slug: string;
   name: string;
+  h1?: string;
   label: string;
   badge: string;
   title: string;
@@ -209,57 +210,58 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
   {
     slug: 'pink',
     name: 'Pink Color Codes',
+    h1: 'Shades of Pink',
     label: 'ROSE TONES',
     badge: 'CSS color names',
-    title: 'Pink Color Codes: HEX, RGB, Light & Hot Pink Shades',
+    title: 'Shades of Pink: HEX, RGB & HSL Color Codes',
     description:
-      'Browse pink color codes with HEX and RGB values, from light pink and baby pink to hot pink and cute pink shades. Copy any pretty pink color in one click.',
+      'Browse all shades of pink with HEX, RGB, and HSL values. Compare light, baby, cute, hot, and pretty pinks, then copy any color code in one click.',
     subtitle:
-      'Shades of pink color codes with HEX, RGB and HSL values, from light pink and baby pink to hot pink and cute pink.',
+      'Explore shades of pink color codes with HEX, RGB and HSL values, from light and baby pink to hot, cute and pretty pink.',
     intro: [
-      'This pink color codes list brings together 18 named pink shades with their exact HEX, RGB, and HSL values. From light pink and baby pink to hot pink and deep pink, the palette covers soft pastels, warm blush tones, and vivid pinks for websites, branding, and digital art. Use the swatches above to compare shades of pink color codes side by side and find the right pretty pink for your project.',
-      'Click any tile to preview the color and view its pink color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any pink in the Color Picker to fine-tune it and generate matching shades, tints, and tones.',
+      'This tool brings together all shades of pink in one interactive list, pairing 18 named pink color codes with exact HEX, RGB, and HSL values. From light pink color codes and baby pink color codes to hot pink color codes, cute pink color codes, and pretty pink color codes, the palette covers the different shades of pink used in websites, branding, UI, illustration, and digital art. Use the swatches above to compare shades of pink names side by side and find the right shade of pink for your project.',
+      'Click any tile to preview the shades of pink color, then copy its HEX, RGB, or HSL value in one click. You can also open any shade in the Color Picker to create custom tints, tones, and harmonies.',
     ],
     faqs: [
       {
-        question: 'What are the pink color codes?',
+        question: 'What are the different shades of pink?',
         answer:
-          'This page collects 18 named pink and pink-adjacent colors, each with HEX, RGB, and HSL values, including Pink (#FFC0CB), Light Pink (#FFB6C1), Hot Pink (#FF69B4), and Deep Pink (#FF1493). Click any swatch above to preview a shade and copy its pink color code.',
+          'This page collects 18 different shades of pink with their names, HEX, RGB, and HSL values. The list includes Pink (#FFC0CB), Light Pink (#FFB6C1), Hot Pink (#FF69B4), Deep Pink (#FF1493), Misty Rose (#FFE4E1), and Lavender Blush (#FFF0F5). Click any swatch to preview the shades of pink color and copy its values.',
       },
       {
-        question: 'What is the HEX code for pink?',
+        question: 'What are the most common shades of pink names?',
         answer:
-          'Pink is #FFC0CB, the standard CSS pink shown first on this page. Other pink HEX codes in the list include Light Pink (#FFB6C1), Hot Pink (#FF69B4), Deep Pink (#FF1493), and Medium Violet Red (#C71585).',
+          'Common shades of pink names include Pink, Light Pink, Hot Pink, Deep Pink, Medium Violet Red, Pale Violet Red, Misty Rose, Lavender Blush, Thistle, Plum, Orchid, Violet, and Magenta. This tool groups 18 shades of pink names in one place to compare.',
       },
       {
-        question: 'What is the RGB value of pink?',
+        question: 'What are light pink color codes and baby pink color codes?',
         answer:
-          'The RGB value of Pink (#FFC0CB) is rgb(255, 192, 203). Select any swatch above to see its RGB and HSL values alongside the HEX code.',
+          'Light Pink is #FFB6C1, or rgb(255, 182, 193). For paler light pink color codes, try Misty Rose (#FFE4E1) or Lavender Blush (#FFF0F5). Baby pink color codes sit in the same pale range: Light Pink is the closest CSS match, which you can lighten in the Color Picker to create a custom baby pink.',
       },
       {
-        question: 'What is the color code for hot pink?',
+        question: 'What are hot pink color codes?',
         answer:
-          'Hot Pink has the HEX code #FF69B4 and the RGB value rgb(255, 105, 180). For stronger pink accents on this page, Deep Pink is #FF1493 and Magenta is #FF00FF.',
+          'Hot pink color codes include Hot Pink (#FF69B4), Deep Pink (#FF1493), and Magenta (#FF00FF), with Medium Violet Red (#C71585) as a deeper option. Because these shades of pink are vivid, use them in small areas such as buttons, badges, and icons, and check text contrast.',
       },
       {
-        question: 'What is the color code for light pink?',
+        question: 'What are cute pink color codes and pretty pink color codes?',
         answer:
-          'Light Pink is #FFB6C1, which converts to rgb(255, 182, 193). Paler choices on this page include Misty Rose (#FFE4E1) and Lavender Blush (#FFF0F5).',
+          'Cute pink color codes lean soft and playful: try Lavender Blush (#FFF0F5), Misty Rose (#FFE4E1), and Light Pink (#FFB6C1). For pretty pink color codes with more contrast, add Thistle (#D8BFD8), Plum (#DDA0DD), Orchid (#DA70D6), or Pale Violet Red (#DB7093).',
       },
       {
-        question: 'Is RGB 255, 0, 255 pink?',
+        question: 'What is the HEX and RGB code for pink?',
         answer:
-          'RGB 255, 0, 255 is Magenta (#FF00FF), which is included in this page\'s pink palette as a vivid purple-leaning pink. It is not the standard CSS Pink, which is #FFC0CB or rgb(255, 192, 203).',
+          'The standard CSS Pink is #FFC0CB, which converts to rgb(255, 192, 203). Select any swatch above to see its HEX, RGB, and HSL values, then copy the format you need.',
       },
       {
-        question: 'How do I use a pink color code in CSS?',
+        question: 'How do I use shades of pink color codes in CSS?',
         answer:
-          'To apply a pink in CSS, use a HEX value such as background-color: #FFC0CB; or an RGB value such as color: rgb(255, 105, 180);. You can also use the CSS keyword pink for #FFC0CB, or copy another value from the swatches above.',
+          'Apply a shade of pink with a HEX value such as background-color: #FFC0CB; or an RGB value such as color: rgb(255, 105, 180);. Our HEX to RGB, RGB to HEX, and HEX to HSL tools convert other shades of pink color codes.',
       },
       {
-        question: 'Are these pink color codes free to use?',
+        question: 'Are these shades of pink color codes free to use?',
         answer:
-          'Yes, you can browse this page and copy the pink color codes shown for your projects at no cost. This is an independent reference with no official affiliation or endorsement.',
+          'Yes, you can browse this page and copy any of the shades of pink color codes for personal or commercial projects at no cost. This is an independent reference with no official affiliation or endorsement.',
       },
     ],
     colors: [
@@ -947,6 +949,26 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     ],
   },
 ];
+
+const COLOR_CODES_HUB_SLUGS = new Set(['minecraft', 'roblox', 'pastel']);
+
+export function isColorLibraryPage(slug: string): boolean {
+  return !COLOR_CODES_HUB_SLUGS.has(slug);
+}
+
+export function getColorCodePageHref(slug: string): string {
+  return isColorLibraryPage(slug)
+    ? `/color-library/shades-of-${slug}`
+    : `/${slug}-color-codes`;
+}
+
+export const COLOR_CODES_HUB_PAGES: ColorCodePage[] = COLOR_CODE_PAGES.filter(
+  (page) => !isColorLibraryPage(page.slug),
+);
+
+export const COLOR_LIBRARY_PAGES: ColorCodePage[] = COLOR_CODE_PAGES.filter((page) =>
+  isColorLibraryPage(page.slug),
+);
 
 export function getColorCodePage(slug: string): ColorCodePage | undefined {
   return COLOR_CODE_PAGES.find((page) => page.slug === slug);

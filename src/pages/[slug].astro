@@ -1,10 +1,15 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
-import { COLOR_CODE_PAGES, type ColorCodePage } from '../data/colorCodes';
+import {
+  COLOR_CODES_HUB_PAGES,
+  getColorCodePageHref,
+  isColorLibraryPage,
+  type ColorCodePage,
+} from '../data/colorCodes';
 import { hexToRgb, rgbToHsl } from '../lib/color';
 
 export function getStaticPaths() {
-  return COLOR_CODE_PAGES.map((page) => ({
+  return COLOR_CODES_HUB_PAGES.map((page) => ({
     params: { slug: `${page.slug}-color-codes` },
     props: { page },
   }));
@@ -15,6 +20,12 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const pagePath = getColorCodePageHref(page.slug);
+const pageSlug = pagePath.replace(/^\//, '');
+const isLibraryPage = isColorLibraryPage(page.slug);
+const hubBreadcrumb = isLibraryPage
+  ? { label: 'Color Library', href: '/color-library' }
+  : { label: 'Color Codes', href: '/color-codes' };
 const first = page.colors[0];
 const firstRgb = hexToRgb(first.hex) ?? { r: 0, g: 0, b: 0 };
 const firstHsl = rgbToHsl(firstRgb.r, firstRgb.g, firstRgb.b);
@@ -28,7 +39,7 @@ const ogImageAlt =
   page.slug === 'roblox'
     ? 'Roblox color codes: all BrickColor names with HEX and RGB values'
     : page.slug === 'pink'
-      ? 'Pink color codes: light, baby, cute and hot pink HEX and RGB values'
+      ? 'Shades of pink: light, baby, cute and hot pink HEX and RGB color values'
       : page.slug === 'red'
         ? 'Red color codes: bright, light, dark and deep red HEX and RGB values'
         : page.slug === 'yellow'
@@ -58,8 +69,8 @@ const webAppSchema =
     ? {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
-        name: page.name,
-        url: `https://thecolorpicker.com/${page.slug}-color-codes`,
+        name: page.h1 ?? page.name,
+        url: `https://thecolorpicker.com${pagePath}`,
         applicationCategory: 'DesignApplication',
         operatingSystem: 'Any',
         offers: {
@@ -75,14 +86,14 @@ const webAppSchema =
 <ToolLayout
   title={page.title}
   description={page.description}
-  h1={page.name}
+  h1={page.h1 ?? page.name}
   subtitle={page.subtitle}
   badges={badges}
   centeredHero
-  slug={`${page.slug}-color-codes`}
+  slug={pageSlug}
   ogImageAlt={ogImageAlt}
   breadcrumb={[
-    { label: 'Color Codes', href: '/color-codes' },
+    hubBreadcrumb,
     { label: crumbLabel },
   ]}
   intro={page.intro}
@@ -320,45 +331,52 @@ const webAppSchema =
   {page.slug === 'pink' && (
     <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
       <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-        Complete guide to pink color codes
+        Complete guide to shades of pink
       </h2>
       <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
-        Pink spans a wide range from barely-there blush to electric magenta. The interactive <strong>pink color codes</strong> list above collects 18 standard CSS shades so you can compare swatches, check <strong>pink color codes hex</strong> and <strong>pink color codes rgb</strong> values, and copy the right color in one click. Use this guide to pick <strong>light pink color codes</strong>, <strong>baby pink color codes</strong>, <strong>hot pink color codes</strong>, and <strong>cute pink color codes</strong> for web design, branding, and illustration.
+        Pink ranges from barely-there blush to electric magenta, so the best choice depends on context and contrast. The interactive tool above lists 18 shades of pink with names, HEX, RGB, and HSL values. Use this guide to compare the different shades of pink, understand shades of pink names, and choose a shade of pink color for web design, branding, UI, or illustration. Click any swatch to preview it and copy a color code in one click.
       </p>
 
       <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
-          <h3 class="text-base font-semibold text-ink">Pink color codes HEX and RGB explained</h3>
+          <h3 class="text-base font-semibold text-ink">Shades of pink color codes: HEX, RGB, and HSL explained</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            Each swatch pairs a standard CSS name with its exact hex and rgb values. Classic Pink is <code class="font-mono text-xs text-ink">#FFC0CB</code> or <code class="font-mono text-xs text-ink">rgb(255, 192, 203)</code>, Light Pink is <code class="font-mono text-xs text-ink">#FFB6C1</code> or <code class="font-mono text-xs text-ink">rgb(255, 182, 193)</code>, and Hot Pink is <code class="font-mono text-xs text-ink">#FF69B4</code> or <code class="font-mono text-xs text-ink">rgb(255, 105, 180)</code>. Select a tile to see all three formats at once, then copy the <strong>pink color codes HEX</strong> or RGB string for CSS, a design file, or developer handoff. The same panel also shows HSL values for adjusting saturation and lightness.
+            Every swatch pairs a shade of pink with exact color values. Pink is <code class="font-mono text-xs text-ink">#FFC0CB</code> or <code class="font-mono text-xs text-ink">rgb(255, 192, 203)</code>, Light Pink is <code class="font-mono text-xs text-ink">#FFB6C1</code>, Hot Pink is <code class="font-mono text-xs text-ink">#FF69B4</code>, Deep Pink is <code class="font-mono text-xs text-ink">#FF1493</code>, Misty Rose is <code class="font-mono text-xs text-ink">#FFE4E1</code>, and Lavender Blush is <code class="font-mono text-xs text-ink">#FFF0F5</code>. Select a tile to see its HEX, RGB, and HSL values together, then copy the <strong>shades of pink color codes</strong> you need for CSS, a design file, or developer handoff.
           </p>
         </div>
 
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">Light pink color codes and baby pink color codes</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            For soft interfaces and gentle illustrations, start with <strong>light pink color codes</strong> such as Light Pink (<code class="font-mono text-xs text-ink">#FFB6C1</code>), Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), and Lavender Blush (<code class="font-mono text-xs text-ink">#FFF0F5</code>). <strong>Baby pink color codes</strong> sit in the same pale range; the closest CSS match here is Light Pink, which you can lighten in the Color Picker to create a custom baby pink. Use these shades for page backgrounds, cards, and borders, then reserve stronger pinks for buttons and headings.
+            For soft interfaces and gentle illustrations, start with <strong>light pink color codes</strong> such as Light Pink (<code class="font-mono text-xs text-ink">#FFB6C1</code>), Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), and Lavender Blush (<code class="font-mono text-xs text-ink">#FFF0F5</code>). <strong>Baby pink color codes</strong> sit in the same pale range: Light Pink is the closest standard match, and you can open it in the Color Picker to lighten it into a custom baby pink. Use these pale shades of pink for backgrounds, cards, and borders, then reserve stronger pinks for buttons and headings.
           </p>
         </div>
 
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
           <h3 class="text-base font-semibold text-ink">Hot pink color codes for bold accents</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            <strong>Hot pink color codes</strong> bring energy to calls to action, sale badges, and playful branding. Hot Pink (<code class="font-mono text-xs text-ink">#FF69B4</code>), Deep Pink (<code class="font-mono text-xs text-ink">#FF1493</code>), Magenta (<code class="font-mono text-xs text-ink">#FF00FF</code>), and Medium Violet Red (<code class="font-mono text-xs text-ink">#C71585</code>) range from warm and bright to cool and intense. Because these pinks are saturated, test text contrast carefully and use them in small areas such as buttons, links, icons, and highlights rather than large blocks of body copy.
+            <strong>Hot pink color codes</strong> bring energy to calls to action, sale badges, and playful branding. Hot Pink (<code class="font-mono text-xs text-ink">#FF69B4</code>), Deep Pink (<code class="font-mono text-xs text-ink">#FF1493</code>), Magenta (<code class="font-mono text-xs text-ink">#FF00FF</code>), and Medium Violet Red (<code class="font-mono text-xs text-ink">#C71585</code>) range from warm and bright to cool and intense. Because these shades of pink are saturated, test text contrast carefully and use them in small areas such as buttons, links, and icons rather than large blocks of body copy. Preview the shades of pink color in the panel above to see how each one reads.
           </p>
         </div>
 
         <div class="rounded-[10px] border border-hairline bg-canvas p-4">
-          <h3 class="text-base font-semibold text-ink">Cute and pretty pink color codes for palettes</h3>
+          <h3 class="text-base font-semibold text-ink">Cute pink color codes and pretty pink color codes</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            Pair <strong>cute pink color codes</strong> like Lavender Blush (<code class="font-mono text-xs text-ink">#FFF0F5</code>), Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), and Light Pink (<code class="font-mono text-xs text-ink">#FFB6C1</code>) with softer purples such as Thistle (<code class="font-mono text-xs text-ink">#D8BFD8</code>) and Plum (<code class="font-mono text-xs text-ink">#DDA0DD</code>) for a gentle look. For <strong>pretty pink color codes</strong> with a little more contrast, add Orchid (<code class="font-mono text-xs text-ink">#DA70D6</code>) or Pale Violet Red (<code class="font-mono text-xs text-ink">#DB7093</code>). Open any swatch in the Color Picker to generate shades, tints, tones, and accessibility contrast checks before finalizing your palette.
+            Pair <strong>cute pink color codes</strong> like Lavender Blush (<code class="font-mono text-xs text-ink">#FFF0F5</code>), Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>), and Light Pink (<code class="font-mono text-xs text-ink">#FFB6C1</code>) with softer purples such as Thistle (<code class="font-mono text-xs text-ink">#D8BFD8</code>) and Plum (<code class="font-mono text-xs text-ink">#DDA0DD</code>) for a gentle look. For <strong>pretty pink color codes</strong> with more contrast, add Orchid (<code class="font-mono text-xs text-ink">#DA70D6</code>) or Pale Violet Red (<code class="font-mono text-xs text-ink">#DB7093</code>). Open any swatch in the Color Picker to generate tints, tones, and matching palettes before finalizing your colors.
           </p>
         </div>
 
         <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
-          <h3 class="text-base font-semibold text-ink">Using pink color codes in CSS and design tools</h3>
+          <h3 class="text-base font-semibold text-ink">All shades of pink names in one list</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            To apply a shade in CSS, use <code class="font-mono text-xs text-ink">background-color: #FFC0CB</code> or <code class="font-mono text-xs text-ink">color: rgb(255, 105, 180)</code>. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate pink color codes for any workflow, while the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related hue and platform palettes. For custom shades beyond these 18 standard names, click <em>Open in Color Picker</em> to adjust a pink visually and export the finished value.
+            The tool covers all shades of pink names from standard CSS Pink and Light Pink through Hot Pink, Deep Pink, Medium Violet Red, Pale Violet Red, Misty Rose, Lavender Blush, Light Coral, Salmon, Light Salmon, Rosy Brown, Thistle, Plum, Orchid, Violet, Magenta, and Indian Red. Grouping all shades of pink in one place makes it easier to compare warm blush tones, cool violet-leaning pinks, and vivid accents before choosing a palette.
+          </p>
+        </div>
+
+        <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
+          <h3 class="text-base font-semibold text-ink">Using shades of pink color codes in CSS and design tools</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            To apply a shade in CSS, use <code class="font-mono text-xs text-ink">background-color: #FFC0CB</code> or <code class="font-mono text-xs text-ink">color: rgb(255, 105, 180)</code>. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate shades of pink color codes for any workflow, while the <a href="/color-library" class="text-link hover:underline">Color Library</a> hub lists related hue palettes. For custom shades beyond these 18 standard names, click <em>Open in Color Picker</em> to adjust a pink visually and export the finished value.
           </p>
         </div>
       </div>
@@ -406,7 +424,7 @@ const webAppSchema =
         <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
           <h3 class="text-base font-semibold text-ink">Choosing good and best red color codes for design</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            There is no single <strong>best red color code</strong> for every project. Bright red works for decisive actions, deep red fits premium brands, and light red keeps interfaces gentle. When comparing <strong>good red color codes</strong>, check contrast, test the color in context, and limit yourself to two or three red shades per palette. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate red color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, click <em>Open in Color Picker</em> and export the finished value.
+            There is no single <strong>best red color code</strong> for every project. Bright red works for decisive actions, deep red fits premium brands, and light red keeps interfaces gentle. When comparing <strong>good red color codes</strong>, check contrast, test the color in context, and limit yourself to two or three red shades per palette. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate red color codes for any workflow, and the <a href="/color-library" class="text-link hover:underline">Color Library</a> hub lists related palettes. For custom shades, click <em>Open in Color Picker</em> and export the finished value.
           </p>
         </div>
       </div>
@@ -454,7 +472,7 @@ const webAppSchema =
         <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
           <h3 class="text-base font-semibold text-ink">Choosing good and best yellow color codes for design</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            There is no single <strong>best yellow color code</strong> for every project. <strong>Good yellow color codes</strong> balance brightness with readability: Butter Yellow for backgrounds, Bright Yellow for highlights, and Dark Goldenrod or Olive for text and borders. Check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate yellow color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker and export the finished value.
+            There is no single <strong>best yellow color code</strong> for every project. <strong>Good yellow color codes</strong> balance brightness with readability: Butter Yellow for backgrounds, Bright Yellow for highlights, and Dark Goldenrod or Olive for text and borders. Check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate yellow color codes for any workflow, and the <a href="/color-library" class="text-link hover:underline">Color Library</a> hub lists related palettes. For custom shades, open the Color Picker and export the finished value.
           </p>
         </div>
       </div>
@@ -502,7 +520,7 @@ const webAppSchema =
         <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
           <h3 class="text-base font-semibold text-ink">Using different blue color codes in CSS and design</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #ADD8E6</code> or <code class="font-mono text-xs text-ink">color: rgb(65, 105, 225)</code>. <strong>Different blue color codes</strong> can share a palette: pair a light blue background with a royal blue action and a navy heading. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate blue color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker and export the finished value.
+            To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #ADD8E6</code> or <code class="font-mono text-xs text-ink">color: rgb(65, 105, 225)</code>. <strong>Different blue color codes</strong> can share a palette: pair a light blue background with a royal blue action and a navy heading. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate blue color codes for any workflow, and the <a href="/color-library" class="text-link hover:underline">Color Library</a> hub lists related palettes. For custom shades, open the Color Picker and export the finished value.
           </p>
         </div>
       </div>
@@ -550,7 +568,7 @@ const webAppSchema =
         <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
           <h3 class="text-base font-semibold text-ink">Using shades of green color codes in CSS and design</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #90EE90</code> or <code class="font-mono text-xs text-ink">color: rgb(34, 139, 34)</code>. <strong>Shades of green color codes</strong> work together when you assign roles: a mint or sage background, a bright lime accent, and a forest green heading. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate green color codes, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker.
+            To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #90EE90</code> or <code class="font-mono text-xs text-ink">color: rgb(34, 139, 34)</code>. <strong>Shades of green color codes</strong> work together when you assign roles: a mint or sage background, a bright lime accent, and a forest green heading. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate green color codes, and the <a href="/color-library" class="text-link hover:underline">Color Library</a> hub lists related palettes. For custom shades, open the Color Picker.
           </p>
         </div>
       </div>
@@ -598,7 +616,7 @@ const webAppSchema =
         <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
           <h3 class="text-base font-semibold text-ink">Using all purple color codes in CSS and design</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            There is no single answer for the <strong>best purple color codes</strong>, because <strong>good purple color codes</strong> depend on contrast and mood. Use Light Purple for backgrounds, Deep Purple for headings, and Rebecca Purple or Medium Purple for actions. Pair a light purple with a deep purple heading and one vivid accent, then check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate purple color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker.
+            There is no single answer for the <strong>best purple color codes</strong>, because <strong>good purple color codes</strong> depend on contrast and mood. Use Light Purple for backgrounds, Deep Purple for headings, and Rebecca Purple or Medium Purple for actions. Pair a light purple with a deep purple heading and one vivid accent, then check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate purple color codes for any workflow, and the <a href="/color-library" class="text-link hover:underline">Color Library</a> hub lists related palettes. For custom shades, open the Color Picker.
           </p>
         </div>
       </div>
@@ -646,7 +664,7 @@ const webAppSchema =
         <div class="rounded-[10px] border border-hairline bg-canvas p-4 md:col-span-2">
           <h3 class="text-base font-semibold text-ink">Using all orange color codes in CSS and design</h3>
           <p class="mt-2 text-sm leading-6 text-body">
-            To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #FFB347</code> or <code class="font-mono text-xs text-ink">color: rgb(204, 85, 0)</code>. There is no single answer for the <strong>best orange color codes</strong>: use light or cute orange for backgrounds, burnt orange for headings, and bright or neon orange for accents. Pair one soft shade with one deep shade and a single vivid highlight, then check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate orange color codes for any workflow, and the <a href="/color-codes" class="text-link hover:underline">Color Codes</a> hub lists related palettes. For custom shades, open the Color Picker.
+            To apply a color in CSS, use <code class="font-mono text-xs text-ink">background-color: #FFB347</code> or <code class="font-mono text-xs text-ink">color: rgb(204, 85, 0)</code>. There is no single answer for the <strong>best orange color codes</strong>: use light or cute orange for backgrounds, burnt orange for headings, and bright or neon orange for accents. Pair one soft shade with one deep shade and a single vivid highlight, then check contrast on every surface. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters translate orange color codes for any workflow, and the <a href="/color-library" class="text-link hover:underline">Color Library</a> hub lists related palettes. For custom shades, open the Color Picker.
           </p>
         </div>
       </div>

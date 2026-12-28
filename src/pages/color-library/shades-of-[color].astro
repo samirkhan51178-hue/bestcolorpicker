@@ -1,0 +1,19 @@
+---
+import ColorCodeDetailPage from '../[slug].astro';
+import { COLOR_LIBRARY_PAGES, type ColorCodePage } from '../../data/colorCodes';
+
+export function getStaticPaths() {
+  return COLOR_LIBRARY_PAGES.map((page) => ({
+    params: { color: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: ColorCodePage;
+}
+
+const { page } = Astro.props;
+---
+
+<ColorCodeDetailPage page={page} />

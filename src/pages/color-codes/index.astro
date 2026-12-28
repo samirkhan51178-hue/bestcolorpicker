@@ -1,6 +1,10 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro';
-import { COLOR_CODE_PAGES, type ColorCode } from '../../data/colorCodes';
+import {
+  COLOR_CODES_HUB_PAGES,
+  getColorCodePageHref,
+  type ColorCode,
+} from '../../data/colorCodes';
 
 function pickSix(colors: ColorCode[]): string[] {
   if (colors.length <= 6) return colors.map((color) => color.hex);
@@ -12,16 +16,16 @@ function pickSix(colors: ColorCode[]): string[] {
 ---
 
 <ToolLayout
-  title="Color Codes: HEX, RGB & HSL Color Palettes"
-  description="Browse color codes for Minecraft, Roblox, and popular color families, with copy-ready HEX, RGB and HSL values for CSS, design and scripts."
+  title="Color Codes: Minecraft, Roblox & Pastel HEX, RGB & HSL"
+  description="Browse Minecraft, Roblox, and pastel color codes with copy-ready HEX, RGB and HSL values for CSS, design and scripts."
   h1="Color Codes"
   subtitle="Pick a collection and copy HEX, RGB and HSL in one click."
   centeredHero
   slug="color-codes"
-  ogImageAlt="Color codes: HEX, RGB and HSL palettes for Minecraft, Roblox and popular color families"
+  ogImageAlt="Color codes: HEX, RGB and HSL palettes for Minecraft, Roblox and pastel colors"
   intro={[
-    'Color codes give you ready-to-use names and exact values for the palettes people search for most. This hub collects every color codes collection on The Color Picker in one place, from game-specific sets like Minecraft color codes and Roblox color codes to popular hue families such as pink color codes, red color codes, yellow color codes, blue color codes, green color codes, purple color codes, orange color codes, and pastel color codes.',
-    'Each collection opens a dedicated page with clickable color tiles, a live preview panel, and copy-ready HEX, RGB, and HSL values. Use the hub to compare palettes, jump to the collection you need, and copy a color code in one click for CSS, design tools, game scripts, or digital art.',
+    'Color codes give you ready-to-use names and exact values for the palettes people search for most. This hub collects our game and theme color code collections: Minecraft color codes, Roblox color codes, and pastel color codes.',
+    'Each collection opens a dedicated page with clickable color tiles, a live preview panel, and copy-ready HEX, RGB, and HSL values. For hue-based collections such as pink, red, yellow, blue, green, purple, and orange shades, head to the Color Library.',
   ]}
   faqs={[
     {
@@ -42,7 +46,7 @@ function pickSix(colors: ColorCode[]): string[] {
     {
       question: 'Which color code collections are available here?',
       answer:
-        'This hub has 10 collections: Minecraft, Roblox, pink, red, yellow, blue, green, purple, orange, and pastel color codes. Each card opens a full palette page with clickable swatches and copy-ready values.',
+        'This hub has 3 collections: Minecraft, Roblox, and pastel color codes. For hue-based palettes such as pink, red, yellow, blue, green, purple, and orange, visit the Color Library.',
     },
     {
       question: 'What are Minecraft color codes used for?',
@@ -62,9 +66,9 @@ function pickSix(colors: ColorCode[]): string[] {
   ]}
 >
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {COLOR_CODE_PAGES.map((page) => (
+    {COLOR_CODES_HUB_PAGES.map((page) => (
       <a
-        href={`/${page.slug}-color-codes`}
+        href={getColorCodePageHref(page.slug)}
         class="hub-card group flex h-full flex-col rounded-[16px] border border-hairline bg-canvas-elevated p-4 sm:p-5"
       >
         <span class="flex h-[72px] w-full overflow-hidden rounded-[10px]" aria-hidden="true">
@@ -90,7 +94,7 @@ function pickSix(colors: ColorCode[]): string[] {
       How to use this color codes hub
     </h2>
     <p class="mt-3 text-sm leading-6 text-body sm:text-base sm:leading-7">
-      This <strong>color codes</strong> library is organized by the way people search for colors. Start with <a href="/minecraft-color-codes" class="text-link hover:underline">Minecraft color codes</a> for chat and server text, or <a href="/roblox-color-codes" class="text-link hover:underline">Roblox color codes</a> for BrickColor parts and Color3 scripts. For everyday design work, browse <a href="/pink-color-codes" class="text-link hover:underline">pink color codes</a>, <a href="/red-color-codes" class="text-link hover:underline">red color codes</a>, <a href="/yellow-color-codes" class="text-link hover:underline">yellow color codes</a>, <a href="/blue-color-codes" class="text-link hover:underline">blue color codes</a>, <a href="/green-color-codes" class="text-link hover:underline">green color codes</a>, <a href="/purple-color-codes" class="text-link hover:underline">purple color codes</a>, <a href="/orange-color-codes" class="text-link hover:underline">orange color codes</a>, and <a href="/pastel-color-codes" class="text-link hover:underline">pastel color codes</a> to find a shade that fits your project.
+      This <strong>color codes</strong> hub focuses on game and theme palettes. Start with <a href="/minecraft-color-codes" class="text-link hover:underline">Minecraft color codes</a> for chat and server text, or <a href="/roblox-color-codes" class="text-link hover:underline">Roblox color codes</a> for BrickColor parts and Color3 scripts. For soft, low-saturation colors, browse <a href="/pastel-color-codes" class="text-link hover:underline">pastel color codes</a>. For hue-based palettes from pink to orange, open the <a href="/color-library" class="text-link hover:underline">Color Library</a>.
     </p>
 
     <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -109,16 +113,16 @@ function pickSix(colors: ColorCode[]): string[] {
       </div>
 
       <div class="rounded-[10px] border border-hairline bg-canvas p-4">
-        <h3 class="text-base font-semibold text-ink">Warm palettes: pink, red, orange, and yellow</h3>
+        <h3 class="text-base font-semibold text-ink">Pastel color codes for soft palettes</h3>
         <p class="mt-2 text-sm leading-6 text-body">
-          Warm collections help you build inviting and energetic interfaces. <a href="/pink-color-codes" class="text-link hover:underline">Pink color codes</a> include light, baby, cute, and hot pinks; <a href="/red-color-codes" class="text-link hover:underline">red color codes</a> cover bright, dark, and deep reds; <a href="/orange-color-codes" class="text-link hover:underline">orange color codes</a> add burnt and neon tones; and <a href="/yellow-color-codes" class="text-link hover:underline">yellow color codes</a> provide light, butter, lemon, and neon shades for highlights. Open any collection to compare swatches and copy values.
+          The <a href="/pastel-color-codes" class="text-link hover:underline">pastel color codes</a> collection brings 31 soft pinks, mints, creams, blues, and rainbow pastels together for backgrounds, cards, and gentle branding. Compare swatches side by side and copy HEX, RGB, or HSL values in one click.
         </p>
       </div>
 
       <div class="rounded-[10px] border border-hairline bg-canvas p-4">
-        <h3 class="text-base font-semibold text-ink">Cool and soft palettes: blue, green, purple, and pastel</h3>
+        <h3 class="text-base font-semibold text-ink">Hue palettes in the Color Library</h3>
         <p class="mt-2 text-sm leading-6 text-body">
-          For calmer interfaces, explore <a href="/blue-color-codes" class="text-link hover:underline">blue color codes</a> from baby blue to navy, <a href="/green-color-codes" class="text-link hover:underline">green color codes</a> from mint to forest, and <a href="/purple-color-codes" class="text-link hover:underline">purple color codes</a> from light lavender to deep plum. The <a href="/pastel-color-codes" class="text-link hover:underline">pastel color codes</a> collection brings soft pinks, mints, creams, and rainbow pastels together for backgrounds, cards, and gentle branding.
+          For everyday design work, the <a href="/color-library" class="text-link hover:underline">Color Library</a> organizes <a href="/color-library/shades-of-pink" class="text-link hover:underline">pink color codes</a>, <a href="/color-library/shades-of-red" class="text-link hover:underline">red color codes</a>, <a href="/color-library/shades-of-yellow" class="text-link hover:underline">yellow color codes</a>, <a href="/color-library/shades-of-blue" class="text-link hover:underline">blue color codes</a>, <a href="/color-library/shades-of-green" class="text-link hover:underline">green color codes</a>, <a href="/color-library/shades-of-purple" class="text-link hover:underline">purple color codes</a>, and <a href="/color-library/shades-of-orange" class="text-link hover:underline">orange color codes</a> into dedicated pages. Open any hue collection to compare light, dark, muted, and vivid shades and copy values.
         </p>
       </div>
 

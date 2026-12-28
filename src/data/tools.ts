@@ -37,6 +37,13 @@ export const MAIN_TOOLS: ToolItem[] = [
     shortDescription: 'Browse named color code collections with HEX, RGB, and HSL values.',
     category: 'Main',
   },
+  {
+    slug: 'color-library',
+    href: '/color-library',
+    name: 'Color Library',
+    shortDescription: 'Browse shades of pink, red, yellow, blue, green, purple, and orange with HEX, RGB, and HSL values.',
+    category: 'Main',
+  },
 ];
 
 export const CONVERTER_TOOLS: ToolItem[] = [
