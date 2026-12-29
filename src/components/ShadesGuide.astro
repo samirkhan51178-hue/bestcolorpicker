@@ -1,0 +1,40 @@
+---
+import type { ShadesGuide } from '../data/colorCodes';
+
+interface Props {
+  guide: ShadesGuide;
+}
+
+const { guide } = Astro.props;
+const color = guide.color;
+const colorTitle = color.charAt(0).toUpperCase() + color.slice(1);
+const sections = [
+  { heading: `Guide to shades of ${color}`, paragraphs: guide.intro },
+  { heading: `Shades of ${color} names`, paragraphs: guide.names },
+  { heading: `Light shades of ${color}`, paragraphs: guide.light },
+  { heading: `Bright shades of ${color}`, paragraphs: guide.bright },
+  { heading: `Dark shades of ${color}`, paragraphs: guide.dark },
+  { heading: `${colorTitle} color codes in HEX, RGB and HSL`, paragraphs: guide.codes, showExample: true },
+  { heading: `Colors that go with ${color}`, paragraphs: guide.pairings },
+];
+---
+
+<section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+  <div class="space-y-6">
+    {sections.map((section) => (
+      <div class="rounded-[10px] border border-hairline bg-canvas p-4 sm:p-5">
+        <h2 class="text-lg font-semibold tracking-tight text-ink sm:text-xl">
+          {section.heading}
+        </h2>
+        {section.paragraphs.map((paragraph, index) => (
+          <>
+            <p class="mt-2 text-sm leading-6 text-body" set:html={paragraph} />
+            {section.showExample && index === 0 && (
+              <pre class="mt-3 overflow-x-auto rounded-[8px] border border-hairline bg-canvas-elevated p-3 font-mono text-xs leading-5 text-ink"><code>{`${guide.cssExample.selector} {\n  ${guide.cssExample.declaration}\n}`}</code></pre>
+            )}
+          </>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>

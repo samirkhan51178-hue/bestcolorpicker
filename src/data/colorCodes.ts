@@ -9,6 +9,21 @@ export interface ColorCode {
   code?: string;
 }
 
+export interface ShadesGuide {
+  color: string;
+  intro: string[];
+  names: string[];
+  light: string[];
+  bright: string[];
+  dark: string[];
+  codes: string[];
+  cssExample: {
+    selector: string;
+    declaration: string;
+  };
+  pairings: string[];
+}
+
 export interface ColorCodePage {
   slug: string;
   name: string;
@@ -21,6 +36,7 @@ export interface ColorCodePage {
   intro: string[];
   faqs: ColorCodeFAQ[];
   colors: ColorCode[];
+  guide?: ShadesGuide;
   showCode?: boolean;
   disclaimer?: string;
 }
@@ -284,6 +300,36 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       { name: 'Magenta', hex: '#FF00FF' },
       { name: 'Indian Red', hex: '#CD5C5C' },
     ],
+    guide: {
+      color: 'pink',
+      intro: [
+        'Pink sits between red and violet, and its range is unusually wide: a barely-there blush can anchor a calm interface, while a saturated hot pink can carry a call to action. This guide organizes the 18 pink shades on this page into light, bright, and dark groups, explains how the names fit together, and shows how to apply the HEX, RGB, and HSL values in your own work. Use the swatches above to preview and copy any code.',
+      ],
+      names: [
+        'The 18 shades fall into three loose groups rather than a strict system. Light pinks add white to the hue and read as blush, rose-tinted white, and soft lilac-pink. Bright pinks keep saturation high and move from warm coral-pink to cool violet-pink, which is why two swatches can feel very different even when both are labeled pink. Dark pinks lower lightness or mute the color with gray, producing dusty rose, berry, and muted earth-rose tones.',
+        'Because the collection mixes standard CSS names with adjacent warm and cool hues, compare swatches by hue and lightness instead of trusting the name alone. The tiles above pair every name with its exact code so you can match a shade to a design role quickly.',
+      ],
+      light: [
+        'Seven shades in this palette are light enough for large surfaces. Lavender Blush (<code class="font-mono text-xs text-ink">#FFF0F5</code>), at 97% lightness, is almost white with a pink hint, while Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>) sits at 94% and leans slightly warm. Pink (<code class="font-mono text-xs text-ink">#FFC0CB</code>) and Light Pink (<code class="font-mono text-xs text-ink">#FFB6C1</code>) are the familiar pastels, both around 86–88% lightness, and work well for cards, alert backgrounds, and hero panels. Thistle (<code class="font-mono text-xs text-ink">#D8BFD8</code>) and Plum (<code class="font-mono text-xs text-ink">#DDA0DD</code>) shift toward violet at 80% and 75% lightness, while Light Salmon (<code class="font-mono text-xs text-ink">#FFA07A</code>) brings a peach edge at 74%. Pair these pale tones with dark ink or deep plum text so labels stay legible.',
+      ],
+      bright: [
+        'The bright group is where pink becomes an accent color. Hot Pink (<code class="font-mono text-xs text-ink">#FF69B4</code>) mixes full saturation with 71% lightness, so it stays vivid without feeling neon, while Deep Pink (<code class="font-mono text-xs text-ink">#FF1493</code>) drops to 54% lightness and reads as an intense magenta-pink. Magenta (<code class="font-mono text-xs text-ink">#FF00FF</code>) is the purest and most electric option here at 50% lightness. For cooler, softer brights, Violet (<code class="font-mono text-xs text-ink">#EE82EE</code>) and Orchid (<code class="font-mono text-xs text-ink">#DA70D6</code>) lean toward violet at roughly 300° hue. Light Coral (<code class="font-mono text-xs text-ink">#F08080</code>) and Salmon (<code class="font-mono text-xs text-ink">#FA8072</code>) bring warmth and a coral note, making them useful for friendly highlights, badges, and illustration. Keep large text blocks off these saturated colors and use them for buttons, icons, links, and small accents.',
+      ],
+      dark: [
+        'Four shades cover the deeper end. Medium Violet Red (<code class="font-mono text-xs text-ink">#C71585</code>) is the darkest here at 43% lightness and 81% saturation, giving it a rich berry weight that works for headings, pressed states, and borders. Pale Violet Red (<code class="font-mono text-xs text-ink">#DB7093</code>) is a softer dusty rose at 65% lightness with reduced saturation. Indian Red (<code class="font-mono text-xs text-ink">#CD5C5C</code>) adds a warm brick-rose cast at 58% lightness, and Rosy Brown (<code class="font-mono text-xs text-ink">#BC8F8F</code>) is the most muted option at 65% lightness and 25% saturation. Use these for text, outlines, and grounding elements against the pale pinks above.',
+      ],
+      codes: [
+        'Every tile shows the same color in three formats, so you can choose the one that fits your workflow. Pink, the base swatch in this collection, is <code class="font-mono text-xs text-ink">#FFC0CB</code> in HEX, <code class="font-mono text-xs text-ink">rgb(255, 192, 203)</code> in RGB, and <code class="font-mono text-xs text-ink">hsl(350, 100%, 88%)</code> in HSL. One CSS rule is enough to apply it:',
+        'Use HEX for compact stylesheets, design tokens, and SVG fills; RGB when you need separate channels or an alpha value; and HSL when you want to build hover and active states by lowering lightness while keeping hue and saturation steady. The copy buttons in the panel above work for all three formats. Our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters handle values that are not listed on this page.',
+      ],
+      cssExample: {
+        selector: '.pink-card',
+        declaration: 'background-color: #FFC0CB;',
+      },
+      pairings: [
+        'Because pink already carries warmth, it pairs best with colors that either calm it down or echo its hue. Crisp white, cream, warm gray, and navy keep bright pinks from overwhelming a layout, while charcoal gives pastel pinks stronger contrast for text and buttons. For soft palettes, combine pale pinks with lavender or soft purple from the same cool side of the palette, or add sage and mint for a gentle complementary balance. Vivid pinks stand out against deep teal or forest green, and a single metallic gold or rose-gold accent can make the brighter shades feel more polished. Explore neighboring collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a> or open any shade in the Color Picker to test pairings.',
+      ],
+    },
   },
   {
     slug: 'red',
@@ -364,6 +410,36 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       { name: 'Saddle Brown', hex: '#8B4513' },
       { name: 'Sienna', hex: '#A0522D' },
     ],
+    guide: {
+      color: 'red',
+      intro: [
+        'Red carries more visual weight than almost any other hue, which makes it powerful for alerts, calls to action, and brand accents—and easy to overdo. This guide organizes the 18 red and red-adjacent shades on this page into light, bright, and dark groups, explains the naming patterns, and shows how to use the HEX, RGB, and HSL values in CSS and design tools. Preview any swatch above to copy its code in one click.',
+      ],
+      names: [
+        'The 18 names mix pure reds, warm orange-leaning reds, cool crimson, and earthy red-browns. Rather than one linear scale, think of the collection as three overlapping families: soft coral and salmon tones lightened toward pink, saturated signal reds near full chroma, and deeper brick, maroon, and wood tones. Some names describe temperature—crimson reads cooler because it carries a small blue channel, while coral and tomato sit close to orange. Earthy names such as sienna and saddle brown extend red into terracotta territory.',
+        'Because the tiles above pair each name with its exact HEX, RGB, and HSL values, compare hue and lightness side by side instead of relying on the label alone.',
+      ],
+      light: [
+        'Six shades sit at the lighter, softer end. Misty Rose (<code class="font-mono text-xs text-ink">#FFE4E1</code>) is the palest at 94% lightness, a warm blush-white that works as a tinted background or error surface. Light Salmon (<code class="font-mono text-xs text-ink">#FFA07A</code>), Light Coral (<code class="font-mono text-xs text-ink">#F08080</code>), and Salmon (<code class="font-mono text-xs text-ink">#FA8072</code>) are all around 71–74% lightness with high saturation, giving them a fresh coral character that suits illustrations, tags, and hover states. Dark Salmon (<code class="font-mono text-xs text-ink">#E9967A</code>) is slightly muted at 70% lightness and 72% saturation, while Rosy Brown (<code class="font-mono text-xs text-ink">#BC8F8F</code>) is the quietest of the group at 65% lightness and just 25% saturation. Pair these with charcoal or deep maroon text for readable contrast.',
+      ],
+      bright: [
+        'Five shades deliver the strongest signal. Red (<code class="font-mono text-xs text-ink">#FF0000</code>) is fully saturated at 50% lightness, the reference point for pure red, and Orange Red (<code class="font-mono text-xs text-ink">#FF4500</code>) matches its lightness while shifting the hue toward orange for urgent alerts and notification badges. Tomato (<code class="font-mono text-xs text-ink">#FF6347</code>) and Coral (<code class="font-mono text-xs text-ink">#FF7F50</code>) keep full saturation but raise lightness to 64% and 66%, making them warmer and more approachable for buttons, highlights, and playful branding. Crimson (<code class="font-mono text-xs text-ink">#DC143C</code>) sits at 47% lightness with a cooler 348° hue and slightly lower saturation, which gives it a more formal, editorial feel. Because all five are intense, use them in small areas and check contrast against the surrounding surface.',
+      ],
+      dark: [
+        'Seven shades provide depth and weight. Maroon (<code class="font-mono text-xs text-ink">#800000</code>) is the darkest at 25% lightness, closely followed by Dark Red (<code class="font-mono text-xs text-ink">#8B0000</code>) at 27%; both hold full saturation and pass contrast checks with white text, making them reliable for buttons, banners, and error text on light backgrounds. Saddle Brown (<code class="font-mono text-xs text-ink">#8B4513</code>) at 31% lightness and Sienna (<code class="font-mono text-xs text-ink">#A0522D</code>) at 40% shift toward wood and terracotta, while Brown (<code class="font-mono text-xs text-ink">#A52A2A</code>) and Fire Brick (<code class="font-mono text-xs text-ink">#B22222</code>) keep a warmer red core at 41–42% lightness. Indian Red (<code class="font-mono text-xs text-ink">#CD5C5C</code>) is the lightest of this group at 58% lightness with muted 53% saturation, bridging toward dusty rose. In dark mode, switch to lighter shades for text and reserve these deep tones for surfaces and borders.',
+      ],
+      codes: [
+        'Each swatch above shows the same red in HEX, RGB, and HSL so you can move between formats without recalculating. Red, the base swatch, is <code class="font-mono text-xs text-ink">#FF0000</code> in HEX, <code class="font-mono text-xs text-ink">rgb(255, 0, 0)</code> in RGB, and <code class="font-mono text-xs text-ink">hsl(0, 100%, 50%)</code> in HSL. One CSS rule is enough to use it:',
+        'HEX is the compact choice for stylesheets, CSS variables, Tailwind theme tokens, and SVG fills. RGB suits canvas drawing, shaders, and translucent overlays. HSL is especially useful for interactive states: lowering lightness while keeping hue and saturation steady produces a darker hover or pressed color from any base red. Select a tile to copy the exact string, or use our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters for values outside this list.',
+      ],
+      cssExample: {
+        selector: '.red-button',
+        declaration: 'background-color: #FF0000;',
+      },
+      pairings: [
+        'Red works best when balanced with calm neutrals or deliberate contrast. Crisp white, off-white, warm cream, charcoal, and navy let bright reds stand out without overwhelming a layout, while deep reds pair naturally with gold, sand, and warm brown. For a classic grounded palette, combine deep reds with navy and brass, or pair true red with charcoal and a single warm neutral. If you want complementary contrast, add sage, mint, or deep teal and let red stay the dominant accent. In interface work, reserve vivid reds for primary actions, errors, and status indicators, and let neutral surfaces carry the rest of the page. Browse the <a href="/color-library" class="text-link hover:underline">Color Library</a> for related palettes or open a shade in the Color Picker to test combinations.',
+      ],
+    },
   },
   {
     slug: 'yellow',
