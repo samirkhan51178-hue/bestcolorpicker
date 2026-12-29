@@ -444,62 +444,58 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
   {
     slug: 'yellow',
     name: 'Yellow Color Codes',
+    h1: 'Shades of Yellow',
     label: 'SUNNY YELLOWS',
     badge: 'CSS + popular names',
-    title: 'Yellow Color Codes: HEX, RGB, Lemon & Neon Shades',
+    title: 'Shades of Yellow: HEX, RGB & HSL Color Values',
     description:
-      'Browse yellow color codes with HEX and RGB values, from light yellow and butter yellow to bright, neon, lemon and dark yellow shades. Copy any shade in one click.',
+      'Compare 26 shades of yellow with their names and HEX, RGB, and HSL values, from Light Yellow and Lemon Yellow to Gold, Dark Yellow, and Olive. Copy any code in one click.',
     subtitle:
-      'Shades of yellow color codes with HEX, RGB and HSL values, from light and butter yellow to neon, lemon and dark yellow.',
+      'Explore 26 different shades of yellow with names and color codes in HEX, RGB and HSL, from light yellow and lemon to gold and dark yellow.',
     intro: [
-      'This yellow color codes list brings together 26 yellow shades with their exact HEX, RGB, and HSL values. From light yellow and butter yellow to bright yellow, neon yellow, lemon yellow, and dark yellow, the palette covers pastel creams, sunny accents, and bold highlights for websites, branding, UI, and digital art. Use the swatches above to compare different yellow color codes side by side and find the best yellow for your project.',
-      'Click any tile to preview the color and view its yellow color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any yellow in the Color Picker to fine-tune it and generate matching shades, tints, and tones.',
+      'This collection brings together 26 yellow shades with their exact HEX, RGB, and HSL values, grouped into light, bright, and dark sets for easy comparison.',
+      'Use the swatches above to preview any shade and copy its code in one click, or open it in the Color Picker to fine-tune it.',
     ],
     faqs: [
       {
-        question: 'What are the yellow color codes?',
+        question: 'What are the different shades of yellow?',
         answer:
-          'This page collects 26 yellow and yellow-adjacent color codes with HEX, RGB, and HSL values, including Yellow (#FFFF00), Bright Yellow (#FFEA00), Light Yellow (#FFFFE0), and Gold (#FFD700). Click any swatch above to preview a shade and copy its yellow color code.',
+          'Yellow shades range from pale creams like Light Yellow (#FFFFE0) to vivid brights like Neon Yellow (#E6FF00) and deeper tones such as Dark Goldenrod (#B8860B). This page groups 26 named shades into light, bright, and dark sets so you can compare them side by side.',
+      },
+      {
+        question: 'What are some names for shades of yellow?',
+        answer:
+          'Names on this page include Yellow, Bright Yellow, Neon Yellow, Lemon Yellow, Light Yellow, Butter Yellow, Gold, Dark Yellow, and Olive. There are 26 named shades in total, each paired with its HEX, RGB, and HSL values.',
+      },
+      {
+        question: 'How many shades of yellow are there?',
+        answer:
+          'There is no fixed number of shades of yellow, because screens can display millions of subtle variations. This page shows 26 named yellow and yellow-adjacent shades, grouped into 13 light, 7 bright, and 6 dark colors.',
       },
       {
         question: 'What is the HEX code for pure yellow?',
         answer:
-          'Pure yellow is #FFFF00, the shade listed as Yellow in the first swatch on this page. Lighter alternatives in the palette include Light Yellow #FFFFE0 and Lemon Yellow #FFF44F.',
+          'Pure yellow is #FFFF00, which converts to rgb(255, 255, 0) and hsl(60, 100%, 50%). It is listed as Yellow on this page and sits in the bright group.',
       },
       {
-        question: 'What is the RGB value of yellow?',
+        question: 'What is the HEX code for light yellow?',
         answer:
-          'The RGB value of Yellow (#FFFF00) is rgb(255, 255, 0). Choose any tile above to display that shade\'s RGB and HSL values.',
+          'Light Yellow is #FFFFE0, which converts to rgb(255, 255, 224) and hsl(60, 100%, 94%). Related pale shades on this page include Lemon Chiffon (#FFFACD), Cornsilk (#FFF8DC), and Papaya Whip (#FFEFD5).',
       },
       {
-        question: 'What color is #FFFF00?',
+        question: 'What is the HEX code for dark yellow?',
         answer:
-          'The code #FFFF00 renders pure, fully saturated yellow, which is also the standard CSS color named Yellow. It is the first swatch above and serves as the reference point for the lighter and darker shades in the palette.',
+          'Dark Yellow is #D4A017, which converts to rgb(212, 160, 23) and hsl(43, 80%, 46%). Related deeper options on this page include Dark Goldenrod (#B8860B), Goldenrod (#DAA520), and Olive (#808000).',
       },
       {
-        question: 'What are the different shades of yellow?',
+        question: 'What is the difference between yellow and gold?',
         answer:
-          'This page lists 26 named yellow and yellow-adjacent shades, from pale Light Yellow (#FFFFE0) and Butter Yellow (#FFF1A8) to bright Neon Yellow (#E6FF00), Gold (#FFD700), and Olive (#808000). The palette also includes Lemon Yellow, Aesthetic Yellow, Lemon Chiffon, Goldenrod, Dark Goldenrod, Cornsilk, Khaki, and more, each with HEX, RGB, and HSL values.',
+          'Yellow (#FFFF00) is a pure, fully saturated hue, while Gold (#FFD700) is a warmer, slightly orange-leaning yellow with a richer, metallic feel in design. Both sit at 50% HSL lightness, but Gold has a lower hue angle of 51° compared with 60° for Yellow.',
       },
       {
-        question: 'What is the color code for light yellow?',
+        question: 'What colors go well with yellow?',
         answer:
-          'Light Yellow is #FFFFE0, which converts to rgb(255, 255, 224). Related soft, creamy shades on this page include Lemon Chiffon (#FFFACD), Cornsilk (#FFF8DC), and Papaya Whip (#FFEFD5).',
-      },
-      {
-        question: 'What is the color code for gold?',
-        answer:
-          'Gold is #FFD700, which converts to rgb(255, 215, 0). Related golden tones on this page include Goldenrod #DAA520, Dark Goldenrod #B8860B, and Dark Yellow #D4A017.',
-      },
-      {
-        question: 'How do I use a yellow color code in CSS?',
-        answer:
-          'In CSS, you can apply any yellow shade with a declaration like background-color: #FFFF00; or border-color: rgb(255, 215, 0);. The keyword yellow maps to #FFFF00, and every swatch above has a copy button for its HEX or RGB string.',
-      },
-      {
-        question: 'Are these yellow color codes free to use?',
-        answer:
-          'Yes, feel free to use the yellow values on this page in your own projects at no charge. There is no official affiliation or endorsement behind this independent reference.',
+          'Yellow pairs well with charcoal, navy, and deep brown for strong contrast, and with cream or white when you use dark text nearby. Sage green, teal, and soft grey also balance bright yellows, while purple or lavender adds a bold complementary accent.',
       },
     ],
     colors: [
@@ -530,6 +526,39 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       { name: 'Yellow Green', hex: '#9ACD32' },
       { name: 'Green Yellow', hex: '#ADFF2F' },
     ],
+    guide: {
+      color: 'yellow',
+      intro: [
+        'Yellow is the most luminous hue on the color wheel, and small changes in lightness or saturation move it from soft cream to sharp lemon to earthy olive. This guide organizes the 26 yellow shades on this page into light, bright, and dark groups, explains how their names relate, and shows how to use the HEX, RGB, and HSL values in your work. Preview any swatch above to inspect a shade and copy its code in one click.',
+      ],
+      names: [
+        'Yellow is unusual because many named yellows are tints or shades of the same narrow band of hues, yet they can look very different. The 26 names here fall into three practical families: pale tints mixed toward white, such as cream, chiffon, and almond tones; vivid yellows near full saturation, including the pure, bright, neon, and lemon end of the palette; and deeper or greyer tones where lightness drops or neutral gray mutes the color.',
+        'The collection also mixes standard CSS names with common design names and nearby yellow-greens, so some swatches lean warm and golden while others pull toward green. Each tile pairs the name with its exact values, making it easier to compare by hue, saturation, and lightness rather than by label alone.',
+      ],
+      light: [
+        'Thirteen shades make up the light group, and all of them work as backgrounds, fills, or soft highlights rather than body text. Light Yellow (<code class="font-mono text-xs text-ink">#FFFFE0</code>) and Cornsilk (<code class="font-mono text-xs text-ink">#FFF8DC</code>) sit at 93–94% lightness and read almost as warm white, while Papaya Whip (<code class="font-mono text-xs text-ink">#FFEFD5</code>), Lemon Chiffon (<code class="font-mono text-xs text-ink">#FFFACD</code>), and Blanched Almond (<code class="font-mono text-xs text-ink">#FFEBCD</code>) add subtle orange or lemon casts around 90–92% lightness.',
+        'Bisque (<code class="font-mono text-xs text-ink">#FFE4C4</code>), Moccasin (<code class="font-mono text-xs text-ink">#FFE4B5</code>), and Navajo White (<code class="font-mono text-xs text-ink">#FFDEAD</code>) bring a slightly peachier warmth at 84–88%, and Butter Yellow (<code class="font-mono text-xs text-ink">#FFF1A8</code>) keeps full saturation at 83%. Wheat (<code class="font-mono text-xs text-ink">#F5DEB3</code>) and Aesthetic Yellow (<code class="font-mono text-xs text-ink">#F6E7A1</code>) are a little more muted, making them calm choices for panels and packaging, while Pale Goldenrod (<code class="font-mono text-xs text-ink">#EEE8AA</code>) at 67% saturation and Khaki (<code class="font-mono text-xs text-ink">#F0E68C</code>) at 75% lightness round out the cream and khaki end. Use dark brown, charcoal, or near-black text on every one of these pale shades; light text disappears against them.',
+      ],
+      bright: [
+        'Seven shades carry the saturated, high-energy end of the palette. Yellow (<code class="font-mono text-xs text-ink">#FFFF00</code>), Bright Yellow (<code class="font-mono text-xs text-ink">#FFEA00</code>), Neon Yellow (<code class="font-mono text-xs text-ink">#E6FF00</code>), and Gold (<code class="font-mono text-xs text-ink">#FFD700</code>) all sit at 50% lightness with full saturation, but their hue angles spread from warm gold at 51° through pure yellow at 60° to a cooler, slightly green neon at 66°.',
+        'Lemon Yellow (<code class="font-mono text-xs text-ink">#FFF44F</code>) keeps full saturation while raising lightness to 65%, giving it a softer, sunnier feel. Green Yellow (<code class="font-mono text-xs text-ink">#ADFF2F</code>) and Yellow Green (<code class="font-mono text-xs text-ink">#9ACD32</code>) push the hue toward green at 84° and 80°, with Yellow Green reducing saturation to 61% for a more natural chartreuse. These shades are best for buttons, badges, icons, and small accents; because they are so bright, pair them with dark text and test contrast before using them on large text blocks.',
+      ],
+      dark: [
+        'Six shades add depth, warmth, and a more earthy character. Goldenrod (<code class="font-mono text-xs text-ink">#DAA520</code>), Dark Yellow (<code class="font-mono text-xs text-ink">#D4A017</code>), and Dark Goldenrod (<code class="font-mono text-xs text-ink">#B8860B</code>) share a hue near 43° but step down in lightness from 49% to 46% and 38%, moving from bright mustard to a deep ochre.',
+        'Dark Khaki (<code class="font-mono text-xs text-ink">#BDB76B</code>) lowers saturation to 38% at 58% lightness, making it the quietest option for borders and muted panels, while Tan (<code class="font-mono text-xs text-ink">#D2B48C</code>) shifts warmer and lighter at 69% lightness with 44% saturation for a soft sand tone. Olive (<code class="font-mono text-xs text-ink">#808000</code>) is the darkest shade on the page at 25% lightness, and its full saturation keeps it from looking grey. Use these deeper yellows for headings, outlined buttons, charts, and grounding accents against paler tones.',
+      ],
+      codes: [
+        'Each swatch gives the same color in HEX, RGB, and HSL so you can copy the format that fits your project. Yellow, the base swatch in this collection, is <code class="font-mono text-xs text-ink">#FFFF00</code> in HEX, <code class="font-mono text-xs text-ink">rgb(255, 255, 0)</code> in RGB, and <code class="font-mono text-xs text-ink">hsl(60, 100%, 50%)</code> in HSL. One CSS rule is enough to apply it:',
+        'HEX is compact for stylesheets, CSS variables, design tokens, and SVG fills. RGB is useful when you need separate channels or transparency, and HSL makes it easy to create hover and pressed states by lowering lightness while keeping hue and saturation steady. Yellow needs extra care with text contrast: yellow text is hard to read on white, and even saturated bright yellows should carry dark text rather than white on top of them. Use dark brown, charcoal, or near-black labels on light and bright yellows, and reserve yellow text for dark backgrounds where it stands out. The copy buttons in the panel above work for all three formats, and our <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters handle any value you need to translate.',
+      ],
+      cssExample: {
+        selector: '.yellow-highlight',
+        declaration: 'background-color: #FFFF00;',
+      },
+      pairings: [
+        'Because yellow reflects so much light, it works best beside colors that either anchor it or echo its warmth. Charcoal, navy, and deep brown give bright yellows strong contrast without competing for attention, while cream and soft grey keep pale yellows feeling calm. In softer palettes, pair butter or cream tones with sage green, olive, or a warm neutral for a natural, grounded look. Teal and blue-green provide a clean complementary contrast, and lavender or soft purple adds a bolder accent that balances yellow\'s energy. For branding, let one yellow carry the accent role and keep the rest of the palette neutral so the color stays effective. Explore neighboring collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a> or open any shade in the Color Picker to test pairings.',
+      ],
+    },
   },
   {
     slug: 'blue',
