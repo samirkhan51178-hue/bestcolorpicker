@@ -1,12 +1,22 @@
 ---
-import { clamp, formatColorCodes, type RGB } from '../lib/color';
+import { clamp, formatColorCodes, rgbToHsv, type RGB } from '../lib/color';
 import { getContrastTextColor } from '../lib/swatchStrip';
 
+type OutputFormat = 'hex' | 'hsl' | 'hsv' | 'cmyk';
+
 interface Props {
+  to?: OutputFormat;
   initialChannels?: number[];
 }
 
-const { initialChannels = [255, 87, 51] } = Astro.props;
+const { to = 'hex', initialChannels = [255, 87, 51] } = Astro.props;
+
+const outputLabels: Record<OutputFormat, string> = {
+  hex: 'HEX',
+  hsl: 'HSL',
+  hsv: 'HSV',
+  cmyk: 'CMYK',
+};
 
 const initialRgb: RGB = {
   r: clamp(Math.round(initialChannels[0] ?? 255), 0, 255),
@@ -15,7 +25,26 @@ const initialRgb: RGB = {
 };
 
 const formats = formatColorCodes(initialRgb.r, initialRgb.g, initialRgb.b);
+const initialHsv = rgbToHsv(initialRgb.r, initialRgb.g, initialRgb.b);
 const previewTextColor = getContrastTextColor(initialRgb);
+
+const outputLabel = outputLabels[to];
+const copyOutputLabel = `Copy ${outputLabel}`;
+const copyOutputAriaLabel = `Copy ${outputLabel} code`;
+const initialOutputValue =
+  to === 'hex'
+    ? formats.hex
+    : to === 'hsl'
+      ? formats.hsl
+      : to === 'cmyk'
+        ? formats.cmyk
+        : `hsv(${initialHsv.h}, ${initialHsv.s}%, ${initialHsv.v}%)`;
+const outputValueClass =
+  to === 'hex'
+    ? 'mt-1 font-mono text-3xl font-bold tracking-tight sm:text-4xl'
+    : to === 'cmyk'
+      ? 'mt-1 break-words font-mono text-base font-bold tracking-tight sm:text-2xl md:text-lg lg:text-2xl'
+      : 'mt-1 break-words font-mono text-xl font-bold tracking-tight sm:text-2xl';
 
 const channels = [
   { key: 'r' as const, label: 'Red' },
@@ -34,15 +63,20 @@ const channelRows = channels.map((channel) => {
 });
 ---
 
-<div class="rgb-hex-converter" data-rgb-hex data-initial-rgb={`${initialRgb.r},${initialRgb.g},${initialRgb.b}`}>
+<div
+  class="rgb-converter"
+  data-rgb-converter
+  data-output-format={to}
+  data-initial-rgb={`${initialRgb.r},${initialRgb.g},${initialRgb.b}`}
+>
   <div class="rounded-[12px] border border-hairline bg-canvas-elevated shadow-whisper">
     <div class="grid grid-cols-1 items-stretch gap-6 p-4 sm:p-5 md:grid-cols-2 md:gap-8 md:p-6">
       <div class="flex h-full min-w-0 flex-col justify-between gap-6">
         <div>
-          <label for="rh-paste" class="block text-sm font-semibold text-ink/90">Enter RGB value</label>
+          <label for="rc-paste" class="block text-sm font-semibold text-ink/90">Enter RGB value</label>
           <div class="mt-2 flex items-stretch gap-2">
             <input
-              id="rh-paste"
+              id="rc-paste"
               type="text"
               value={formats.rgb}
               placeholder="rgb(160, 205, 130)"
@@ -52,7 +86,7 @@ const channelRows = channels.map((channel) => {
               class="min-w-0 flex-1 rounded-[6px] border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink placeholder:text-faint focus:border-link focus:outline-none"
             />
             <button
-              id="rh-copy-rgb"
+              id="rc-copy-rgb"
               type="button"
               aria-label="Copy RGB"
               class="flex w-[76px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas px-2 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
@@ -60,28 +94,28 @@ const channelRows = channels.map((channel) => {
               Copy
             </button>
           </div>
-          <p id="rh-error" class="mt-2 hidden text-xs font-medium text-error" role="alert"></p>
+          <p id="rc-error" class="mt-2 hidden text-xs font-medium text-error" role="alert"></p>
         </div>
 
         <div class="flex flex-col gap-2">
           {channelRows.map((row) => (
             <div class="grid grid-cols-[44px_minmax(0,1fr)_56px] items-center gap-3">
-              <label for={`rh-number-${row.key}`} class="text-sm font-medium text-body">{row.label}</label>
+              <label for={`rc-number-${row.key}`} class="text-sm font-medium text-body">{row.label}</label>
               <input
-                id={`rh-slider-${row.key}`}
-                data-rh-slider={row.key}
+                id={`rc-slider-${row.key}`}
+                data-rc-slider={row.key}
                 type="range"
                 min="0"
                 max="255"
                 step="1"
                 value={row.value}
                 aria-label={`${row.label} channel slider, 0 to 255`}
-                class="rgb-hex-slider w-full min-w-0"
+                class="rgb-converter-slider w-full min-w-0"
                 style={`--rgb-track: ${row.gradient};`}
               />
               <input
-                id={`rh-number-${row.key}`}
-                data-rh-number={row.key}
+                id={`rc-number-${row.key}`}
+                data-rc-number={row.key}
                 type="number"
                 inputmode="numeric"
                 min="0"
@@ -89,7 +123,7 @@ const channelRows = channels.map((channel) => {
                 step="1"
                 value={row.value}
                 aria-label={`${row.label} channel value, 0 to 255`}
-                class="rgb-hex-number w-[56px] min-w-0 rounded-[6px] border border-hairline bg-canvas px-1 py-2 text-center font-mono text-sm text-ink focus:border-link focus:outline-none"
+                class="rgb-converter-number w-[56px] min-w-0 rounded-[6px] border border-hairline bg-canvas px-1 py-2 text-center font-mono text-sm text-ink focus:border-link focus:outline-none"
               />
             </div>
           ))}
@@ -98,21 +132,21 @@ const channelRows = channels.map((channel) => {
 
       <div class="flex h-full min-w-0 flex-col gap-3">
         <div
-          id="rh-preview"
+          id="rc-preview"
           class="flex min-h-[160px] flex-1 flex-col justify-end rounded-[10px] border border-hairline p-4 transition-[background-color] sm:p-5"
           style={`background-color: ${formats.rgb}; color: ${previewTextColor};`}
         >
-          <p class="text-xs font-medium">HEX</p>
-          <p id="rh-hex" class="mt-1 font-mono text-3xl font-bold tracking-tight sm:text-4xl">{formats.hex}</p>
+          <p class="text-xs font-medium">{outputLabel}</p>
+          <p id="rc-output" class={outputValueClass}>{initialOutputValue}</p>
         </div>
 
         <button
-          id="rh-copy-hex"
+          id="rc-copy-output"
           type="button"
-          aria-label="Copy HEX code"
+          aria-label={copyOutputAriaLabel}
           class="w-full cursor-pointer rounded-[6px] bg-primary px-3 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
         >
-          Copy HEX
+          {copyOutputLabel}
         </button>
       </div>
     </div>
@@ -120,29 +154,41 @@ const channelRows = channels.map((channel) => {
 </div>
 
 <script>
-  import { clamp, formatColorCodes, type RGB } from '../lib/color';
+  import { clamp, formatColorCodes, rgbToHsv, type RGB } from '../lib/color';
   import { getContrastTextColor } from '../lib/swatchStrip';
 
-  const root = document.querySelector<HTMLElement>('[data-rgb-hex]');
+  type OutputFormat = 'hex' | 'hsl' | 'hsv' | 'cmyk';
+
+  const root = document.querySelector<HTMLElement>('[data-rgb-converter]');
 
   if (root) {
-    const pasteInput = root.querySelector<HTMLInputElement>('#rh-paste');
-    const errorEl = root.querySelector<HTMLParagraphElement>('#rh-error');
-    const preview = root.querySelector<HTMLDivElement>('#rh-preview');
-    const hexEl = root.querySelector<HTMLElement>('#rh-hex');
-    const hexCopyButton = root.querySelector<HTMLButtonElement>('#rh-copy-hex');
-    const rgbCopyButton = root.querySelector<HTMLButtonElement>('#rh-copy-rgb');
+    const outputFormat = (root.dataset.outputFormat ?? 'hex') as OutputFormat;
+    const outputLabels: Record<OutputFormat, string> = {
+      hex: 'HEX',
+      hsl: 'HSL',
+      hsv: 'HSV',
+      cmyk: 'CMYK',
+    };
+    const outputLabel = outputLabels[outputFormat] ?? 'HEX';
+    const copyOutputLabel = `Copy ${outputLabel}`;
+
+    const pasteInput = root.querySelector<HTMLInputElement>('#rc-paste');
+    const errorEl = root.querySelector<HTMLParagraphElement>('#rc-error');
+    const preview = root.querySelector<HTMLDivElement>('#rc-preview');
+    const outputEl = root.querySelector<HTMLElement>('#rc-output');
+    const outputCopyButton = root.querySelector<HTMLButtonElement>('#rc-copy-output');
+    const rgbCopyButton = root.querySelector<HTMLButtonElement>('#rc-copy-rgb');
 
     const slidersByChannel = new Map<string, HTMLInputElement>();
     const numberInputsByChannel = new Map<string, HTMLInputElement>();
 
-    root.querySelectorAll<HTMLInputElement>('[data-rh-slider]').forEach((slider) => {
-      const key = slider.dataset.rhSlider;
+    root.querySelectorAll<HTMLInputElement>('[data-rc-slider]').forEach((slider) => {
+      const key = slider.dataset.rcSlider;
       if (key) slidersByChannel.set(key, slider);
     });
 
-    root.querySelectorAll<HTMLInputElement>('[data-rh-number]').forEach((input) => {
-      const key = input.dataset.rhNumber;
+    root.querySelectorAll<HTMLInputElement>('[data-rc-number]').forEach((input) => {
+      const key = input.dataset.rcNumber;
       if (key) numberInputsByChannel.set(key, input);
     });
 
@@ -154,10 +200,28 @@ const channelRows = channels.map((channel) => {
     };
 
     const pasteErrorMessage = 'Enter RGB like rgb(160, 205, 130).';
-    const copyTimers: Record<'hex' | 'rgb', number | undefined> = { hex: undefined, rgb: undefined };
+    const copyTimers: Record<'output' | 'rgb', number | undefined> = { output: undefined, rgb: undefined };
 
     function clampChannel(value: number): number {
       return clamp(Math.round(value), 0, 255);
+    }
+
+    function formatOutput(rgb: RGB): string {
+      const formats = formatColorCodes(rgb.r, rgb.g, rgb.b);
+      switch (outputFormat) {
+        case 'hex':
+          return formats.hex;
+        case 'hsl':
+          return formats.hsl;
+        case 'cmyk':
+          return formats.cmyk;
+        case 'hsv': {
+          const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+          return `hsv(${hsv.h}, ${hsv.s}%, ${hsv.v}%)`;
+        }
+        default:
+          return formats.hex;
+      }
     }
 
     function parsePasteRgb(value: string): RGB | null {
@@ -208,7 +272,7 @@ const channelRows = channels.map((channel) => {
         preview.style.backgroundColor = formats.rgb;
         preview.style.color = getContrastTextColor(rgb);
       }
-      if (hexEl) hexEl.textContent = formats.hex;
+      if (outputEl) outputEl.textContent = formatOutput(rgb);
       if (options.updatePaste && pasteInput) pasteInput.value = formats.rgb;
 
       (['r', 'g', 'b'] as const).forEach((key) => {
@@ -292,7 +356,7 @@ const channelRows = channels.map((channel) => {
       button: HTMLButtonElement,
       value: string,
       originalLabel: string,
-      key: 'hex' | 'rgb'
+      key: 'output' | 'rgb'
     ) {
       try {
         await navigator.clipboard.writeText(value);
@@ -307,9 +371,8 @@ const channelRows = channels.map((channel) => {
       }, 1500);
     }
 
-    hexCopyButton?.addEventListener('click', () => {
-      const formats = formatColorCodes(currentRgb.r, currentRgb.g, currentRgb.b);
-      void copyValue(hexCopyButton, formats.hex, 'Copy HEX', 'hex');
+    outputCopyButton?.addEventListener('click', () => {
+      void copyValue(outputCopyButton, formatOutput(currentRgb), copyOutputLabel, 'output');
     });
 
     rgbCopyButton?.addEventListener('click', () => {
@@ -322,7 +385,7 @@ const channelRows = channels.map((channel) => {
 </script>
 
 <style>
-  .rgb-hex-slider {
+  .rgb-converter-slider {
     -webkit-appearance: none;
     appearance: none;
     height: 40px;
@@ -333,7 +396,7 @@ const channelRows = channels.map((channel) => {
     touch-action: none;
   }
 
-  .rgb-hex-slider::-webkit-slider-runnable-track {
+  .rgb-converter-slider::-webkit-slider-runnable-track {
     height: 12px;
     border-radius: 9999px;
     background: var(--rgb-track);
@@ -341,7 +404,7 @@ const channelRows = channels.map((channel) => {
     box-sizing: border-box;
   }
 
-  .rgb-hex-slider::-webkit-slider-thumb {
+  .rgb-converter-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
     width: 22px;
@@ -354,7 +417,7 @@ const channelRows = channels.map((channel) => {
     box-sizing: border-box;
   }
 
-  .rgb-hex-slider::-moz-range-track {
+  .rgb-converter-slider::-moz-range-track {
     height: 12px;
     border-radius: 9999px;
     background: var(--rgb-track);
@@ -362,7 +425,7 @@ const channelRows = channels.map((channel) => {
     box-sizing: border-box;
   }
 
-  .rgb-hex-slider::-moz-range-thumb {
+  .rgb-converter-slider::-moz-range-thumb {
     width: 22px;
     height: 22px;
     border-radius: 9999px;
@@ -372,19 +435,19 @@ const channelRows = channels.map((channel) => {
     box-sizing: border-box;
   }
 
-  .rgb-hex-slider:focus-visible {
+  .rgb-converter-slider:focus-visible {
     outline: 2px solid var(--color-link);
     outline-offset: -2px;
     border-radius: 9999px;
   }
 
-  .rgb-hex-number {
+  .rgb-converter-number {
     -moz-appearance: textfield;
     appearance: textfield;
   }
 
-  .rgb-hex-number::-webkit-outer-spin-button,
-  .rgb-hex-number::-webkit-inner-spin-button {
+  .rgb-converter-number::-webkit-outer-spin-button,
+  .rgb-converter-number::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
   }

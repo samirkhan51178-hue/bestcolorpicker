@@ -1,6 +1,6 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
-import FormatConverter from '../components/FormatConverter.astro';
+import RgbConverter from '../components/RgbConverter.astro';
 
 const pageTitle = 'RGB to CMYK Converter — Convert RGB Colors to CMYK Online';
 const pageDescription =
@@ -86,7 +86,7 @@ const faqs = [
     <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
   </Fragment>
 
-  <FormatConverter from="rgb" to="cmyk" initialChannels={[255, 87, 51]} />
+  <RgbConverter to="cmyk" initialChannels={[255, 87, 51]} />
 
   <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
     <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
