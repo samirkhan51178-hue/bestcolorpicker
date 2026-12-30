@@ -7,15 +7,15 @@
   --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Core Colors (DESIGN.md) */
-  --color-primary: #171717;
+  --color-primary: #18181b;
   --color-on-primary: #ffffff;
-  --color-ink: #171717;
-  --color-body: #4d4d4d;
-  --color-mute: #8f8f8f;
-  --color-faint: #a1a1a1;
-  --color-hairline: #d4d4d4;
-  --color-hairline-soft: #f2f2f2;
-  --color-canvas: #fafafa;
+  --color-ink: #18181b;
+  --color-body: #52525b;
+  --color-mute: #71717a;
+  --color-faint: #71717a;
+  --color-hairline: #e4e4e7;
+  --color-hairline-soft: #ecedf1;
+  --color-canvas: #f4f5f7;
   --color-canvas-elevated: #ffffff;
 
   /* Accent & Semantic */
@@ -42,7 +42,7 @@
   --radius-pill: 100px;
 
   /* Shadows */
-  --shadow-whisper: 0 1px 1px rgba(0, 0, 0, 0.04);
+  --shadow-whisper: 0 1px 3px rgba(0, 0, 0, 0.06);
   --shadow-floating: 0 2px 2px rgba(0, 0, 0, 0.04), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
 }
 
@@ -82,6 +82,41 @@
     background-color: var(--color-canvas);
     color: var(--color-body);
   }
+
+  /* Light theme only overrides (dark theme remains unchanged) */
+  :root:not(.dark) input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+  :root:not(.dark) select,
+  :root:not(.dark) textarea {
+    background-color: #ffffff;
+    border-color: #d4d4d8;
+  }
+
+  :root:not(.dark) input::placeholder,
+  :root:not(.dark) textarea::placeholder {
+    color: #71717a;
+  }
+}
+
+/* Light theme secondary panels, result rows, disabled buttons, and empty converter preview */
+:root:not(.dark) .bg-canvas-elevated .bg-canvas:not(input):not(select):not(textarea) {
+  background-color: #f7f7f9;
+}
+
+:root:not(.dark) button:disabled,
+:root:not(.dark) button[aria-disabled='true'] {
+  background-color: #e4e4e7;
+  color: #71717a;
+  border-color: #e4e4e7;
+  opacity: 1;
+}
+
+:root:not(.dark) .rgb-converter-preview-empty {
+  border-style: dashed;
+  border-color: #d4d4d8;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #f7f7f9;
 }
 
 /* Hub link cards: dim border-only interaction, titles keep ink color */
