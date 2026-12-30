@@ -775,99 +775,105 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
   {
     slug: 'purple',
     name: 'Purple Color Codes',
+    h1: 'Shades of Purple',
     label: 'DEEP PURPLES',
-    badge: 'CSS + popular names',
-    title: 'Purple Color Codes: HEX, RGB, Light & Deep Purple Shades',
+    badge: 'CSS color names + popular values',
+    title: 'Shades of Purple – Color Chart | The Color Picker',
     description:
-      'Browse purple color codes from light purple and aesthetic purple to dark purple, deep purple and cute purple shades. Copy any HEX or RGB value in one click.',
+      'Browse shades of purple from soft lavender to deep indigo. Click any swatch to copy its HEX, RGB or HSL code for your design project.',
     subtitle:
-      'Shades of purple color codes with HEX, RGB and HSL values, from light purple and cute purple to dark purple and deep purple.',
+      'Explore 18 different shades of purple with names and purple color codes in HEX, RGB and HSL, from light lavender and cute purple to violet, indigo and deep purple.',
     intro: [
-      'This purple color codes list brings together 23 purple shades with their exact HEX, RGB, and HSL values. From light purple and aesthetic purple to dark purple, deep purple, and cute purple, the palette covers soft lavender, vivid violet, and royal tones for websites, branding, UI, and digital art. Use the swatches above to compare shades of purple color codes side by side and find the best purple for your project.',
-      'Click any tile to preview the color and view its purple color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any purple in the Color Picker to generate matching shades, tints, and tones.',
+      'Explore 18 shades of purple in one interactive list, with names and purple color codes in HEX, RGB, and HSL. From light shades of purple such as Lavender and Cute Purple to bright violets like Orchid and Blue Violet and dark shades of purple like Indigo and Deep Purple, this palette covers the different shades of purple used on websites, in branding, UI, and digital art. Use the swatches above to compare all shades of purple side by side and find the right tone for your project.',
+      'Click any tile to preview the shades of purple color and copy its purple color codes hex, rgb, or hsl value in one click. You can also open any shade in the Color Picker to build lighter or darker variants.',
     ],
     faqs: [
       {
-        question: 'What are the purple color codes?',
+        question: 'What are common shades of purple?',
         answer:
-          'This page collects 23 purple and purple-adjacent color codes with HEX, RGB, and HSL values, including Purple (#800080), Light Purple (#CBC3E3), Dark Purple (#301934), and Lavender (#E6E6FA). Click any swatch above to preview a shade and copy its purple color code.',
+          'Common shades of purple on this page include Purple (#800080), Lavender (#E6E6FA), Plum (#DDA0DD), Violet (#EE82EE), Indigo (#4B0082), Light Purple (#CBC3E3), Thistle (#D8BFD8), Medium Purple (#9370DB), Orchid (#DA70D6), and Deep Purple (#36013F). Each appears as a swatch above with its HEX, RGB, and HSL values. Click any tile to preview the shade and copy its code.',
       },
       {
-        question: 'What is the HEX code for purple?',
+        question: 'What are some fancy names for purple?',
         answer:
-          'Purple is #800080, the standard CSS purple listed first on this page. Lighter and darker purple HEX codes here include Light Purple #CBC3E3, Dark Purple #301934, and Deep Purple #36013F.',
+          'Fancy or descriptive names on this page include Lavender, Thistle, Plum, Orchid, Violet, Cute Purple, Aesthetic Purple, and Deep Purple. Names such as Cute Purple, Light Purple, Aesthetic Purple, and Deep Purple are popular design labels rather than CSS keywords, and each has a fixed value shown on its swatch. Select any of them above to copy the matching HEX, RGB, or HSL code.',
       },
       {
-        question: 'What color is #800080?',
+        question: 'What is the HEX and RGB code for purple?',
         answer:
-          'The code #800080 is Purple, with RGB channels rgb(128, 0, 128), meaning equal red and blue and no green. It is the color browsers use for the CSS keyword purple.',
+          'The standard Purple swatch is #800080, which converts to rgb(128, 0, 128) and hsl(300, 100%, 25%). It appears first in the palette above and measures 9.42:1 against white, so it clears AA for normal text. White text on Purple measures the same 9.42:1.',
       },
       {
-        question: 'What are the different shades of purple?',
+        question: 'What are some cute purple color codes?',
         answer:
-          'This page lists 23 named purple and purple-adjacent shades, including pale Lavender (#E6E6FA), Light Purple (#CBC3E3), vivid Magenta (#FF00FF), and Dark Purple (#301934). Other examples include Violet, Plum, Indigo, Orchid, Medium Purple, and Rebecca Purple, each with HEX, RGB, and HSL values.',
+          'Cute purple shades on this page include Lavender (#E6E6FA, rgb(230, 230, 250)), Cute Purple (#E0B0FF, rgb(224, 176, 255)), Light Purple (#CBC3E3, rgb(203, 195, 227)), Thistle (#D8BFD8, rgb(216, 191, 216)), and Plum (#DDA0DD, rgb(221, 160, 221)). They are soft pastels with high lightness, so they work best as backgrounds or card fills with charcoal text. Charcoal measures 8.66:1 on Plum and 14.57:1 on Lavender, while these shades measure only 1.23:1 to 2.07:1 against white as text.',
       },
       {
-        question: 'What is the color code for dark purple?',
+        question: 'What are some light shades of purple?',
         answer:
-          'Dark Purple has the HEX code #301934 and the RGB value rgb(48, 25, 52). Deep Purple (#36013F) and Dark Violet (#9400D3) are related options on this page.',
+          'Light shades of purple on this page include Lavender (#E6E6FA), Cute Purple (#E0B0FF), Light Purple (#CBC3E3), Thistle (#D8BFD8), Plum (#DDA0DD), and Aesthetic Purple (#9D8EC7). They range from 94% to 67% HSL lightness, with Aesthetic Purple the most muted. Because all six measure below 4.5:1 against white, use charcoal text on them, where contrast runs from 6.08:1 to 14.57:1.',
       },
       {
-        question: 'What is the color code for light purple?',
+        question: 'What is the darkest shade of purple?',
         answer:
-          'Light Purple is #CBC3E3, which converts to rgb(203, 195, 227). Related pale shades on this page include Lavender (#E6E6FA), Thistle (#D8BFD8), and Plum (#DDA0DD).',
+          'Based on calculated luminance, Deep Purple (#36013F, rgb(54, 1, 63)) is the darkest shade on this page, with 13% HSL lightness and a relative luminance of 0.0116. It reaches 17.03:1 against white, so it works well as text and supports white labels on dark surfaces. This statement covers only the 18 swatches shown here, not every purple in existence.',
       },
       {
-        question: 'What is the color code for lavender?',
+        question: 'Which purple is associated with royalty?',
         answer:
-          'Lavender is #E6E6FA, which converts to rgb(230, 230, 250). Related purple shades on this page include Thistle (#D8BFD8), Plum (#DDA0DD), and Light Purple (#CBC3E3).',
-      },
-      {
-        question: 'What is the difference between purple and violet?',
-        answer:
-          'Strictly speaking, violet is a spectral color between blue and red on the color wheel, while purple is a non-spectral blend of red and blue. In everyday language they often overlap, but on this page Purple is #800080 and Violet is the much lighter #EE82EE.',
-      },
-      {
-        question: 'Why is purple called a royal color?',
-        answer:
-          'Purple became associated with royalty because Tyrian purple dye, made from Mediterranean sea snails, was rare and extremely expensive in ancient times. Roman emperors and other rulers wore purple to display wealth and status, and the association carried into later European courts.',
-      },
-      {
-        question: 'How do I use a purple color code in CSS?',
-        answer:
-          'For CSS, write a declaration like background-color: #CBC3E3; or border-color: rgb(128, 0, 128); to use a purple from this page. The CSS keyword purple is equivalent to #800080, and the swatches above provide copy-ready HEX and RGB strings.',
-      },
-      {
-        question: 'Are these purple color codes free to use?',
-        answer:
-          'Yes, you may freely copy and reuse the purple HEX and RGB values shown here in your own work. No official organization sponsors or endorses this page; it is an independent reference.',
+          'Tyrian purple, a dye historically associated with royalty and status in the ancient Mediterranean, is often linked to purple\'s regal reputation. There is no single official HEX code for royal purple, and modern palettes use different values. This page does not include a swatch labeled Royal Purple; its deep options include Indigo (#4B0082) and Deep Purple (#36013F).',
       },
     ],
     colors: [
       { name: 'Purple', hex: '#800080' },
-      { name: 'Light Purple', hex: '#CBC3E3' },
-      { name: 'Dark Purple', hex: '#301934' },
-      { name: 'Deep Purple', hex: '#36013F' },
+      { name: 'Lavender', hex: '#E6E6FA' },
       { name: 'Cute Purple', hex: '#E0B0FF' },
+      { name: 'Light Purple', hex: '#CBC3E3' },
+      { name: 'Thistle', hex: '#D8BFD8' },
+      { name: 'Plum', hex: '#DDA0DD' },
       { name: 'Aesthetic Purple', hex: '#9D8EC7' },
-      { name: 'Rebecca Purple', hex: '#663399' },
-      { name: 'Indigo', hex: '#4B0082' },
-      { name: 'Dark Violet', hex: '#9400D3' },
-      { name: 'Dark Magenta', hex: '#8B008B' },
-      { name: 'Blue Violet', hex: '#8A2BE2' },
+      { name: 'Violet', hex: '#EE82EE' },
+      { name: 'Orchid', hex: '#DA70D6' },
       { name: 'Medium Purple', hex: '#9370DB' },
       { name: 'Medium Orchid', hex: '#BA55D3' },
-      { name: 'Dark Orchid', hex: '#9932CC' },
-      { name: 'Orchid', hex: '#DA70D6' },
-      { name: 'Violet', hex: '#EE82EE' },
-      { name: 'Plum', hex: '#DDA0DD' },
-      { name: 'Thistle', hex: '#D8BFD8' },
-      { name: 'Lavender', hex: '#E6E6FA' },
-      { name: 'Magenta', hex: '#FF00FF' },
+      { name: 'Blue Violet', hex: '#8A2BE2' },
       { name: 'Slate Blue', hex: '#6A5ACD' },
+      { name: 'Dark Violet', hex: '#9400D3' },
+      { name: 'Dark Magenta', hex: '#8B008B' },
       { name: 'Dark Slate Blue', hex: '#483D8B' },
-      { name: 'Medium Slate Blue', hex: '#7B68EE' },
+      { name: 'Indigo', hex: '#4B0082' },
+      { name: 'Deep Purple', hex: '#36013F' },
     ],
+    guide: {
+      color: 'purple',
+      intro: [
+        'Purple is a blend of red and blue, and that mixed origin gives the hue an unusually broad range: a pale lilac can feel quiet and romantic, a saturated violet can feel electric, and an indigo can read almost black. The 18 swatches on this page bring together familiar CSS purple names, a few widely used design labels, and deep values such as Dark Magenta, Indigo, and Deep Purple. Use the sections below to see how the names group together, where each shade fits in an interface, and how to apply the exact purple color codes hex, rgb, and hsl values in your own work.',
+      ],
+      names: [
+        'The 18 names here form three loose families. Soft pastels and tinted whites—Lavender, Cute Purple, Light Purple, Thistle, Plum, and Aesthetic Purple—are mostly created by adding white or gray to purple, so their lightness climbs or their saturation drops. The middle range keeps more chroma and shifts hue from red-purple to blue-purple: Violet, Orchid, Medium Orchid, Medium Purple, Blue Violet, and Slate Blue. The dark set includes Purple, Dark Violet, Dark Magenta, Dark Slate Blue, Indigo, and Deep Purple, where low lightness produces weight and depth.',
+        'Some of these labels are standard CSS names, while Cute Purple, Light Purple, Aesthetic Purple, and Deep Purple are popular design names with fixed values shown in the swatches. Because hue moves widely across the group—from Slate Blue near 248° to Orchid near 302°—two swatches labeled purple can look noticeably warmer or cooler. Compare the exact swatch and its codes instead of relying on the name.',
+      ],
+      light: [
+        'Six swatches form the light group. Lavender (<code class="font-mono text-xs text-ink">#E6E6FA</code>) is nearly white at 94% lightness, while Cute Purple (<code class="font-mono text-xs text-ink">#E0B0FF</code>) and Light Purple (<code class="font-mono text-xs text-ink">#CBC3E3</code>) sit at 85% and 83% with different temperatures: Cute Purple is vivid and pink-leaning, Light Purple is cooler and more muted. Thistle (<code class="font-mono text-xs text-ink">#D8BFD8</code>) and Plum (<code class="font-mono text-xs text-ink">#DDA0DD</code>) both sit around the 300° hue, with Plum carrying more saturation and a deeper 75% lightness; Aesthetic Purple (<code class="font-mono text-xs text-ink">#9D8EC7</code>) is the most muted at 67% lightness. These are cute purple color codes and pastel surfaces rather than text colors: on white, the six measure only 1.23:1 to 2.95:1. Pair them with charcoal text (<code class="font-mono text-xs text-ink">#171717</code>), which measures 6.08:1 on Aesthetic Purple and 14.57:1 on Lavender, for readable cards, chips, and section backgrounds.',
+      ],
+      bright: [
+        'Six shades make up the brighter middle of the palette. Violet (<code class="font-mono text-xs text-ink">#EE82EE</code>) and Orchid (<code class="font-mono text-xs text-ink">#DA70D6</code>) are vivid, high-saturation purples at 72% and 65% lightness, with Orchid leaning slightly pinker at 302° hue. Medium Orchid (<code class="font-mono text-xs text-ink">#BA55D3</code>) and Medium Purple (<code class="font-mono text-xs text-ink">#9370DB</code>) lower lightness to 58% and 65% while keeping moderate saturation, giving them a softer glow. Blue Violet (<code class="font-mono text-xs text-ink">#8A2BE2</code>) shifts toward blue at 271°, and Slate Blue (<code class="font-mono text-xs text-ink">#6A5ACD</code>) is the coolest and most muted of the group at 248°. Contrast is uneven here: against white, Blue Violet (5.96:1) and Slate Blue (5.31:1) clear AA for normal text, while Medium Orchid (3.94:1), Medium Purple (3.76:1), Orchid (2.89:1), and Violet (2.32:1) do not. With charcoal text on top, Violet (7.74:1), Orchid (6.21:1), Medium Purple (4.76:1), and Medium Orchid (4.55:1) pass for normal labels, but Blue Violet (3.01:1) and Slate Blue (3.38:1) should not carry charcoal text.',
+      ],
+      dark: [
+        'Six swatches supply the dark end. Deep Purple (<code class="font-mono text-xs text-ink">#36013F</code>) is the darkest at 13% lightness and a relative luminance of 0.0116, while Purple (<code class="font-mono text-xs text-ink">#800080</code>) and Indigo (<code class="font-mono text-xs text-ink">#4B0082</code>) both sit at 25% lightness with full saturation and different hue temperatures. Dark Magenta (<code class="font-mono text-xs text-ink">#8B008B</code>) follows at 27%, and Dark Slate Blue (<code class="font-mono text-xs text-ink">#483D8B</code>) and Dark Violet (<code class="font-mono text-xs text-ink">#9400D3</code>) round out the group at 39% and 41%. Every one of these dark shades clears 4.5:1 as text on white and supports white text at the same ratios: Purple 9.42:1, Dark Violet 6.56:1, Dark Magenta 8.50:1, Dark Slate Blue 9.07:1, Indigo 12.95:1, and Deep Purple 17.03:1. Charcoal text on any of them fails, so keep labels white or very light when these colors are used as backgrounds.',
+      ],
+      codes: [
+        'Every card above presents the same purple as HEX, RGB, and HSL. The base Purple swatch is <code class="font-mono text-xs text-ink">#800080</code>, <code class="font-mono text-xs text-ink">rgb(128, 0, 128)</code>, and <code class="font-mono text-xs text-ink">hsl(300, 100%, 25%)</code>, while Lavender is <code class="font-mono text-xs text-ink">#E6E6FA</code>, <code class="font-mono text-xs text-ink">rgb(230, 230, 250)</code>, and <code class="font-mono text-xs text-ink">hsl(240, 67%, 94%)</code>. Here is Lavender applied as a card background, a pairing that measures 14.57:1 with charcoal text (#171717):',
+        'Use HEX for CSS variables, SVG fills, and design-tool fields; use RGB when you need separate channels for canvas drawing or alpha blending; and use HSL when generating hover and pressed states by adjusting lightness while leaving hue and saturation untouched. On a white page, <code class="font-mono text-xs text-ink">#800080</code> measures 9.42:1 and is safe for normal body text, but Lavender (<code class="font-mono text-xs text-ink">#E6E6FA</code>) is a surface only: Lavender text on white measures just 1.23:1, while charcoal on Lavender measures 14.57:1. The <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters cover any purple value you need to translate.',
+      ],
+      cssExample: {
+        selector: '.lavender-card',
+        declaration: 'background-color: #E6E6FA;',
+      },
+      pairings: [
+        'Purple sits between red and blue, so it can lean either warm or cool and partners accordingly. Warm creams, off-white, sand, and pale gray calm the lighter lavenders and thistles, while charcoal and near-black give vivid violets and magentas a crisp editorial contrast. For a balanced complementary look, introduce yellow, gold, or soft chartreuse in small amounts; these sit opposite purple on the wheel and make it feel intentional. Deep purples such as Indigo and Deep Purple pair naturally with mint, sage, or muted teal for a jewel-toned palette, and with brass or warm gold for a richer, more formal mood. If you want an all-cool scheme, combine Slate Blue and Blue Violet with pale blue and lavender, keeping the lightest shades behind charcoal text. Check the contrast figures above, browse adjacent collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in the Color Picker to test a combination.',
+      ],
+    },
   },
   {
     slug: 'orange',
