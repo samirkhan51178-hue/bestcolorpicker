@@ -36,20 +36,30 @@ const channelRows = channels.map((channel) => {
 
 <div class="rgb-hex-converter" data-rgb-hex data-initial-rgb={`${initialRgb.r},${initialRgb.g},${initialRgb.b}`}>
   <div class="rounded-[12px] border border-hairline bg-canvas-elevated shadow-whisper">
-    <div class="grid grid-cols-1 gap-6 p-4 sm:p-5 md:grid-cols-2 md:gap-8 md:p-6">
-      <div class="order-2 flex min-w-0 flex-col gap-6 md:order-1">
+    <div class="grid grid-cols-1 items-stretch gap-6 p-4 sm:p-5 md:grid-cols-2 md:gap-8 md:p-6">
+      <div class="flex h-full min-w-0 flex-col justify-between gap-6">
         <div>
-          <label for="rh-paste" class="block text-xs font-medium text-mute">Paste RGB</label>
-          <input
-            id="rh-paste"
-            type="text"
-            value={formats.rgb}
-            placeholder="rgb(160, 205, 130)"
-            spellcheck="false"
-            autocomplete="off"
-            aria-label="Paste RGB color"
-            class="mt-2 w-full min-w-0 rounded-[6px] border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink placeholder:text-faint focus:border-link focus:outline-none"
-          />
+          <label for="rh-paste" class="block text-sm font-semibold text-ink/90">Enter RGB value</label>
+          <div class="mt-2 flex items-stretch gap-2">
+            <input
+              id="rh-paste"
+              type="text"
+              value={formats.rgb}
+              placeholder="rgb(160, 205, 130)"
+              spellcheck="false"
+              autocomplete="off"
+              aria-label="Paste RGB color"
+              class="min-w-0 flex-1 rounded-[6px] border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink placeholder:text-faint focus:border-link focus:outline-none"
+            />
+            <button
+              id="rh-copy-rgb"
+              type="button"
+              aria-label="Copy RGB"
+              class="flex w-[76px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas px-2 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+            >
+              Copy
+            </button>
+          </div>
           <p id="rh-error" class="mt-2 hidden text-xs font-medium text-error" role="alert"></p>
         </div>
 
@@ -86,10 +96,10 @@ const channelRows = channels.map((channel) => {
         </div>
       </div>
 
-      <div class="order-1 flex min-w-0 flex-col gap-3 md:order-2">
+      <div class="flex h-full min-w-0 flex-col gap-3">
         <div
           id="rh-preview"
-          class="flex min-h-[200px] flex-1 flex-col justify-end rounded-[10px] border border-hairline p-4 transition-[background-color] sm:p-5"
+          class="flex min-h-[160px] flex-1 flex-col justify-end rounded-[10px] border border-hairline p-4 transition-[background-color] sm:p-5"
           style={`background-color: ${formats.rgb}; color: ${previewTextColor};`}
         >
           <p class="text-xs font-medium">HEX</p>
@@ -100,22 +110,10 @@ const channelRows = channels.map((channel) => {
           id="rh-copy-hex"
           type="button"
           aria-label="Copy HEX code"
-          class="w-full cursor-pointer rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+          class="w-full cursor-pointer rounded-[6px] bg-primary px-3 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
         >
           Copy HEX
         </button>
-
-        <div class="flex items-center justify-between gap-2 rounded-[6px] border border-hairline bg-canvas px-3 py-2">
-          <code id="rh-rgb" class="min-w-0 truncate font-mono text-sm text-ink">{formats.rgb}</code>
-          <button
-            id="rh-copy-rgb"
-            type="button"
-            aria-label="Copy RGB value"
-            class="min-w-[72px] shrink-0 cursor-pointer rounded-[6px] px-2 py-1 text-center text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
-          >
-            Copy RGB
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -132,7 +130,6 @@ const channelRows = channels.map((channel) => {
     const errorEl = root.querySelector<HTMLParagraphElement>('#rh-error');
     const preview = root.querySelector<HTMLDivElement>('#rh-preview');
     const hexEl = root.querySelector<HTMLElement>('#rh-hex');
-    const rgbEl = root.querySelector<HTMLElement>('#rh-rgb');
     const hexCopyButton = root.querySelector<HTMLButtonElement>('#rh-copy-hex');
     const rgbCopyButton = root.querySelector<HTMLButtonElement>('#rh-copy-rgb');
 
@@ -212,7 +209,6 @@ const channelRows = channels.map((channel) => {
         preview.style.color = getContrastTextColor(rgb);
       }
       if (hexEl) hexEl.textContent = formats.hex;
-      if (rgbEl) rgbEl.textContent = formats.rgb;
       if (options.updatePaste && pasteInput) pasteInput.value = formats.rgb;
 
       (['r', 'g', 'b'] as const).forEach((key) => {
@@ -318,7 +314,7 @@ const channelRows = channels.map((channel) => {
 
     rgbCopyButton?.addEventListener('click', () => {
       const formats = formatColorCodes(currentRgb.r, currentRgb.g, currentRgb.b);
-      void copyValue(rgbCopyButton, formats.rgb, 'Copy RGB', 'rgb');
+      void copyValue(rgbCopyButton, formats.rgb, 'Copy', 'rgb');
     });
 
     renderColor(currentRgb, { updatePaste: true });
