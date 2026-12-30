@@ -236,7 +236,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       'Explore 18 different shades of pink with names and pink color codes in HEX, RGB and HSL, from light pink to hot pink and deep pink.',
     intro: [
       'This tool brings together 18 shades of pink in one interactive list, pairing each named pink color code with exact HEX, RGB, and HSL values. From light pink color codes and hot pink color codes to deep pink color codes, the palette covers the different shades of pink used in websites, branding, UI, illustration, and digital art. Use the swatches above to compare shade names side by side and find the right shade of pink for your project.',
-      'Click any tile to preview the shades of pink color, then copy its HEX, RGB, or HSL value in one click. You can also open any shade in the Color Picker to create custom tints, tones, and harmonies.',
+      'Click any tile to preview the shades of pink color, then copy its HEX, RGB, or HSL value in one click. You can also open any shade in Hey Color Picker to create custom tints, tones, and harmonies.',
     ],
     faqs: [
       {
@@ -327,7 +327,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
         declaration: 'background-color: #FFC0CB;',
       },
       pairings: [
-        'Because pink already carries warmth, it pairs best with colors that either calm it down or echo its hue. Crisp white, cream, warm gray, and navy keep bright pinks from overwhelming a layout, while charcoal text on pale pink surfaces stays readable at 8.6:1 or better. For soft palettes, combine pale pinks with lavender or soft purple from the same cool side of the palette, or add sage and mint for a gentle complementary balance. Vivid pinks stand out against deep teal or forest green, and a single metallic gold or rose-gold accent can make the brighter shades feel more polished. Explore neighboring collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a> or open any shade in the Color Picker to test pairings.',
+        'Because pink already carries warmth, it pairs best with colors that either calm it down or echo its hue. Crisp white, cream, warm gray, and navy keep bright pinks from overwhelming a layout, while charcoal text on pale pink surfaces stays readable at 8.6:1 or better. For soft palettes, combine pale pinks with lavender or soft purple from the same cool side of the palette, or add sage and mint for a gentle complementary balance. Vivid pinks stand out against deep teal or forest green, and a single metallic gold or rose-gold accent can make the brighter shades feel more polished. Explore neighboring collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a> or open any shade in Hey Color Picker to test pairings.',
       ],
     },
   },
@@ -437,7 +437,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
         declaration: 'background-color: #8B0000;',
       },
       pairings: [
-        'Red works best when balanced with calm neutrals or deliberate contrast. Crisp white, off-white, warm cream, charcoal, and navy let bright reds stand out without overwhelming a layout, while deep reds pair naturally with gold, sand, and warm brown. For a classic grounded palette, combine deep reds with navy and brass, or pair true red with charcoal and a single warm neutral. If you want complementary contrast, add sage, mint, or deep teal and let red stay the dominant accent. In interface work, reserve vivid reds for accent fills, primary action backgrounds, and status indicators, and check label contrast on each surface while neutral surfaces carry the rest of the page. Browse the <a href="/color-library" class="text-link hover:underline">Color Library</a> for related palettes or open a shade in the Color Picker to test combinations.',
+        'Red works best when balanced with calm neutrals or deliberate contrast. Crisp white, off-white, warm cream, charcoal, and navy let bright reds stand out without overwhelming a layout, while deep reds pair naturally with gold, sand, and warm brown. For a classic grounded palette, combine deep reds with navy and brass, or pair true red with charcoal and a single warm neutral. If you want complementary contrast, add sage, mint, or deep teal and let red stay the dominant accent. In interface work, reserve vivid reds for accent fills, primary action backgrounds, and status indicators, and check label contrast on each surface while neutral surfaces carry the rest of the page. Browse the <a href="/color-library" class="text-link hover:underline">Color Library</a> for related palettes or open a shade in Hey Color Picker to test combinations.',
       ],
     },
   },
@@ -454,7 +454,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       'Explore 26 different shades of yellow with names and color codes in HEX, RGB and HSL, from light yellow and lemon to gold and dark yellow.',
     intro: [
       'This collection brings together 26 yellow shades with their exact HEX, RGB, and HSL values, grouped into light, bright, and dark sets for easy comparison.',
-      'Use the swatches above to preview any shade and copy its code in one click, or open it in the Color Picker to fine-tune it.',
+      'Use the swatches above to preview any shade and copy its code in one click, or open it in Hey Color Picker to fine-tune it.',
     ],
     faqs: [
       {
@@ -556,7 +556,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
         declaration: 'background-color: #FFFF00;',
       },
       pairings: [
-        'Because yellow reflects so much light, it works best beside colors that either anchor it or echo its warmth. Charcoal, navy, and deep brown give bright yellows strong contrast without competing for attention, while cream and soft grey keep pale yellows feeling calm. In softer palettes, pair butter or cream tones with sage green, olive, or a warm neutral for a natural, grounded look. Teal and blue-green provide a clean complementary contrast, and lavender or soft purple adds a bolder accent that balances yellow\'s energy. For branding, let one yellow carry the accent role and keep the rest of the palette neutral so the color stays effective. Explore neighboring collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a> or open any shade in the Color Picker to test pairings.',
+        'Because yellow reflects so much light, it works best beside colors that either anchor it or echo its warmth. Charcoal, navy, and deep brown give bright yellows strong contrast without competing for attention, while cream and soft grey keep pale yellows feeling calm. In softer palettes, pair butter or cream tones with sage green, olive, or a warm neutral for a natural, grounded look. Teal and blue-green provide a clean complementary contrast, and lavender or soft purple adds a bolder accent that balances yellow\'s energy. For branding, let one yellow carry the accent role and keep the rest of the palette neutral so the color stays effective. Explore neighboring collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a> or open any shade in Hey Color Picker to test pairings.',
       ],
     },
   },
@@ -573,7 +573,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       'Explore 18 different shades of blue with names and blue color codes in HEX, RGB and HSL, from light blue and baby blue to royal blue, sky blue and navy.',
     intro: [
       'Explore 18 shades of blue in one interactive list, with names and blue color codes in HEX, RGB, and HSL. From light shades of blue such as Alice Blue and Powder Blue to bright blues like Royal Blue and Dodger Blue and dark shades of blue like Navy and Midnight Blue, this palette covers the different shades of blue used on websites, in branding, UI, and digital art. Use the swatches above to compare all shades of blue side by side and find the right tone for your project.',
-      'Click any tile to preview the shades of blue color and copy its blue color codes hex, rgb, or hsl value in one click. You can also open any shade in the Color Picker to build lighter or darker variants.',
+      'Click any tile to preview the shades of blue color and copy its blue color codes hex, rgb, or hsl value in one click. You can also open any shade in Hey Color Picker to build lighter or darker variants.',
     ],
     faqs: [
       {
@@ -614,7 +614,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       {
         question: 'How do I choose a good shade of blue for a website?',
         answer:
-          'Start with the role the color needs to play: use pale tints such as Alice Blue or Powder Blue for backgrounds, mid-range blues for borders and accents, and deeper shades such as Navy or Royal Blue for buttons and headings with white text. Check contrast before committing, since lighter blues like Light Blue and Sky Blue fall below 4.5:1 against white and should stay behind dark charcoal text. Preview swatches above, copy the HEX, RGB, or HSL code, and open a shade in the Color Picker if you want to test variants.',
+          'Start with the role the color needs to play: use pale tints such as Alice Blue or Powder Blue for backgrounds, mid-range blues for borders and accents, and deeper shades such as Navy or Royal Blue for buttons and headings with white text. Check contrast before committing, since lighter blues like Light Blue and Sky Blue fall below 4.5:1 against white and should stay behind dark charcoal text. Preview swatches above, copy the HEX, RGB, or HSL code, and open a shade in Hey Color Picker if you want to test variants.',
       },
     ],
     colors: [
@@ -665,7 +665,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
         declaration: 'background-color: #4169E1;',
       },
       pairings: [
-        'Blue is the coolest anchor in most palettes, so it balances warm accents without much effort. Crisp white, cream, warm gray, and charcoal keep a layout neutral and let a bright or royal blue carry the action; deep navy works especially well with gold, brass, tan, or warm sand for a classic, premium feel. For complementary contrast, place blue near orange, amber, peach, or terracotta, and keep the warmer hue in smaller accents so the blue stays dominant. Analogous palettes built from teal, turquoise, and soft green feel calm and coastal, while a near-white blue like Alice Blue or Powder Blue makes an easy canvas for long reading sections with charcoal text. Pair text and backgrounds with the contrast figures above, browse neighboring hue families in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in the Color Picker to test a palette.',
+        'Blue is the coolest anchor in most palettes, so it balances warm accents without much effort. Crisp white, cream, warm gray, and charcoal keep a layout neutral and let a bright or royal blue carry the action; deep navy works especially well with gold, brass, tan, or warm sand for a classic, premium feel. For complementary contrast, place blue near orange, amber, peach, or terracotta, and keep the warmer hue in smaller accents so the blue stays dominant. Analogous palettes built from teal, turquoise, and soft green feel calm and coastal, while a near-white blue like Alice Blue or Powder Blue makes an easy canvas for long reading sections with charcoal text. Pair text and backgrounds with the contrast figures above, browse neighboring hue families in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in Hey Color Picker to test a palette.',
       ],
     },
   },
@@ -682,7 +682,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       'Explore 18 different shades of green with names and green color codes in HEX, RGB and HSL, from light green and mint to sage green, lime, forest green and dark green.',
     intro: [
       'Explore 18 shades of green in one interactive list, with names and green color codes in HEX, RGB, and HSL. From light green color codes such as Honeydew and Mint Cream to bright greens like Lime and Chartreuse and dark green color codes like Dark Green and Forest Green, this palette covers the different shades of green used on websites, in branding, UI, and digital art. Use the swatches above to compare all shades of green side by side and find the right tone for your project.',
-      'Click any tile to preview the shades of green color and copy its green color codes hex, rgb, or hsl value in one click. You can also open any shade in the Color Picker to build lighter or darker variants.',
+      'Click any tile to preview the shades of green color and copy its green color codes hex, rgb, or hsl value in one click. You can also open any shade in Hey Color Picker to build lighter or darker variants.',
     ],
     faqs: [
       {
@@ -768,7 +768,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
         declaration: 'background-color: #9CAF88;',
       },
       pairings: [
-        'Green behaves like a bridge between warm and cool, so its best partners depend on the shade. Soft whites, cream, warm beige, and sand keep sage and other muted greens calm and organic; charcoal and deep gray add structure and make bright limes and chartreuses feel deliberate rather than neon. For complementary contrast, combine green with coral, terracotta, peach, or warm gold, keeping the warmer accent smaller than the green field. Deep greens such as Forest Green and Dark Green look polished beside brass, tan, or navy, while cool greens like Sea Green and Medium Sea Green sit comfortably with teal, pale blue, and slate. Because lightness varies so much across this palette, choose text colors using the contrast figures above, browse neighboring families in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in the Color Picker to test combinations.',
+        'Green behaves like a bridge between warm and cool, so its best partners depend on the shade. Soft whites, cream, warm beige, and sand keep sage and other muted greens calm and organic; charcoal and deep gray add structure and make bright limes and chartreuses feel deliberate rather than neon. For complementary contrast, combine green with coral, terracotta, peach, or warm gold, keeping the warmer accent smaller than the green field. Deep greens such as Forest Green and Dark Green look polished beside brass, tan, or navy, while cool greens like Sea Green and Medium Sea Green sit comfortably with teal, pale blue, and slate. Because lightness varies so much across this palette, choose text colors using the contrast figures above, browse neighboring families in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in Hey Color Picker to test combinations.',
       ],
     },
   },
@@ -785,7 +785,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       'Explore 18 different shades of purple with names and purple color codes in HEX, RGB and HSL, from light lavender and cute purple to violet, indigo and deep purple.',
     intro: [
       'Explore 18 shades of purple in one interactive list, with names and purple color codes in HEX, RGB, and HSL. From light shades of purple such as Lavender and Cute Purple to bright violets like Orchid and Blue Violet and dark shades of purple like Indigo and Deep Purple, this palette covers the different shades of purple used on websites, in branding, UI, and digital art. Use the swatches above to compare all shades of purple side by side and find the right tone for your project.',
-      'Click any tile to preview the shades of purple color and copy its purple color codes hex, rgb, or hsl value in one click. You can also open any shade in the Color Picker to build lighter or darker variants.',
+      'Click any tile to preview the shades of purple color and copy its purple color codes hex, rgb, or hsl value in one click. You can also open any shade in Hey Color Picker to build lighter or darker variants.',
     ],
     faqs: [
       {
@@ -871,7 +871,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
         declaration: 'background-color: #E6E6FA;',
       },
       pairings: [
-        'Purple sits between red and blue, so it can lean either warm or cool and partners accordingly. Warm creams, off-white, sand, and pale gray calm the lighter lavenders and thistles, while charcoal and near-black give vivid violets and magentas a crisp editorial contrast. For a balanced complementary look, introduce yellow, gold, or soft chartreuse in small amounts; these sit opposite purple on the wheel and make it feel intentional. Deep purples such as Indigo and Deep Purple pair naturally with mint, sage, or muted teal for a jewel-toned palette, and with brass or warm gold for a richer, more formal mood. If you want an all-cool scheme, combine Slate Blue and Blue Violet with pale blue and lavender, keeping the lightest shades behind charcoal text. Check the contrast figures above, browse adjacent collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in the Color Picker to test a combination.',
+        'Purple sits between red and blue, so it can lean either warm or cool and partners accordingly. Warm creams, off-white, sand, and pale gray calm the lighter lavenders and thistles, while charcoal and near-black give vivid violets and magentas a crisp editorial contrast. For a balanced complementary look, introduce yellow, gold, or soft chartreuse in small amounts; these sit opposite purple on the wheel and make it feel intentional. Deep purples such as Indigo and Deep Purple pair naturally with mint, sage, or muted teal for a jewel-toned palette, and with brass or warm gold for a richer, more formal mood. If you want an all-cool scheme, combine Slate Blue and Blue Violet with pale blue and lavender, keeping the lightest shades behind charcoal text. Check the contrast figures above, browse adjacent collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in Hey Color Picker to test a combination.',
       ],
     },
   },
@@ -888,7 +888,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       'Explore 18 shades of orange with names and orange color codes in HEX, RGB and HSL, from soft peach and light orange to bright orange, dark orange and burnt orange.',
     intro: [
       'Explore 18 shades of orange in one interactive list, with names and orange color codes in HEX, RGB, and HSL. From light orange color codes such as Peach Puff and Moccasin to bright oranges like Orange and Tomato and dark orange color codes such as Dark Orange and Burnt Orange, this palette covers the different shades of orange used on websites, in branding, UI, and digital art. Use the swatches above to compare all shades of orange side by side and find the right tone for your project.',
-      'Click any tile to preview the shades of orange color and copy its orange color codes hex, rgb, or hsl value in one click. You can also open any shade in the Color Picker to build lighter or darker variants.',
+      'Click any tile to preview the shades of orange color and copy its orange color codes hex, rgb, or hsl value in one click. You can also open any shade in Hey Color Picker to build lighter or darker variants.',
     ],
     faqs: [
       {
@@ -899,7 +899,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       {
         question: 'What is a fancy name for orange?',
         answer:
-          'Fancy orange names include tangerine, apricot, and amber, which describe warm orange tones but are not all CSS keywords. On this page you can browse named swatches such as Peach Puff, Moccasin, Goldenrod, Coral, and Sienna, each with its own exact code. If you need a tangerine, apricot, or amber value, compare it visually against the swatches above or open a shade in the Color Picker.',
+          'Fancy orange names include tangerine, apricot, and amber, which describe warm orange tones but are not all CSS keywords. On this page you can browse named swatches such as Peach Puff, Moccasin, Goldenrod, Coral, and Sienna, each with its own exact code. If you need a tangerine, apricot, or amber value, compare it visually against the swatches above or open a shade in Hey Color Picker.',
       },
       {
         question: 'How many shades of orange are there?',
@@ -969,7 +969,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
         declaration: 'background-color: #FFA500;',
       },
       pairings: [
-        'Orange is a warm, outgoing color, so it works best when the rest of the palette gives it room. Cream, off-white, warm gray, and charcoal keep bright oranges from feeling loud, while navy or deep blue adds a crisp complementary contrast that makes citrus tones pop. For softer, earthy combinations, place Peach Puff or Light Orange next to sage, olive, or sand, and pair Burnt Orange and Sienna with chocolate brown, terracotta, and muted gold. A cool counterpoint such as teal or pale aqua can balance Neon Orange or Orange Red in small doses. Because so many oranges sit below 4.5:1 against white, choose text colors from the contrast figures above, browse adjacent collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in the Color Picker to test a combination.',
+        'Orange is a warm, outgoing color, so it works best when the rest of the palette gives it room. Cream, off-white, warm gray, and charcoal keep bright oranges from feeling loud, while navy or deep blue adds a crisp complementary contrast that makes citrus tones pop. For softer, earthy combinations, place Peach Puff or Light Orange next to sage, olive, or sand, and pair Burnt Orange and Sienna with chocolate brown, terracotta, and muted gold. A cool counterpoint such as teal or pale aqua can balance Neon Orange or Orange Red in small doses. Because so many oranges sit below 4.5:1 against white, choose text colors from the contrast figures above, browse adjacent collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in Hey Color Picker to test a combination.',
       ],
     },
   },
@@ -985,7 +985,7 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       'Soft pastel color codes with HEX, RGB and HSL values, from light and cute pastel to aesthetic, canvas, dark and rainbow pastel shades.',
     intro: [
       'This pastel color codes list brings together 31 soft pastel shades with their exact HEX, RGB, and HSL values. From light pastel and cute pastel to aesthetic pastel, canvas pastel, dark pastel, and rainbow pastel palettes, the collection covers gentle pinks, mints, blues, and warm neutrals for websites, branding, UI, and digital art. Use the swatches above to compare pastel shades side by side and build a soft, cohesive palette.',
-      'Click any tile to preview the color and view its pastel color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any pastel in the Color Picker to generate matching shades, tints, and tones.',
+      'Click any tile to preview the color and view its pastel color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any pastel in Hey Color Picker to generate matching shades, tints, and tones.',
     ],
     faqs: [
       {
