@@ -23,22 +23,14 @@ interface ChannelDef {
   min: number;
   max: number;
   step: string;
-  defaultValue: number;
 }
 
 interface Props {
   from?: InputFormat;
   to?: OutputFormat;
-  initialChannels?: number[];
-  initialValue?: string;
 }
 
-const {
-  from = 'rgb',
-  to = 'hex',
-  initialChannels = [],
-  initialValue = '#FF5733',
-} = Astro.props;
+const { from = 'rgb', to = 'hex' } = Astro.props;
 
 const formatLabels: Record<InputFormat, string> = {
   rgb: 'RGB',
@@ -53,9 +45,9 @@ const alphaEnabled = from === 'rgba' || (from === 'hex' && to === 'rgba');
 const checkerTrack = 'repeating-conic-gradient(#d4d4d4 0% 25%, #ffffff 0% 50%) 50% / 12px 12px';
 
 const rgbChannels: ChannelDef[] = [
-  { key: 'r', label: 'Red', min: 0, max: 255, step: '1', defaultValue: 255 },
-  { key: 'g', label: 'Green', min: 0, max: 255, step: '1', defaultValue: 87 },
-  { key: 'b', label: 'Blue', min: 0, max: 255, step: '1', defaultValue: 51 },
+  { key: 'r', label: 'Red', min: 0, max: 255, step: '1' },
+  { key: 'g', label: 'Green', min: 0, max: 255, step: '1' },
+  { key: 'b', label: 'Blue', min: 0, max: 255, step: '1' },
 ];
 const alphaChannel: ChannelDef = {
   key: 'a',
@@ -63,7 +55,6 @@ const alphaChannel: ChannelDef = {
   min: 0,
   max: 1,
   step: '0.01',
-  defaultValue: 1,
 };
 
 function getChannelDefs(format: InputFormat, withAlpha: boolean): ChannelDef[] {
@@ -72,57 +63,31 @@ function getChannelDefs(format: InputFormat, withAlpha: boolean): ChannelDef[] {
   if (format === 'hex') return withAlpha ? [...rgbChannels, alphaChannel] : rgbChannels;
   if (format === 'hsl') {
     return [
-      { key: 'h', label: 'Hue', min: 0, max: 360, step: '1', defaultValue: 11 },
-      { key: 's', label: 'Saturation', min: 0, max: 100, step: '1', defaultValue: 100 },
-      { key: 'l', label: 'Lightness', min: 0, max: 100, step: '1', defaultValue: 60 },
+      { key: 'h', label: 'Hue', min: 0, max: 360, step: '1' },
+      { key: 's', label: 'Saturation', min: 0, max: 100, step: '1' },
+      { key: 'l', label: 'Lightness', min: 0, max: 100, step: '1' },
     ];
   }
   if (format === 'hsv') {
     return [
-      { key: 'h', label: 'Hue', min: 0, max: 360, step: '1', defaultValue: 11 },
-      { key: 's', label: 'Saturation', min: 0, max: 100, step: '1', defaultValue: 80 },
-      { key: 'v', label: 'Value', min: 0, max: 100, step: '1', defaultValue: 100 },
+      { key: 'h', label: 'Hue', min: 0, max: 360, step: '1' },
+      { key: 's', label: 'Saturation', min: 0, max: 100, step: '1' },
+      { key: 'v', label: 'Value', min: 0, max: 100, step: '1' },
     ];
   }
   return [
-    { key: 'c', label: 'Cyan', min: 0, max: 100, step: '1', defaultValue: 0 },
-    { key: 'm', label: 'Magenta', min: 0, max: 100, step: '1', defaultValue: 66 },
-    { key: 'y', label: 'Yellow', min: 0, max: 100, step: '1', defaultValue: 80 },
-    { key: 'k', label: 'Black', min: 0, max: 100, step: '1', defaultValue: 0 },
+    { key: 'c', label: 'Cyan', min: 0, max: 100, step: '1' },
+    { key: 'm', label: 'Magenta', min: 0, max: 100, step: '1' },
+    { key: 'y', label: 'Yellow', min: 0, max: 100, step: '1' },
+    { key: 'k', label: 'Black', min: 0, max: 100, step: '1' },
   ];
 }
 
 const channelDefs = getChannelDefs(from, alphaEnabled);
-
-function numberOr(value: unknown, fallback: number): number {
-  const num = Number(value);
-  return Number.isFinite(num) ? num : fallback;
-}
-
-function clampChannel(value: unknown, min: number, max: number, fallback: number, round = false): number {
-  const num = numberOr(value, fallback);
-  const clamped = clamp(num, min, max);
-  return round ? Math.round(clamped) : clamped;
-}
-
-let initialState: State;
-if (from === 'hex') {
-  const parsed = hexToRgba(initialValue) ?? { r: 255, g: 87, b: 51, a: 1 };
-  initialState = { r: parsed.r, g: parsed.g, b: parsed.b };
-  if (alphaEnabled) initialState.a = Number(parsed.a.toFixed(3));
-} else {
-  initialState = {};
-  channelDefs.forEach((def, index) => {
-    const raw = initialChannels[index];
-    if (def.key === 'a') {
-      initialState[def.key] = clampChannel(raw, 0, 1, def.defaultValue);
-    } else if (from === 'rgb' || from === 'rgba') {
-      initialState[def.key] = clampChannel(raw, 0, 255, def.defaultValue, true);
-    } else {
-      initialState[def.key] = clampChannel(raw, def.min, def.max, def.defaultValue);
-    }
-  });
-}
+const zeroState: State = {};
+channelDefs.forEach((def) => {
+  zeroState[def.key] = 0;
+});
 
 function getRgb(state: State): RGB {
   if (from === 'hsl') return hslToRgb(state.h, state.s, state.l);
@@ -232,12 +197,7 @@ function channelGradient(key: string, state: State): string {
   return gradientFromStops(stops);
 }
 
-const initialRgb = getRgb(initialState);
-const initialAlpha = getAlpha(initialState);
-const initialFormats = formatColorCodes(initialRgb.r, initialRgb.g, initialRgb.b);
-const initialInputValue = formatInputValue(initialState);
-const initialOutputValue = formatOutputValue(initialRgb, initialAlpha);
-const previewTextColor = getPreviewTextColor(initialRgb, initialAlpha);
+const emptyPreviewText = 'Enter a color to see the result';
 
 const inputLabel = `Enter ${formatLabels[from]} value`;
 const inputPlaceholder =
@@ -277,8 +237,7 @@ const outputValueClass =
 
 const channelRows = channelDefs.map((def) => ({
   ...def,
-  value: initialState[def.key],
-  gradient: channelGradient(def.key, initialState),
+  gradient: channelGradient(def.key, zeroState),
   sliderAria:
     from === 'rgb'
       ? `${def.label} channel slider, 0 to 255`
@@ -294,13 +253,7 @@ const channelGridClass =
     ? 'grid grid-cols-[44px_minmax(0,1fr)_56px] items-center gap-3'
     : 'grid grid-cols-[84px_minmax(0,1fr)_56px] items-center gap-3';
 
-const previewClass = alphaEnabled
-  ? 'rgb-converter-preview-alpha flex min-h-[160px] flex-1 flex-col justify-end rounded-[10px] border border-hairline p-4 transition-[background-color] sm:p-5'
-  : 'flex min-h-[160px] flex-1 flex-col justify-end rounded-[10px] border border-hairline p-4 transition-[background-color] sm:p-5';
-const previewStyle = alphaEnabled
-  ? `color: ${previewTextColor}; --preview-overlay: rgba(${initialRgb.r}, ${initialRgb.g}, ${initialRgb.b}, ${initialAlpha});`
-  : `background-color: ${initialFormats.rgb}; color: ${previewTextColor};`;
-const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
+const previewClass = `${alphaEnabled ? 'rgb-converter-preview-alpha ' : ''}rgb-converter-preview-empty flex min-h-[160px] flex-1 flex-col justify-end rounded-[10px] border border-hairline p-4 transition-[background-color] sm:p-5`;
 ---
 
 <div
@@ -308,7 +261,6 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
   data-rgb-converter
   data-from={from}
   data-to={to}
-  data-initial-values={initialValues}
   data-error-message={inputErrorMessage}
 >
   <div class="rounded-[12px] border border-hairline bg-canvas-elevated shadow-whisper">
@@ -320,7 +272,6 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
             <input
               id="rc-paste"
               type="text"
-              value={initialInputValue}
               placeholder={inputPlaceholder}
               spellcheck="false"
               autocomplete="off"
@@ -331,6 +282,7 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
               id="rc-copy-rgb"
               type="button"
               aria-label={`Copy ${formatLabels[from]}`}
+              disabled
               class="flex w-[76px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas px-2 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
             >
               Copy
@@ -350,7 +302,7 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
                 min={row.min}
                 max={row.max}
                 step={row.step}
-                value={row.value}
+                value={row.min}
                 aria-label={row.sliderAria}
                 class="rgb-converter-slider w-full min-w-0"
                 style={`--rgb-track: ${row.gradient};`}
@@ -363,7 +315,6 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
                 min={row.min}
                 max={row.max}
                 step={row.step}
-                value={row.value}
                 aria-label={row.numberAria}
                 class="rgb-converter-number w-[56px] min-w-0 rounded-[6px] border border-hairline bg-canvas px-1 py-2 text-center font-mono text-sm text-ink focus:border-link focus:outline-none"
               />
@@ -373,15 +324,16 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
       </div>
 
       <div class="flex h-full min-w-0 flex-col gap-3">
-        <div id="rc-preview" class={previewClass} style={previewStyle}>
+        <div id="rc-preview" class={previewClass}>
           <p class="text-xs font-medium">{outputLabel}</p>
-          <p id="rc-output" class={outputValueClass}>{initialOutputValue}</p>
+          <p id="rc-output" class={outputValueClass}>{emptyPreviewText}</p>
         </div>
 
         <button
           id="rc-copy-output"
           type="button"
           aria-label={copyOutputAriaLabel}
+          disabled
           class="w-full cursor-pointer rounded-[6px] bg-primary px-3 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
         >
           {copyOutputLabel}
@@ -416,7 +368,6 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
     min: number;
     max: number;
     step: string;
-    defaultValue: number;
   }
 
   const root = document.querySelector<HTMLElement>('[data-rgb-converter]');
@@ -435,12 +386,13 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
     };
     const copyOutputLabel = `Copy ${outputLabels[to]}`;
     const errorMessage = root.dataset.errorMessage ?? '';
+    const emptyPreviewText = 'Enter a color to see the result';
     const checkerTrack = 'repeating-conic-gradient(#d4d4d4 0% 25%, #ffffff 0% 50%) 50% / 12px 12px';
 
     const rgbChannels: ChannelDef[] = [
-      { key: 'r', label: 'Red', min: 0, max: 255, step: '1', defaultValue: 255 },
-      { key: 'g', label: 'Green', min: 0, max: 255, step: '1', defaultValue: 87 },
-      { key: 'b', label: 'Blue', min: 0, max: 255, step: '1', defaultValue: 51 },
+      { key: 'r', label: 'Red', min: 0, max: 255, step: '1' },
+      { key: 'g', label: 'Green', min: 0, max: 255, step: '1' },
+      { key: 'b', label: 'Blue', min: 0, max: 255, step: '1' },
     ];
     const alphaChannel: ChannelDef = {
       key: 'a',
@@ -448,7 +400,6 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
       min: 0,
       max: 1,
       step: '0.01',
-      defaultValue: 1,
     };
 
     function getChannelDefs(format: InputFormat, withAlpha: boolean): ChannelDef[] {
@@ -457,33 +408,32 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
       if (format === 'hex') return withAlpha ? [...rgbChannels, alphaChannel] : rgbChannels;
       if (format === 'hsl') {
         return [
-          { key: 'h', label: 'Hue', min: 0, max: 360, step: '1', defaultValue: 11 },
-          { key: 's', label: 'Saturation', min: 0, max: 100, step: '1', defaultValue: 100 },
-          { key: 'l', label: 'Lightness', min: 0, max: 100, step: '1', defaultValue: 60 },
+          { key: 'h', label: 'Hue', min: 0, max: 360, step: '1' },
+          { key: 's', label: 'Saturation', min: 0, max: 100, step: '1' },
+          { key: 'l', label: 'Lightness', min: 0, max: 100, step: '1' },
         ];
       }
       if (format === 'hsv') {
         return [
-          { key: 'h', label: 'Hue', min: 0, max: 360, step: '1', defaultValue: 11 },
-          { key: 's', label: 'Saturation', min: 0, max: 100, step: '1', defaultValue: 80 },
-          { key: 'v', label: 'Value', min: 0, max: 100, step: '1', defaultValue: 100 },
+          { key: 'h', label: 'Hue', min: 0, max: 360, step: '1' },
+          { key: 's', label: 'Saturation', min: 0, max: 100, step: '1' },
+          { key: 'v', label: 'Value', min: 0, max: 100, step: '1' },
         ];
       }
       return [
-        { key: 'c', label: 'Cyan', min: 0, max: 100, step: '1', defaultValue: 0 },
-        { key: 'm', label: 'Magenta', min: 0, max: 100, step: '1', defaultValue: 66 },
-        { key: 'y', label: 'Yellow', min: 0, max: 100, step: '1', defaultValue: 80 },
-        { key: 'k', label: 'Black', min: 0, max: 100, step: '1', defaultValue: 0 },
+        { key: 'c', label: 'Cyan', min: 0, max: 100, step: '1' },
+        { key: 'm', label: 'Magenta', min: 0, max: 100, step: '1' },
+        { key: 'y', label: 'Yellow', min: 0, max: 100, step: '1' },
+        { key: 'k', label: 'Black', min: 0, max: 100, step: '1' },
       ];
     }
 
     const channelDefs = getChannelDefs(from, alphaEnabled);
-    const initialValues = (root.dataset.initialValues ?? '').split(',').map((value) => Number(value));
     const currentState: State = {};
-    channelDefs.forEach((def, index) => {
-      const value = initialValues[index];
-      currentState[def.key] = Number.isFinite(value) ? value : def.defaultValue;
+    channelDefs.forEach((def) => {
+      currentState[def.key] = 0;
     });
+    let hasResult = false;
 
     const pasteInput = root.querySelector<HTMLInputElement>('#rc-paste');
     const errorEl = root.querySelector<HTMLParagraphElement>('#rc-error');
@@ -510,6 +460,11 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
       input: undefined,
       output: undefined,
     };
+
+    function setCopyButtonsDisabled(disabled: boolean) {
+      if (outputCopyButton) outputCopyButton.disabled = disabled;
+      if (inputCopyButton) inputCopyButton.disabled = disabled;
+    }
 
     function getRgb(state: State): RGB {
       if (from === 'hsl') return hslToRgb(state.h, state.s, state.l);
@@ -652,11 +607,37 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
     }
 
     function renderColor(options: { updateInput: boolean }) {
+      if (!hasResult) {
+        if (preview) {
+          preview.classList.add('rgb-converter-preview-empty');
+          preview.style.backgroundColor = '';
+          preview.style.color = '';
+          preview.style.removeProperty('--preview-overlay');
+        }
+        if (outputEl) outputEl.textContent = emptyPreviewText;
+        setCopyButtonsDisabled(true);
+        if (options.updateInput && pasteInput) {
+          pasteInput.value = '';
+          inputDirty = false;
+        }
+        channelDefs.forEach((def) => {
+          const slider = slidersByChannel.get(def.key);
+          if (slider) {
+            slider.value = String(def.min);
+            slider.style.setProperty('--rgb-track', getGradientForChannel(def.key));
+          }
+          const numberInput = numberInputsByChannel.get(def.key);
+          if (numberInput) numberInput.value = '';
+        });
+        return;
+      }
+
       const rgb = getRgb(currentState);
       const alpha = getAlpha(currentState);
       const formats = formatColorCodes(rgb.r, rgb.g, rgb.b);
 
       if (preview) {
+        preview.classList.remove('rgb-converter-preview-empty');
         if (alphaEnabled) {
           preview.style.backgroundColor = '';
           preview.style.setProperty('--preview-overlay', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`);
@@ -667,6 +648,7 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
         }
       }
       if (outputEl) outputEl.textContent = getOutputValue(rgb, alpha);
+      setCopyButtonsDisabled(false);
 
       if (options.updateInput) {
         setInputError(false);
@@ -677,7 +659,7 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
       }
 
       channelDefs.forEach((def) => {
-        const value = currentState[def.key] ?? def.defaultValue;
+        const value = currentState[def.key] ?? 0;
         const slider = slidersByChannel.get(def.key);
         if (slider) {
           slider.value = String(value);
@@ -704,27 +686,46 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
       const numberInput = numberInputsByChannel.get(def.key);
 
       slider?.addEventListener('input', () => {
-        currentState[def.key] = clampStateValue(def, Number(slider.value));
+        const value = Number(slider.value);
+        if (!Number.isFinite(value)) return;
+        currentState[def.key] = clampStateValue(def, value);
+        hasResult = true;
         renderColor({ updateInput: true });
       });
 
       numberInput?.addEventListener('input', () => {
         const raw = numberInput.value.trim();
-        if (raw === '') return;
+        if (raw === '') {
+          if (!hasResult) return;
+          currentState[def.key] = def.min;
+          renderColor({ updateInput: true });
+          return;
+        }
         const parsed = Number(raw);
         if (!Number.isFinite(parsed)) return;
         currentState[def.key] = clampStateValue(def, parsed);
+        hasResult = true;
         renderColor({ updateInput: true });
       });
 
       const normalizeNumber = () => {
-        const raw = numberInput?.value.trim() ?? '';
-        const parsed = raw === '' ? Number.NaN : Number(raw);
-        const next = Number.isFinite(parsed)
-          ? clampStateValue(def, parsed)
-          : (currentState[def.key] ?? def.defaultValue);
-        currentState[def.key] = next;
-        if (numberInput) numberInput.value = String(next);
+        if (!numberInput) return;
+        const raw = numberInput.value.trim();
+        if (raw === '') {
+          if (!hasResult) return;
+          currentState[def.key] = def.min;
+          numberInput.value = String(def.min);
+          renderColor({ updateInput: true });
+          return;
+        }
+        const parsed = Number(raw);
+        if (!Number.isFinite(parsed)) {
+          numberInput.value = hasResult ? String(currentState[def.key] ?? 0) : '';
+          return;
+        }
+        currentState[def.key] = clampStateValue(def, parsed);
+        hasResult = true;
+        numberInput.value = String(currentState[def.key]);
         renderColor({ updateInput: true });
       };
 
@@ -884,7 +885,28 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
       return parseCmykInput(value);
     }
 
+    function applyParsedState(parsed: State) {
+      channelDefs.forEach((def) => {
+        currentState[def.key] = parsed[def.key] ?? 0;
+      });
+      hasResult = true;
+    }
+
+    function resetToEmpty() {
+      hasResult = false;
+      channelDefs.forEach((def) => {
+        currentState[def.key] = 0;
+      });
+      inputDirty = false;
+      setInputError(false);
+      renderColor({ updateInput: true });
+    }
+
     pasteInput?.addEventListener('input', () => {
+      if (!pasteInput.value.trim()) {
+        resetToEmpty();
+        return;
+      }
       inputDirty = true;
       const parsed = parseInputValue(pasteInput.value);
       if (!parsed) {
@@ -892,18 +914,20 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
         return;
       }
       setInputError(false);
-      Object.keys(currentState).forEach((key) => delete currentState[key]);
-      Object.assign(currentState, parsed);
+      applyParsedState(parsed);
       renderColor({ updateInput: false });
     });
 
     pasteInput?.addEventListener('blur', () => {
       if (!inputDirty) return;
+      if (!pasteInput.value.trim()) {
+        resetToEmpty();
+        return;
+      }
       const parsed = parseInputValue(pasteInput.value);
       if (!parsed) return;
       setInputError(false);
-      Object.keys(currentState).forEach((key) => delete currentState[key]);
-      Object.assign(currentState, parsed);
+      applyParsedState(parsed);
       pasteInput.value = getInputValue(currentState);
       inputDirty = false;
       renderColor({ updateInput: false });
@@ -929,12 +953,14 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
     }
 
     outputCopyButton?.addEventListener('click', () => {
+      if (!hasResult) return;
       const rgb = getRgb(currentState);
       const alpha = getAlpha(currentState);
       void copyValue(outputCopyButton, getOutputValue(rgb, alpha), copyOutputLabel, 'output');
     });
 
     inputCopyButton?.addEventListener('click', () => {
+      if (!hasResult) return;
       void copyValue(inputCopyButton, getInputValue(currentState), 'Copy', 'input');
     });
 
@@ -1016,5 +1042,24 @@ const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
       linear-gradient(var(--preview-overlay), var(--preview-overlay)),
       repeating-conic-gradient(#d4d4d4 0% 25%, #ffffff 0% 50%);
     background-size: auto, 12px 12px;
+  }
+
+  .rgb-converter-preview-empty {
+    background-color: var(--color-canvas);
+    background-image: none;
+    color: var(--color-body);
+  }
+
+  .rgb-converter-preview-empty #rc-output {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.5;
+  }
+
+  .rgb-converter button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
   }
 </style>
