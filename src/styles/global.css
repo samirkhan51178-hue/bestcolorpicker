@@ -84,7 +84,7 @@
   }
 
   /* Light theme only overrides (dark theme remains unchanged) */
-  :root:not(.dark) input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+  :root:not(.dark) input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not(.rgb-converter-field),
   :root:not(.dark) select,
   :root:not(.dark) textarea {
     background-color: #ffffff;
@@ -95,6 +95,37 @@
   :root:not(.dark) textarea::placeholder {
     color: #71717a;
   }
+}
+
+/* Converter card fields: dim neutral border, brighter on hover/focus/active */
+.rgb-converter-field {
+  border-width: 1.5px;
+  border-color: rgba(0, 0, 0, 0.12);
+  transition: border-color 0.2s ease;
+}
+
+.rgb-converter-field:hover,
+.rgb-converter-field:focus,
+.rgb-converter-field:focus-visible,
+.rgb-converter-field:active {
+  border-color: rgba(0, 0, 0, 0.3);
+  outline: none;
+  box-shadow: none;
+}
+
+:root.dark .rgb-converter-field {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+:root.dark .rgb-converter-field:hover,
+:root.dark .rgb-converter-field:focus,
+:root.dark .rgb-converter-field:focus-visible,
+:root.dark .rgb-converter-field:active {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+:root:not(.dark) .rgb-converter-field {
+  background-color: #ffffff;
 }
 
 /* Light theme secondary panels, result rows, disabled buttons, and empty converter preview */

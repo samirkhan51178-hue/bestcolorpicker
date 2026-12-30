@@ -116,7 +116,7 @@ const webAppSchema =
           {page.colors.map((color, index) => (
             <button
               type="button"
-              class="color-tile group flex cursor-pointer flex-col overflow-hidden rounded-[12px] border border-hairline bg-canvas text-left transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+              class="color-tile group flex cursor-pointer flex-col overflow-hidden rounded-[12px] border-2 bg-canvas text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
               data-color-tile
               data-hex={color.hex}
               data-name={color.name}
@@ -140,7 +140,7 @@ const webAppSchema =
         </div>
       </section>
 
-      <aside class="order-1 h-fit min-w-0 lg:sticky lg:top-20 lg:order-2" aria-label="Selected color">
+      <aside class="order-1 h-fit min-w-0 scroll-mt-20 lg:sticky lg:top-20 lg:order-2" aria-label="Selected color">
         <p class="text-sm text-mute">Selected color</p>
         <div
           id="selected-preview"
@@ -384,9 +384,26 @@ const webAppSchema =
 </ToolLayout>
 
 <style>
+  .color-tile {
+    --color-tile-border: rgba(0, 0, 0, 0.08);
+    --color-tile-border-selected: rgba(0, 0, 0, 0.28);
+    --color-tile-border-hover: rgba(0, 0, 0, 0.38);
+    border-color: var(--color-tile-border);
+  }
+
+  :global(.dark) .color-tile {
+    --color-tile-border: rgba(255, 255, 255, 0.07);
+    --color-tile-border-selected: rgba(255, 255, 255, 0.28);
+    --color-tile-border-hover: rgba(255, 255, 255, 0.38);
+  }
+
+  .color-tile:hover,
+  .color-tile:focus-visible {
+    border-color: var(--color-tile-border-hover);
+  }
+
   .color-tile[aria-pressed='true'] {
-    border-color: var(--color-mute);
-    box-shadow: 0 0 0 1px var(--color-mute);
+    border-color: var(--color-tile-border-selected);
   }
 </style>
 
@@ -422,6 +439,17 @@ import { hexToRgb, rgbToHsl } from '../lib/color';
       if (pickerLink) pickerLink.href = `/?color=${hex.replace('#', '')}`;
 
       tiles.forEach((item) => item.setAttribute('aria-pressed', String(item === tile)));
+
+      if (window.matchMedia('(max-width: 1023px)').matches) {
+        const selectedPanel = preview.closest('aside');
+        if (selectedPanel) {
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          selectedPanel.scrollIntoView({
+            behavior: reduceMotion ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        }
+      }
     };
 
     tiles.forEach((tile) => {

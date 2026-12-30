@@ -276,7 +276,7 @@ const previewClass = `${alphaEnabled ? 'rgb-converter-preview-alpha ' : ''}rgb-c
               spellcheck="false"
               autocomplete="off"
               aria-label={`Paste ${formatLabels[from]} color`}
-              class="min-w-0 flex-1 rounded-[6px] border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink placeholder:text-faint focus:border-link focus:outline-none"
+              class="rgb-converter-field min-w-0 flex-1 rounded-[6px] border bg-canvas px-3 py-2 font-mono text-sm text-ink placeholder:text-faint focus:outline-none"
             />
             <button
               id="rc-copy-rgb"
@@ -316,7 +316,7 @@ const previewClass = `${alphaEnabled ? 'rgb-converter-preview-alpha ' : ''}rgb-c
                 max={row.max}
                 step={row.step}
                 aria-label={row.numberAria}
-                class="rgb-converter-number w-[56px] min-w-0 rounded-[6px] border border-hairline bg-canvas px-1 py-2 text-center font-mono text-sm text-ink focus:border-link focus:outline-none"
+                class="rgb-converter-field rgb-converter-number w-[56px] min-w-0 rounded-[6px] border bg-canvas px-1 py-2 text-center font-mono text-sm text-ink focus:outline-none"
               />
             </div>
           ))}
