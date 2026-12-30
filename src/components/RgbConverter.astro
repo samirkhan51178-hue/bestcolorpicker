@@ -1,94 +1,336 @@
 ---
-import { clamp, formatColorCodes, rgbToHsv, type RGB } from '../lib/color';
+import {
+  clamp,
+  cmykToRgb,
+  formatColorCodes,
+  formatRgba,
+  hexToRgba,
+  hslToRgb,
+  hsvToRgb,
+  rgbToHsv,
+  rgbaToHex,
+  type RGB,
+} from '../lib/color';
 import { getContrastTextColor } from '../lib/swatchStrip';
 
-type OutputFormat = 'hex' | 'hsl' | 'hsv' | 'cmyk';
+type InputFormat = 'rgb' | 'hex' | 'rgba' | 'hsl' | 'hsv' | 'cmyk';
+type OutputFormat = 'hex' | 'rgb' | 'rgba' | 'hsl' | 'hsv' | 'cmyk';
+type State = Record<string, number>;
 
-interface Props {
-  to?: OutputFormat;
-  initialChannels?: number[];
+interface ChannelDef {
+  key: string;
+  label: string;
+  min: number;
+  max: number;
+  step: string;
+  defaultValue: number;
 }
 
-const { to = 'hex', initialChannels = [255, 87, 51] } = Astro.props;
+interface Props {
+  from?: InputFormat;
+  to?: OutputFormat;
+  initialChannels?: number[];
+  initialValue?: string;
+}
 
-const outputLabels: Record<OutputFormat, string> = {
+const {
+  from = 'rgb',
+  to = 'hex',
+  initialChannels = [],
+  initialValue = '#FF5733',
+} = Astro.props;
+
+const formatLabels: Record<InputFormat, string> = {
+  rgb: 'RGB',
   hex: 'HEX',
+  rgba: 'RGBA',
   hsl: 'HSL',
   hsv: 'HSV',
   cmyk: 'CMYK',
 };
 
-const initialRgb: RGB = {
-  r: clamp(Math.round(initialChannels[0] ?? 255), 0, 255),
-  g: clamp(Math.round(initialChannels[1] ?? 87), 0, 255),
-  b: clamp(Math.round(initialChannels[2] ?? 51), 0, 255),
+const alphaEnabled = from === 'rgba' || (from === 'hex' && to === 'rgba');
+const checkerTrack = 'repeating-conic-gradient(#d4d4d4 0% 25%, #ffffff 0% 50%) 50% / 12px 12px';
+
+const rgbChannels: ChannelDef[] = [
+  { key: 'r', label: 'Red', min: 0, max: 255, step: '1', defaultValue: 255 },
+  { key: 'g', label: 'Green', min: 0, max: 255, step: '1', defaultValue: 87 },
+  { key: 'b', label: 'Blue', min: 0, max: 255, step: '1', defaultValue: 51 },
+];
+const alphaChannel: ChannelDef = {
+  key: 'a',
+  label: 'Alpha',
+  min: 0,
+  max: 1,
+  step: '0.01',
+  defaultValue: 1,
 };
 
-const formats = formatColorCodes(initialRgb.r, initialRgb.g, initialRgb.b);
-const initialHsv = rgbToHsv(initialRgb.r, initialRgb.g, initialRgb.b);
-const previewTextColor = getContrastTextColor(initialRgb);
+function getChannelDefs(format: InputFormat, withAlpha: boolean): ChannelDef[] {
+  if (format === 'rgb') return rgbChannels;
+  if (format === 'rgba') return [...rgbChannels, alphaChannel];
+  if (format === 'hex') return withAlpha ? [...rgbChannels, alphaChannel] : rgbChannels;
+  if (format === 'hsl') {
+    return [
+      { key: 'h', label: 'Hue', min: 0, max: 360, step: '1', defaultValue: 11 },
+      { key: 's', label: 'Saturation', min: 0, max: 100, step: '1', defaultValue: 100 },
+      { key: 'l', label: 'Lightness', min: 0, max: 100, step: '1', defaultValue: 60 },
+    ];
+  }
+  if (format === 'hsv') {
+    return [
+      { key: 'h', label: 'Hue', min: 0, max: 360, step: '1', defaultValue: 11 },
+      { key: 's', label: 'Saturation', min: 0, max: 100, step: '1', defaultValue: 80 },
+      { key: 'v', label: 'Value', min: 0, max: 100, step: '1', defaultValue: 100 },
+    ];
+  }
+  return [
+    { key: 'c', label: 'Cyan', min: 0, max: 100, step: '1', defaultValue: 0 },
+    { key: 'm', label: 'Magenta', min: 0, max: 100, step: '1', defaultValue: 66 },
+    { key: 'y', label: 'Yellow', min: 0, max: 100, step: '1', defaultValue: 80 },
+    { key: 'k', label: 'Black', min: 0, max: 100, step: '1', defaultValue: 0 },
+  ];
+}
 
-const outputLabel = outputLabels[to];
+const channelDefs = getChannelDefs(from, alphaEnabled);
+
+function numberOr(value: unknown, fallback: number): number {
+  const num = Number(value);
+  return Number.isFinite(num) ? num : fallback;
+}
+
+function clampChannel(value: unknown, min: number, max: number, fallback: number, round = false): number {
+  const num = numberOr(value, fallback);
+  const clamped = clamp(num, min, max);
+  return round ? Math.round(clamped) : clamped;
+}
+
+let initialState: State;
+if (from === 'hex') {
+  const parsed = hexToRgba(initialValue) ?? { r: 255, g: 87, b: 51, a: 1 };
+  initialState = { r: parsed.r, g: parsed.g, b: parsed.b };
+  if (alphaEnabled) initialState.a = Number(parsed.a.toFixed(3));
+} else {
+  initialState = {};
+  channelDefs.forEach((def, index) => {
+    const raw = initialChannels[index];
+    if (def.key === 'a') {
+      initialState[def.key] = clampChannel(raw, 0, 1, def.defaultValue);
+    } else if (from === 'rgb' || from === 'rgba') {
+      initialState[def.key] = clampChannel(raw, 0, 255, def.defaultValue, true);
+    } else {
+      initialState[def.key] = clampChannel(raw, def.min, def.max, def.defaultValue);
+    }
+  });
+}
+
+function getRgb(state: State): RGB {
+  if (from === 'hsl') return hslToRgb(state.h, state.s, state.l);
+  if (from === 'hsv') return hsvToRgb(state.h, state.s, state.v);
+  if (from === 'cmyk') return cmykToRgb(state.c, state.m, state.y, state.k);
+  return { r: state.r, g: state.g, b: state.b };
+}
+
+function getAlpha(state: State): number {
+  return alphaEnabled ? clamp(state.a ?? 1, 0, 1) : 1;
+}
+
+function formatInputValue(state: State): string {
+  if (from === 'hex') {
+    return rgbaToHex(state.r, state.g, state.b, alphaEnabled ? getAlpha(state) : 1);
+  }
+  if (from === 'rgb') return `rgb(${state.r}, ${state.g}, ${state.b})`;
+  if (from === 'rgba') return formatRgba(state.r, state.g, state.b, getAlpha(state));
+  if (from === 'hsl') return `hsl(${state.h}, ${state.s}%, ${state.l}%)`;
+  if (from === 'hsv') return `hsv(${state.h}, ${state.s}%, ${state.v}%)`;
+  return `cmyk(${state.c}%, ${state.m}%, ${state.y}%, ${state.k}%)`;
+}
+
+function formatOutputValue(rgb: RGB, alpha: number): string {
+  const formats = formatColorCodes(rgb.r, rgb.g, rgb.b);
+  switch (to) {
+    case 'hex':
+      return rgbaToHex(rgb.r, rgb.g, rgb.b, alpha);
+    case 'rgb':
+      return formats.rgb;
+    case 'rgba':
+      return formatRgba(rgb.r, rgb.g, rgb.b, alpha);
+    case 'hsl':
+      return formats.hsl;
+    case 'hsv': {
+      const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+      return `hsv(${hsv.h}, ${hsv.s}%, ${hsv.v}%)`;
+    }
+    case 'cmyk':
+    default:
+      return formats.cmyk;
+  }
+}
+
+function getPreviewTextColor(rgb: RGB, alpha: number): '#000000' | '#FFFFFF' {
+  const a = clamp(alpha, 0, 1);
+  const blend = (channel: number) => Math.round(channel * a + 238 * (1 - a));
+  return getContrastTextColor({ r: blend(rgb.r), g: blend(rgb.g), b: blend(rgb.b) });
+}
+
+function rgbCss(rgb: RGB): string {
+  return `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+}
+
+function gradientFromStops(stops: string[]): string {
+  return `linear-gradient(to right, ${stops.join(', ')})`;
+}
+
+function channelGradient(key: string, state: State): string {
+  if (key === 'r') {
+    return `linear-gradient(to right, rgb(0, ${state.g}, ${state.b}), rgb(255, ${state.g}, ${state.b}))`;
+  }
+  if (key === 'g') {
+    return `linear-gradient(to right, rgb(${state.r}, 0, ${state.b}), rgb(${state.r}, 255, ${state.b}))`;
+  }
+  if (key === 'b') {
+    return `linear-gradient(to right, rgb(${state.r}, ${state.g}, 0), rgb(${state.r}, ${state.g}, 255))`;
+  }
+  if (key === 'a') {
+    return `linear-gradient(to right, rgba(${state.r}, ${state.g}, ${state.b}, 0), rgba(${state.r}, ${state.g}, ${state.b}, 1)), ${checkerTrack}`;
+  }
+
+  if (from === 'hsl') {
+    const stops: string[] = [];
+    if (key === 'h') {
+      for (let value = 0; value <= 360; value += 30) stops.push(rgbCss(hslToRgb(value, state.s, state.l)));
+    } else if (key === 's') {
+      for (let value = 0; value <= 100; value += 10) stops.push(rgbCss(hslToRgb(state.h, value, state.l)));
+    } else {
+      for (let value = 0; value <= 100; value += 10) stops.push(rgbCss(hslToRgb(state.h, state.s, value)));
+    }
+    return gradientFromStops(stops);
+  }
+
+  if (from === 'hsv') {
+    const stops: string[] = [];
+    if (key === 'h') {
+      for (let value = 0; value <= 360; value += 30) stops.push(rgbCss(hsvToRgb(value, state.s, state.v)));
+    } else if (key === 's') {
+      for (let value = 0; value <= 100; value += 10) stops.push(rgbCss(hsvToRgb(state.h, value, state.v)));
+    } else {
+      for (let value = 0; value <= 100; value += 10) stops.push(rgbCss(hsvToRgb(state.h, state.s, value)));
+    }
+    return gradientFromStops(stops);
+  }
+
+  const stops: string[] = [];
+  if (key === 'c') {
+    for (let value = 0; value <= 100; value += 10) stops.push(rgbCss(cmykToRgb(value, state.m, state.y, state.k)));
+  } else if (key === 'm') {
+    for (let value = 0; value <= 100; value += 10) stops.push(rgbCss(cmykToRgb(state.c, value, state.y, state.k)));
+  } else if (key === 'y') {
+    for (let value = 0; value <= 100; value += 10) stops.push(rgbCss(cmykToRgb(state.c, state.m, value, state.k)));
+  } else {
+    for (let value = 0; value <= 100; value += 10) stops.push(rgbCss(cmykToRgb(state.c, state.m, state.y, value)));
+  }
+  return gradientFromStops(stops);
+}
+
+const initialRgb = getRgb(initialState);
+const initialAlpha = getAlpha(initialState);
+const initialFormats = formatColorCodes(initialRgb.r, initialRgb.g, initialRgb.b);
+const initialInputValue = formatInputValue(initialState);
+const initialOutputValue = formatOutputValue(initialRgb, initialAlpha);
+const previewTextColor = getPreviewTextColor(initialRgb, initialAlpha);
+
+const inputLabel = `Enter ${formatLabels[from]} value`;
+const inputPlaceholder =
+  from === 'rgb'
+    ? 'rgb(160, 205, 130)'
+    : from === 'rgba'
+      ? 'rgba(255, 87, 51, 0.5)'
+      : from === 'hex'
+        ? '#FF5733'
+        : from === 'hsl'
+          ? 'hsl(11, 100%, 60%)'
+          : from === 'hsv'
+            ? 'hsv(11, 80%, 100%)'
+            : 'cmyk(0%, 66%, 80%, 0%)';
+
+const errorMessages: Record<InputFormat, string> = {
+  rgb: 'Enter RGB like rgb(160, 205, 130).',
+  hex: alphaEnabled
+    ? 'Enter HEX like #FF5733, #FF573380, or F53.'
+    : 'Enter HEX like #FF5733 or F53.',
+  rgba: 'Enter RGBA like rgba(255, 87, 51, 0.5).',
+  hsl: 'Enter HSL like hsl(11, 100%, 60%).',
+  hsv: 'Enter HSV like hsv(11, 80%, 100%).',
+  cmyk: 'Enter CMYK like cmyk(0%, 66%, 80%, 0%).',
+};
+const inputErrorMessage = errorMessages[from];
+
+const outputLabel = formatLabels[to];
 const copyOutputLabel = `Copy ${outputLabel}`;
 const copyOutputAriaLabel = `Copy ${outputLabel} code`;
-const initialOutputValue =
-  to === 'hex'
-    ? formats.hex
-    : to === 'hsl'
-      ? formats.hsl
-      : to === 'cmyk'
-        ? formats.cmyk
-        : `hsv(${initialHsv.h}, ${initialHsv.s}%, ${initialHsv.v}%)`;
 const outputValueClass =
   to === 'hex'
     ? 'mt-1 font-mono text-3xl font-bold tracking-tight sm:text-4xl'
-    : to === 'cmyk'
+    : to === 'cmyk' || to === 'rgba'
       ? 'mt-1 break-words font-mono text-base font-bold tracking-tight sm:text-2xl md:text-lg lg:text-2xl'
       : 'mt-1 break-words font-mono text-xl font-bold tracking-tight sm:text-2xl';
 
-const channels = [
-  { key: 'r' as const, label: 'Red' },
-  { key: 'g' as const, label: 'Green' },
-  { key: 'b' as const, label: 'Blue' },
-];
+const channelRows = channelDefs.map((def) => ({
+  ...def,
+  value: initialState[def.key],
+  gradient: channelGradient(def.key, initialState),
+  sliderAria:
+    from === 'rgb'
+      ? `${def.label} channel slider, 0 to 255`
+      : `${def.label} slider, ${def.min} to ${def.max}`,
+  numberAria:
+    from === 'rgb'
+      ? `${def.label} channel value, 0 to 255`
+      : `${def.label} value, ${def.min} to ${def.max}`,
+}));
 
-const channelRows = channels.map((channel) => {
-  const gradient =
-    channel.key === 'r'
-      ? `linear-gradient(to right, rgb(0, ${initialRgb.g}, ${initialRgb.b}), rgb(255, ${initialRgb.g}, ${initialRgb.b}))`
-      : channel.key === 'g'
-        ? `linear-gradient(to right, rgb(${initialRgb.r}, 0, ${initialRgb.b}), rgb(${initialRgb.r}, 255, ${initialRgb.b}))`
-        : `linear-gradient(to right, rgb(${initialRgb.r}, ${initialRgb.g}, 0), rgb(${initialRgb.r}, ${initialRgb.g}, 255))`;
-  return { ...channel, value: initialRgb[channel.key], gradient };
-});
+const channelGridClass =
+  from === 'rgb'
+    ? 'grid grid-cols-[44px_minmax(0,1fr)_56px] items-center gap-3'
+    : 'grid grid-cols-[84px_minmax(0,1fr)_56px] items-center gap-3';
+
+const previewClass = alphaEnabled
+  ? 'rgb-converter-preview-alpha flex min-h-[160px] flex-1 flex-col justify-end rounded-[10px] border border-hairline p-4 transition-[background-color] sm:p-5'
+  : 'flex min-h-[160px] flex-1 flex-col justify-end rounded-[10px] border border-hairline p-4 transition-[background-color] sm:p-5';
+const previewStyle = alphaEnabled
+  ? `color: ${previewTextColor}; --preview-overlay: rgba(${initialRgb.r}, ${initialRgb.g}, ${initialRgb.b}, ${initialAlpha});`
+  : `background-color: ${initialFormats.rgb}; color: ${previewTextColor};`;
+const initialValues = channelDefs.map((def) => initialState[def.key]).join(',');
 ---
 
 <div
   class="rgb-converter"
   data-rgb-converter
-  data-output-format={to}
-  data-initial-rgb={`${initialRgb.r},${initialRgb.g},${initialRgb.b}`}
+  data-from={from}
+  data-to={to}
+  data-initial-values={initialValues}
+  data-error-message={inputErrorMessage}
 >
   <div class="rounded-[12px] border border-hairline bg-canvas-elevated shadow-whisper">
     <div class="grid grid-cols-1 items-stretch gap-6 p-4 sm:p-5 md:grid-cols-2 md:gap-8 md:p-6">
       <div class="flex h-full min-w-0 flex-col justify-between gap-6">
         <div>
-          <label for="rc-paste" class="block text-sm font-semibold text-ink/90">Enter RGB value</label>
+          <label for="rc-paste" class="block text-sm font-semibold text-ink/90">{inputLabel}</label>
           <div class="mt-2 flex items-stretch gap-2">
             <input
               id="rc-paste"
               type="text"
-              value={formats.rgb}
-              placeholder="rgb(160, 205, 130)"
+              value={initialInputValue}
+              placeholder={inputPlaceholder}
               spellcheck="false"
               autocomplete="off"
-              aria-label="Paste RGB color"
+              aria-label={`Paste ${formatLabels[from]} color`}
               class="min-w-0 flex-1 rounded-[6px] border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink placeholder:text-faint focus:border-link focus:outline-none"
             />
             <button
               id="rc-copy-rgb"
               type="button"
-              aria-label="Copy RGB"
+              aria-label={`Copy ${formatLabels[from]}`}
               class="flex w-[76px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas px-2 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
             >
               Copy
@@ -99,17 +341,17 @@ const channelRows = channels.map((channel) => {
 
         <div class="flex flex-col gap-2">
           {channelRows.map((row) => (
-            <div class="grid grid-cols-[44px_minmax(0,1fr)_56px] items-center gap-3">
+            <div class={channelGridClass}>
               <label for={`rc-number-${row.key}`} class="text-sm font-medium text-body">{row.label}</label>
               <input
                 id={`rc-slider-${row.key}`}
                 data-rc-slider={row.key}
                 type="range"
-                min="0"
-                max="255"
-                step="1"
+                min={row.min}
+                max={row.max}
+                step={row.step}
                 value={row.value}
-                aria-label={`${row.label} channel slider, 0 to 255`}
+                aria-label={row.sliderAria}
                 class="rgb-converter-slider w-full min-w-0"
                 style={`--rgb-track: ${row.gradient};`}
               />
@@ -117,12 +359,12 @@ const channelRows = channels.map((channel) => {
                 id={`rc-number-${row.key}`}
                 data-rc-number={row.key}
                 type="number"
-                inputmode="numeric"
-                min="0"
-                max="255"
-                step="1"
+                inputmode={row.step === '0.01' ? 'decimal' : 'numeric'}
+                min={row.min}
+                max={row.max}
+                step={row.step}
                 value={row.value}
-                aria-label={`${row.label} channel value, 0 to 255`}
+                aria-label={row.numberAria}
                 class="rgb-converter-number w-[56px] min-w-0 rounded-[6px] border border-hairline bg-canvas px-1 py-2 text-center font-mono text-sm text-ink focus:border-link focus:outline-none"
               />
             </div>
@@ -131,11 +373,7 @@ const channelRows = channels.map((channel) => {
       </div>
 
       <div class="flex h-full min-w-0 flex-col gap-3">
-        <div
-          id="rc-preview"
-          class="flex min-h-[160px] flex-1 flex-col justify-end rounded-[10px] border border-hairline p-4 transition-[background-color] sm:p-5"
-          style={`background-color: ${formats.rgb}; color: ${previewTextColor};`}
-        >
+        <div id="rc-preview" class={previewClass} style={previewStyle}>
           <p class="text-xs font-medium">{outputLabel}</p>
           <p id="rc-output" class={outputValueClass}>{initialOutputValue}</p>
         </div>
@@ -154,30 +392,105 @@ const channelRows = channels.map((channel) => {
 </div>
 
 <script>
-  import { clamp, formatColorCodes, rgbToHsv, type RGB } from '../lib/color';
+  import {
+    clamp,
+    cmykToRgb,
+    formatColorCodes,
+    formatRgba,
+    hexToRgba,
+    hslToRgb,
+    hsvToRgb,
+    rgbToHsv,
+    rgbaToHex,
+    type RGB,
+  } from '../lib/color';
   import { getContrastTextColor } from '../lib/swatchStrip';
 
-  type OutputFormat = 'hex' | 'hsl' | 'hsv' | 'cmyk';
+  type InputFormat = 'rgb' | 'hex' | 'rgba' | 'hsl' | 'hsv' | 'cmyk';
+  type OutputFormat = 'hex' | 'rgb' | 'rgba' | 'hsl' | 'hsv' | 'cmyk';
+  type State = Record<string, number>;
+
+  interface ChannelDef {
+    key: string;
+    label: string;
+    min: number;
+    max: number;
+    step: string;
+    defaultValue: number;
+  }
 
   const root = document.querySelector<HTMLElement>('[data-rgb-converter]');
 
   if (root) {
-    const outputFormat = (root.dataset.outputFormat ?? 'hex') as OutputFormat;
+    const from = (root.dataset.from ?? 'rgb') as InputFormat;
+    const to = (root.dataset.to ?? 'hex') as OutputFormat;
+    const alphaEnabled = from === 'rgba' || (from === 'hex' && to === 'rgba');
     const outputLabels: Record<OutputFormat, string> = {
       hex: 'HEX',
+      rgb: 'RGB',
+      rgba: 'RGBA',
       hsl: 'HSL',
       hsv: 'HSV',
       cmyk: 'CMYK',
     };
-    const outputLabel = outputLabels[outputFormat] ?? 'HEX';
-    const copyOutputLabel = `Copy ${outputLabel}`;
+    const copyOutputLabel = `Copy ${outputLabels[to]}`;
+    const errorMessage = root.dataset.errorMessage ?? '';
+    const checkerTrack = 'repeating-conic-gradient(#d4d4d4 0% 25%, #ffffff 0% 50%) 50% / 12px 12px';
+
+    const rgbChannels: ChannelDef[] = [
+      { key: 'r', label: 'Red', min: 0, max: 255, step: '1', defaultValue: 255 },
+      { key: 'g', label: 'Green', min: 0, max: 255, step: '1', defaultValue: 87 },
+      { key: 'b', label: 'Blue', min: 0, max: 255, step: '1', defaultValue: 51 },
+    ];
+    const alphaChannel: ChannelDef = {
+      key: 'a',
+      label: 'Alpha',
+      min: 0,
+      max: 1,
+      step: '0.01',
+      defaultValue: 1,
+    };
+
+    function getChannelDefs(format: InputFormat, withAlpha: boolean): ChannelDef[] {
+      if (format === 'rgb') return rgbChannels;
+      if (format === 'rgba') return [...rgbChannels, alphaChannel];
+      if (format === 'hex') return withAlpha ? [...rgbChannels, alphaChannel] : rgbChannels;
+      if (format === 'hsl') {
+        return [
+          { key: 'h', label: 'Hue', min: 0, max: 360, step: '1', defaultValue: 11 },
+          { key: 's', label: 'Saturation', min: 0, max: 100, step: '1', defaultValue: 100 },
+          { key: 'l', label: 'Lightness', min: 0, max: 100, step: '1', defaultValue: 60 },
+        ];
+      }
+      if (format === 'hsv') {
+        return [
+          { key: 'h', label: 'Hue', min: 0, max: 360, step: '1', defaultValue: 11 },
+          { key: 's', label: 'Saturation', min: 0, max: 100, step: '1', defaultValue: 80 },
+          { key: 'v', label: 'Value', min: 0, max: 100, step: '1', defaultValue: 100 },
+        ];
+      }
+      return [
+        { key: 'c', label: 'Cyan', min: 0, max: 100, step: '1', defaultValue: 0 },
+        { key: 'm', label: 'Magenta', min: 0, max: 100, step: '1', defaultValue: 66 },
+        { key: 'y', label: 'Yellow', min: 0, max: 100, step: '1', defaultValue: 80 },
+        { key: 'k', label: 'Black', min: 0, max: 100, step: '1', defaultValue: 0 },
+      ];
+    }
+
+    const channelDefs = getChannelDefs(from, alphaEnabled);
+    const initialValues = (root.dataset.initialValues ?? '').split(',').map((value) => Number(value));
+    const currentState: State = {};
+    channelDefs.forEach((def, index) => {
+      const value = initialValues[index];
+      currentState[def.key] = Number.isFinite(value) ? value : def.defaultValue;
+    });
 
     const pasteInput = root.querySelector<HTMLInputElement>('#rc-paste');
     const errorEl = root.querySelector<HTMLParagraphElement>('#rc-error');
     const preview = root.querySelector<HTMLDivElement>('#rc-preview');
     const outputEl = root.querySelector<HTMLElement>('#rc-output');
     const outputCopyButton = root.querySelector<HTMLButtonElement>('#rc-copy-output');
-    const rgbCopyButton = root.querySelector<HTMLButtonElement>('#rc-copy-rgb');
+    const inputCopyButton = root.querySelector<HTMLButtonElement>('#rc-copy-rgb');
 
     const slidersByChannel = new Map<string, HTMLInputElement>();
     const numberInputsByChannel = new Map<string, HTMLInputElement>();
@@ -192,70 +505,143 @@ const channelRows = channels.map((channel) => {
       if (key) numberInputsByChannel.set(key, input);
     });
 
-    const initialParts = (root.dataset.initialRgb ?? '255,87,51').split(',').map(Number);
-    let currentRgb: RGB = {
-      r: clampChannel(initialParts[0] ?? 255),
-      g: clampChannel(initialParts[1] ?? 87),
-      b: clampChannel(initialParts[2] ?? 51),
+    let inputDirty = false;
+    const copyTimers: Record<'input' | 'output', number | undefined> = {
+      input: undefined,
+      output: undefined,
     };
 
-    const pasteErrorMessage = 'Enter RGB like rgb(160, 205, 130).';
-    const copyTimers: Record<'output' | 'rgb', number | undefined> = { output: undefined, rgb: undefined };
-
-    function clampChannel(value: number): number {
-      return clamp(Math.round(value), 0, 255);
+    function getRgb(state: State): RGB {
+      if (from === 'hsl') return hslToRgb(state.h, state.s, state.l);
+      if (from === 'hsv') return hsvToRgb(state.h, state.s, state.v);
+      if (from === 'cmyk') return cmykToRgb(state.c, state.m, state.y, state.k);
+      return { r: state.r, g: state.g, b: state.b };
     }
 
-    function formatOutput(rgb: RGB): string {
+    function getAlpha(state: State): number {
+      return alphaEnabled ? clamp(state.a ?? 1, 0, 1) : 1;
+    }
+
+    function getInputValue(state: State): string {
+      if (from === 'hex') {
+        return rgbaToHex(state.r, state.g, state.b, alphaEnabled ? getAlpha(state) : 1);
+      }
+      if (from === 'rgb') return `rgb(${state.r}, ${state.g}, ${state.b})`;
+      if (from === 'rgba') return formatRgba(state.r, state.g, state.b, getAlpha(state));
+      if (from === 'hsl') return `hsl(${state.h}, ${state.s}%, ${state.l}%)`;
+      if (from === 'hsv') return `hsv(${state.h}, ${state.s}%, ${state.v}%)`;
+      return `cmyk(${state.c}%, ${state.m}%, ${state.y}%, ${state.k}%)`;
+    }
+
+    function getOutputValue(rgb: RGB, alpha: number): string {
       const formats = formatColorCodes(rgb.r, rgb.g, rgb.b);
-      switch (outputFormat) {
+      switch (to) {
         case 'hex':
-          return formats.hex;
+          return rgbaToHex(rgb.r, rgb.g, rgb.b, alpha);
+        case 'rgb':
+          return formats.rgb;
+        case 'rgba':
+          return formatRgba(rgb.r, rgb.g, rgb.b, alpha);
         case 'hsl':
           return formats.hsl;
-        case 'cmyk':
-          return formats.cmyk;
         case 'hsv': {
           const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
           return `hsv(${hsv.h}, ${hsv.s}%, ${hsv.v}%)`;
         }
+        case 'cmyk':
         default:
-          return formats.hex;
+          return formats.cmyk;
       }
     }
 
-    function parsePasteRgb(value: string): RGB | null {
-      const trimmed = value.trim();
-      if (!trimmed) return null;
-
-      let body = trimmed;
-      const wrapped = trimmed.match(/^rgb\(\s*(.*?)\s*\)$/i);
-      if (wrapped) {
-        body = wrapped[1];
-      } else if (/^rgb\(/i.test(trimmed) || trimmed.includes('(') || trimmed.includes(')')) {
-        return null;
-      }
-
-      const parts = body.includes(',')
-        ? body.split(',').map((part) => part.trim())
-        : body.split(/\s+/);
-
-      if (parts.length !== 3) return null;
-
-      const values: number[] = [];
-      for (const part of parts) {
-        if (!/^\d+(?:\.\d+)?$/.test(part)) return null;
-        const num = Number(part);
-        if (!Number.isFinite(num) || num < 0 || num > 255) return null;
-        values.push(Math.round(num));
-      }
-
-      return { r: values[0], g: values[1], b: values[2] };
+    function getPreviewTextColor(rgb: RGB, alpha: number): '#000000' | '#FFFFFF' {
+      const a = clamp(alpha, 0, 1);
+      const blend = (channel: number) => Math.round(channel * a + 238 * (1 - a));
+      return getContrastTextColor({ r: blend(rgb.r), g: blend(rgb.g), b: blend(rgb.b) });
     }
 
-    function setPasteError(show: boolean) {
+    function rgbCss(rgb: RGB): string {
+      return `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+    }
+
+    function gradientFromStops(stops: string[]): string {
+      return `linear-gradient(to right, ${stops.join(', ')})`;
+    }
+
+    function getGradientForChannel(key: string): string {
+      if (key === 'r') {
+        return `linear-gradient(to right, rgb(0, ${currentState.g}, ${currentState.b}), rgb(255, ${currentState.g}, ${currentState.b}))`;
+      }
+      if (key === 'g') {
+        return `linear-gradient(to right, rgb(${currentState.r}, 0, ${currentState.b}), rgb(${currentState.r}, 255, ${currentState.b}))`;
+      }
+      if (key === 'b') {
+        return `linear-gradient(to right, rgb(${currentState.r}, ${currentState.g}, 0), rgb(${currentState.r}, ${currentState.g}, 255))`;
+      }
+      if (key === 'a') {
+        return `linear-gradient(to right, rgba(${currentState.r}, ${currentState.g}, ${currentState.b}, 0), rgba(${currentState.r}, ${currentState.g}, ${currentState.b}, 1)), ${checkerTrack}`;
+      }
+
+      if (from === 'hsl') {
+        const stops: string[] = [];
+        if (key === 'h') {
+          for (let value = 0; value <= 360; value += 30) {
+            stops.push(rgbCss(hslToRgb(value, currentState.s, currentState.l)));
+          }
+        } else if (key === 's') {
+          for (let value = 0; value <= 100; value += 10) {
+            stops.push(rgbCss(hslToRgb(currentState.h, value, currentState.l)));
+          }
+        } else {
+          for (let value = 0; value <= 100; value += 10) {
+            stops.push(rgbCss(hslToRgb(currentState.h, currentState.s, value)));
+          }
+        }
+        return gradientFromStops(stops);
+      }
+
+      if (from === 'hsv') {
+        const stops: string[] = [];
+        if (key === 'h') {
+          for (let value = 0; value <= 360; value += 30) {
+            stops.push(rgbCss(hsvToRgb(value, currentState.s, currentState.v)));
+          }
+        } else if (key === 's') {
+          for (let value = 0; value <= 100; value += 10) {
+            stops.push(rgbCss(hsvToRgb(currentState.h, value, currentState.v)));
+          }
+        } else {
+          for (let value = 0; value <= 100; value += 10) {
+            stops.push(rgbCss(hsvToRgb(currentState.h, currentState.s, value)));
+          }
+        }
+        return gradientFromStops(stops);
+      }
+
+      const stops: string[] = [];
+      if (key === 'c') {
+        for (let value = 0; value <= 100; value += 10) {
+          stops.push(rgbCss(cmykToRgb(value, currentState.m, currentState.y, currentState.k)));
+        }
+      } else if (key === 'm') {
+        for (let value = 0; value <= 100; value += 10) {
+          stops.push(rgbCss(cmykToRgb(currentState.c, value, currentState.y, currentState.k)));
+        }
+      } else if (key === 'y') {
+        for (let value = 0; value <= 100; value += 10) {
+          stops.push(rgbCss(cmykToRgb(currentState.c, currentState.m, value, currentState.k)));
+        }
+      } else {
+        for (let value = 0; value <= 100; value += 10) {
+          stops.push(rgbCss(cmykToRgb(currentState.c, currentState.m, currentState.y, value)));
+        }
+      }
+      return gradientFromStops(stops);
+    }
+
+    function setInputError(show: boolean) {
       if (errorEl) {
-        errorEl.textContent = show ? pasteErrorMessage : '';
+        errorEl.textContent = show ? errorMessage : '';
         errorEl.classList.toggle('hidden', !show);
       }
       if (pasteInput) {
@@ -265,49 +651,61 @@ const channelRows = channels.map((channel) => {
       }
     }
 
-    function renderColor(rgb: RGB, options: { updatePaste: boolean }) {
+    function renderColor(options: { updateInput: boolean }) {
+      const rgb = getRgb(currentState);
+      const alpha = getAlpha(currentState);
       const formats = formatColorCodes(rgb.r, rgb.g, rgb.b);
 
       if (preview) {
-        preview.style.backgroundColor = formats.rgb;
-        preview.style.color = getContrastTextColor(rgb);
+        if (alphaEnabled) {
+          preview.style.backgroundColor = '';
+          preview.style.setProperty('--preview-overlay', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`);
+          preview.style.color = getPreviewTextColor(rgb, alpha);
+        } else {
+          preview.style.backgroundColor = formats.rgb;
+          preview.style.color = getPreviewTextColor(rgb, alpha);
+        }
       }
-      if (outputEl) outputEl.textContent = formatOutput(rgb);
-      if (options.updatePaste && pasteInput) pasteInput.value = formats.rgb;
+      if (outputEl) outputEl.textContent = getOutputValue(rgb, alpha);
 
-      (['r', 'g', 'b'] as const).forEach((key) => {
-        const slider = slidersByChannel.get(key);
+      if (options.updateInput) {
+        setInputError(false);
+        if (pasteInput) {
+          pasteInput.value = getInputValue(currentState);
+          inputDirty = false;
+        }
+      }
+
+      channelDefs.forEach((def) => {
+        const value = currentState[def.key] ?? def.defaultValue;
+        const slider = slidersByChannel.get(def.key);
         if (slider) {
-          slider.value = String(rgb[key]);
-          const start =
-            key === 'r'
-              ? `rgb(0, ${rgb.g}, ${rgb.b})`
-              : key === 'g'
-                ? `rgb(${rgb.r}, 0, ${rgb.b})`
-                : `rgb(${rgb.r}, ${rgb.g}, 0)`;
-          const end =
-            key === 'r'
-              ? `rgb(255, ${rgb.g}, ${rgb.b})`
-              : key === 'g'
-                ? `rgb(${rgb.r}, 255, ${rgb.b})`
-                : `rgb(${rgb.r}, ${rgb.g}, 255)`;
-          slider.style.setProperty('--rgb-track', `linear-gradient(to right, ${start}, ${end})`);
+          slider.value = String(value);
+          slider.style.setProperty('--rgb-track', getGradientForChannel(def.key));
         }
 
-        const numberInput = numberInputsByChannel.get(key);
+        const numberInput = numberInputsByChannel.get(def.key);
         if (numberInput && document.activeElement !== numberInput) {
-          numberInput.value = String(rgb[key]);
+          numberInput.value = String(value);
         }
       });
     }
 
-    (['r', 'g', 'b'] as const).forEach((key) => {
-      const slider = slidersByChannel.get(key);
-      const numberInput = numberInputsByChannel.get(key);
+    function clampStateValue(def: ChannelDef, value: number): number {
+      const clamped = clamp(value, def.min, def.max);
+      if (def.key === 'r' || def.key === 'g' || def.key === 'b') {
+        return Math.round(clamped);
+      }
+      return clamped;
+    }
+
+    channelDefs.forEach((def) => {
+      const slider = slidersByChannel.get(def.key);
+      const numberInput = numberInputsByChannel.get(def.key);
 
       slider?.addEventListener('input', () => {
-        currentRgb = { ...currentRgb, [key]: clampChannel(Number(slider.value)) };
-        renderColor(currentRgb, { updatePaste: true });
+        currentState[def.key] = clampStateValue(def, Number(slider.value));
+        renderColor({ updateInput: true });
       });
 
       numberInput?.addEventListener('input', () => {
@@ -315,48 +713,207 @@ const channelRows = channels.map((channel) => {
         if (raw === '') return;
         const parsed = Number(raw);
         if (!Number.isFinite(parsed)) return;
-        currentRgb = { ...currentRgb, [key]: clampChannel(parsed) };
-        renderColor(currentRgb, { updatePaste: true });
+        currentState[def.key] = clampStateValue(def, parsed);
+        renderColor({ updateInput: true });
       });
 
       const normalizeNumber = () => {
         const raw = numberInput?.value.trim() ?? '';
         const parsed = raw === '' ? Number.NaN : Number(raw);
-        const next = Number.isFinite(parsed) ? clampChannel(parsed) : currentRgb[key];
-        currentRgb = { ...currentRgb, [key]: next };
+        const next = Number.isFinite(parsed)
+          ? clampStateValue(def, parsed)
+          : (currentState[def.key] ?? def.defaultValue);
+        currentState[def.key] = next;
         if (numberInput) numberInput.value = String(next);
-        renderColor(currentRgb, { updatePaste: true });
+        renderColor({ updateInput: true });
       };
 
       numberInput?.addEventListener('blur', normalizeNumber);
       numberInput?.addEventListener('change', normalizeNumber);
     });
 
+    function extractBody(value: string, names: string[]): string | null {
+      const trimmed = value.trim();
+      if (!trimmed) return null;
+      const fn = trimmed.match(/^([a-z]+)\(\s*(.*?)\s*\)$/i);
+      if (fn) {
+        if (!names.includes(fn[1].toLowerCase())) return null;
+        return fn[2];
+      }
+      if (trimmed.includes('(') || trimmed.includes(')')) return null;
+      return trimmed;
+    }
+
+    function splitBody(body: string): string[] {
+      return body.includes(',')
+        ? body.split(',').map((part) => part.trim())
+        : body.split(/\s+/);
+    }
+
+    const numberPattern = /^(?:\d+(?:\.\d+)?|\.\d+)$/;
+
+    function parseComponent(raw: string, allowPercent: boolean): number | null {
+      let part = raw.trim();
+      if (!part) return null;
+      if (allowPercent && part.endsWith('%')) part = part.slice(0, -1).trim();
+      if (!numberPattern.test(part)) return null;
+      const num = Number(part);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function parseRgbInput(value: string): State | null {
+      const body = extractBody(value, ['rgb']);
+      if (body === null) return null;
+      const parts = splitBody(body);
+      if (parts.length !== 3) return null;
+
+      const values: number[] = [];
+      for (const part of parts) {
+        const num = parseComponent(part, false);
+        if (num === null || num < 0 || num > 255) return null;
+        values.push(Math.round(num));
+      }
+      return { r: values[0], g: values[1], b: values[2] };
+    }
+
+    function parseRgbaInput(value: string): State | null {
+      const body = extractBody(value, ['rgba']);
+      if (body === null) return null;
+      const parts = splitBody(body);
+      if (parts.length !== 4) return null;
+
+      const r = parseComponent(parts[0], false);
+      const g = parseComponent(parts[1], false);
+      const b = parseComponent(parts[2], false);
+      const a = parseComponent(parts[3], false);
+      if (r === null || g === null || b === null || a === null) return null;
+      if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) return null;
+      if (a < 0 || a > 1) return null;
+      return { r: Math.round(r), g: Math.round(g), b: Math.round(b), a };
+    }
+
+    function parseHexInput(value: string): State | null {
+      const trimmed = value.trim();
+      if (!trimmed) return null;
+      const body = trimmed.startsWith('#') ? trimmed.slice(1) : trimmed;
+      if (!/^[0-9a-fA-F]+$/.test(body)) return null;
+
+      const lengths = alphaEnabled ? [3, 4, 6, 8] : [3, 6];
+      if (!lengths.includes(body.length)) return null;
+
+      const expand = (char: string) => parseInt(char + char, 16);
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      let a = 1;
+
+      if (body.length === 3) {
+        r = expand(body[0]);
+        g = expand(body[1]);
+        b = expand(body[2]);
+      } else if (body.length === 4) {
+        r = expand(body[0]);
+        g = expand(body[1]);
+        b = expand(body[2]);
+        a = expand(body[3]) / 255;
+      } else if (body.length === 6) {
+        r = parseInt(body.slice(0, 2), 16);
+        g = parseInt(body.slice(2, 4), 16);
+        b = parseInt(body.slice(4, 6), 16);
+      } else {
+        r = parseInt(body.slice(0, 2), 16);
+        g = parseInt(body.slice(2, 4), 16);
+        b = parseInt(body.slice(4, 6), 16);
+        a = parseInt(body.slice(6, 8), 16) / 255;
+      }
+
+      const state: State = { r, g, b };
+      if (alphaEnabled) state.a = Number(a.toFixed(3));
+      return state;
+    }
+
+    function parseHslInput(value: string): State | null {
+      const body = extractBody(value, ['hsl']);
+      if (body === null) return null;
+      const parts = splitBody(body);
+      if (parts.length !== 3) return null;
+
+      const h = parseComponent(parts[0], false);
+      const s = parseComponent(parts[1], true);
+      const l = parseComponent(parts[2], true);
+      if (h === null || s === null || l === null) return null;
+      if (h < 0 || h > 360 || s < 0 || s > 100 || l < 0 || l > 100) return null;
+      return { h, s, l };
+    }
+
+    function parseHsvInput(value: string): State | null {
+      const body = extractBody(value, ['hsv', 'hsb']);
+      if (body === null) return null;
+      const parts = splitBody(body);
+      if (parts.length !== 3) return null;
+
+      const h = parseComponent(parts[0], false);
+      const s = parseComponent(parts[1], true);
+      const v = parseComponent(parts[2], true);
+      if (h === null || s === null || v === null) return null;
+      if (h < 0 || h > 360 || s < 0 || s > 100 || v < 0 || v > 100) return null;
+      return { h, s, v };
+    }
+
+    function parseCmykInput(value: string): State | null {
+      const body = extractBody(value, ['cmyk']);
+      if (body === null) return null;
+      const parts = splitBody(body);
+      if (parts.length !== 4) return null;
+
+      const c = parseComponent(parts[0], true);
+      const m = parseComponent(parts[1], true);
+      const y = parseComponent(parts[2], true);
+      const k = parseComponent(parts[3], true);
+      if (c === null || m === null || y === null || k === null) return null;
+      if (c < 0 || c > 100 || m < 0 || m > 100 || y < 0 || y > 100 || k < 0 || k > 100) return null;
+      return { c, m, y, k };
+    }
+
+    function parseInputValue(value: string): State | null {
+      if (from === 'rgb') return parseRgbInput(value);
+      if (from === 'rgba') return parseRgbaInput(value);
+      if (from === 'hex') return parseHexInput(value);
+      if (from === 'hsl') return parseHslInput(value);
+      if (from === 'hsv') return parseHsvInput(value);
+      return parseCmykInput(value);
+    }
+
     pasteInput?.addEventListener('input', () => {
-      const parsed = parsePasteRgb(pasteInput.value);
+      inputDirty = true;
+      const parsed = parseInputValue(pasteInput.value);
       if (!parsed) {
-        setPasteError(true);
+        setInputError(true);
         return;
       }
-      setPasteError(false);
-      currentRgb = parsed;
-      renderColor(currentRgb, { updatePaste: false });
+      setInputError(false);
+      Object.keys(currentState).forEach((key) => delete currentState[key]);
+      Object.assign(currentState, parsed);
+      renderColor({ updateInput: false });
     });
 
     pasteInput?.addEventListener('blur', () => {
-      const parsed = parsePasteRgb(pasteInput.value);
+      if (!inputDirty) return;
+      const parsed = parseInputValue(pasteInput.value);
       if (!parsed) return;
-      setPasteError(false);
-      currentRgb = parsed;
-      pasteInput.value = formatColorCodes(parsed.r, parsed.g, parsed.b).rgb;
-      renderColor(currentRgb, { updatePaste: false });
+      setInputError(false);
+      Object.keys(currentState).forEach((key) => delete currentState[key]);
+      Object.assign(currentState, parsed);
+      pasteInput.value = getInputValue(currentState);
+      inputDirty = false;
+      renderColor({ updateInput: false });
     });
 
     async function copyValue(
       button: HTMLButtonElement,
       value: string,
       originalLabel: string,
-      key: 'output' | 'rgb'
+      key: 'input' | 'output'
     ) {
       try {
         await navigator.clipboard.writeText(value);
@@ -372,15 +929,16 @@ const channelRows = channels.map((channel) => {
     }
 
     outputCopyButton?.addEventListener('click', () => {
-      void copyValue(outputCopyButton, formatOutput(currentRgb), copyOutputLabel, 'output');
+      const rgb = getRgb(currentState);
+      const alpha = getAlpha(currentState);
+      void copyValue(outputCopyButton, getOutputValue(rgb, alpha), copyOutputLabel, 'output');
     });
 
-    rgbCopyButton?.addEventListener('click', () => {
-      const formats = formatColorCodes(currentRgb.r, currentRgb.g, currentRgb.b);
-      void copyValue(rgbCopyButton, formats.rgb, 'Copy', 'rgb');
+    inputCopyButton?.addEventListener('click', () => {
+      void copyValue(inputCopyButton, getInputValue(currentState), 'Copy', 'input');
     });
 
-    renderColor(currentRgb, { updatePaste: true });
+    renderColor({ updateInput: true });
   }
 </script>
 
@@ -450,5 +1008,13 @@ const channelRows = channels.map((channel) => {
   .rgb-converter-number::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+  }
+
+  .rgb-converter-preview-alpha {
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(var(--preview-overlay), var(--preview-overlay)),
+      repeating-conic-gradient(#d4d4d4 0% 25%, #ffffff 0% 50%);
+    background-size: auto, 12px 12px;
   }
 </style>

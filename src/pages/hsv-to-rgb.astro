@@ -1,6 +1,6 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
-import FormatConverter from '../components/FormatConverter.astro';
+import RgbConverter from '../components/RgbConverter.astro';
 
 const pageTitle = 'HSV to RGB Converter — Convert HSV to RGB Online Free';
 const pageDescription =
@@ -92,7 +92,7 @@ const faqs = [
     <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
   </Fragment>
 
-  <FormatConverter from="hsv" to="rgb" initialChannels={[11, 80, 100]} />
+  <RgbConverter from="hsv" to="rgb" initialChannels={[11, 80, 100]} />
 
   <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
     <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">

@@ -1,6 +1,6 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
-import FormatConverter from '../components/FormatConverter.astro';
+import RgbConverter from '../components/RgbConverter.astro';
 
 const pageTitle = 'RGBA to HEX Converter — Convert RGBA Colors to 6- & 8-Digit HEX';
 const pageDescription =
@@ -86,7 +86,7 @@ const faqs = [
     <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
   </Fragment>
 
-  <FormatConverter from="rgba" to="hex" initialChannels={[255, 87, 51, 1]} />
+  <RgbConverter from="rgba" to="hex" initialChannels={[255, 87, 51, 1]} />
 
   <section class="mt-10 rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
     <h2 class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
