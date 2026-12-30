@@ -563,76 +563,62 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
   {
     slug: 'blue',
     name: 'Blue Color Codes',
+    h1: 'Shades of Blue',
     label: 'COOL BLUES',
-    badge: 'CSS + popular names',
-    title: 'Blue Color Codes: HEX, RGB, Baby & Royal Blue Shades',
+    badge: 'CSS color names',
+    title: 'Shades of Blue – Color Chart | The Color Picker',
     description:
-      'Browse blue color codes from light blue and baby blue to dark blue, royal blue, sky blue and bright blue. Copy any HEX or RGB value in one click.',
+      'Browse shades of blue from light to dark. Click any swatch to copy its HEX, RGB or HSL code for your website or design project.',
     subtitle:
-      'Shades of blue color codes with HEX, RGB and HSL values, from light blue and baby blue to royal blue, sky blue and dark blue.',
+      'Explore 18 different shades of blue with names and blue color codes in HEX, RGB and HSL, from light blue and baby blue to royal blue, sky blue and navy.',
     intro: [
-      'This blue color codes list brings together 32 blue shades with their exact HEX, RGB, and HSL values. From light blue and baby blue to dark blue, royal blue, sky blue, and bright blue, the palette covers soft pastels, vivid primaries, and deep navy tones for websites, branding, UI, and digital art. Use the swatches above to compare different blue color codes side by side and find the best blue for your project.',
-      'Click any tile to preview the color and view its blue color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any blue in the Color Picker to generate matching shades, tints, and tones.',
+      'Explore 18 shades of blue in one interactive list, with names and blue color codes in HEX, RGB, and HSL. From light shades of blue such as Alice Blue and Powder Blue to bright blues like Royal Blue and Dodger Blue and dark shades of blue like Navy and Midnight Blue, this palette covers the different shades of blue used on websites, in branding, UI, and digital art. Use the swatches above to compare all shades of blue side by side and find the right tone for your project.',
+      'Click any tile to preview the shades of blue color and copy its blue color codes hex, rgb, or hsl value in one click. You can also open any shade in the Color Picker to build lighter or darker variants.',
     ],
     faqs: [
       {
-        question: 'What are the blue color codes?',
+        question: 'What are 5 shades of blue?',
         answer:
-          'This page gathers 32 blue and blue-adjacent color codes with HEX, RGB, and HSL values, including Blue (#0000FF), Royal Blue (#4169E1), Sky Blue (#87CEEB), and Navy (#000080). Click any swatch above to preview a shade and copy its blue color code.',
+          'Five shades of blue on this page are Blue (#0000FF), Royal Blue (#4169E1), Sky Blue (#87CEEB), Light Blue (#ADD8E6), and Navy (#000080). They cover a range from a pale sky tint and soft pastel to vivid primary blue and deep navy. Click any swatch above to preview it and copy its HEX, RGB, or HSL value.',
+      },
+      {
+        question: 'What are 10 different shades of blue?',
+        answer:
+          'Ten different shades of blue shown above are Blue (#0000FF), Royal Blue (#4169E1), Dodger Blue (#1E90FF), Deep Sky Blue (#00BFFF), Sky Blue (#87CEEB), Light Blue (#ADD8E6), Baby Blue (#89CFF0), Steel Blue (#4682B4), Dark Blue (#00008B), and Navy (#000080). The full palette contains 18 swatches, each with HEX, RGB, and HSL values you can copy in one click.',
+      },
+      {
+        question: 'What are the names for shades of blue?',
+        answer:
+          'Names on this page include Blue, Royal Blue, Dodger Blue, Deep Sky Blue, Sky Blue, Light Sky Blue, Light Blue, Baby Blue, Powder Blue, Alice Blue, Steel Blue, Cornflower Blue, Slate Blue, Medium Blue, Dark Blue, Navy, Midnight Blue, and Dark Slate Blue. Some names are standard CSS color names, while others are widely used design labels for blue tints and tones. Each name is paired with its exact HEX, RGB, and HSL code in the swatches above.',
+      },
+      {
+        question: 'What color is royal blue?',
+        answer:
+          'Royal Blue is #4169E1, which converts to rgb(65, 105, 225) and hsl(225, 73%, 57%). On this page it sits in the bright group as a vivid blue with a slight violet cast. White text on Royal Blue measures 4.85:1, so it passes AA for normal text.',
       },
       {
         question: 'What is the HEX code for blue?',
         answer:
-          'Blue is #0000FF, the pure blue shown first on this page. Other blue HEX codes in the palette include Light Blue #ADD8E6, Navy #000080, and Royal Blue #4169E1.',
+          'The pure blue swatch is #0000FF, which converts to rgb(0, 0, 255) and hsl(240, 100%, 50%). It appears first in the palette above and clears 8.59:1 against white for normal text. Select the Blue tile to copy the HEX, RGB, or HSL value.',
       },
       {
-        question: 'What is pure blue in RGB?',
+        question: 'What are some light shades of blue?',
         answer:
-          'Pure blue has the RGB value rgb(0, 0, 255), which corresponds to #0000FF. Choose any swatch above to view its RGB and HSL values.',
+          'Light shades of blue on this page include Alice Blue (#F0F8FF), Powder Blue (#B0E0E6), Light Blue (#ADD8E6), Light Sky Blue (#87CEFA), Sky Blue (#87CEEB), Baby Blue (#89CFF0), and Cornflower Blue (#6495ED). They range from barely tinted white to soft pastels with cyan or violet undertones. Use charcoal text on these pale surfaces, where contrast ranges from 6.03:1 to 16.71:1.',
       },
       {
-        question: 'What are the different shades of blue?',
+        question: 'What are some dark shades of blue?',
         answer:
-          'This page lists 32 named blue and blue-adjacent shades, from pale Alice Blue (#F0F8FF) and Light Blue (#ADD8E6) to deep Navy (#000080) and vivid Blue (#0000FF). Other examples include Royal Blue, Sky Blue, Steel Blue, Turquoise, and Aqua, each with HEX, RGB, and HSL values.',
+          'Dark shades of blue on this page are Navy (#000080), Dark Blue (#00008B), Midnight Blue (#191970), and Dark Slate Blue (#483D8B). They range from 25% to 39% HSL lightness and all work well with white text at 9.07:1 or better. Against white, they also clear AA as text colors.',
       },
       {
-        question: 'What is the color code for navy blue?',
+        question: 'How do I choose a good shade of blue for a website?',
         answer:
-          'The page lists this shade as Navy, with the HEX code #000080 and the RGB value rgb(0, 0, 128). Related deep blues on the page include Dark Blue (#00008B) and Midnight Blue (#191970).',
-      },
-      {
-        question: 'What is the color code for royal blue?',
-        answer:
-          'Royal Blue has the HEX code #4169E1 and the RGB value rgb(65, 105, 225). Related shades on this page include Medium Blue (#0000CD), Dodger Blue (#1E90FF), and Cornflower Blue (#6495ED).',
-      },
-      {
-        question: 'What is the color code for sky blue?',
-        answer:
-          'Sky Blue has the HEX code #87CEEB and the RGB value rgb(135, 206, 235). Lighter or more saturated sky shades on this page include Light Sky Blue (#87CEFA) and Deep Sky Blue (#00BFFF).',
-      },
-      {
-        question: 'What is the color code for light blue?',
-        answer:
-          'Light Blue has the HEX code #ADD8E6 and the RGB value rgb(173, 216, 230). Other pale options on this page include Powder Blue (#B0E0E6) and Alice Blue (#F0F8FF).',
-      },
-      {
-        question: 'How do I use a blue color code in CSS?',
-        answer:
-          'CSS lets you apply any blue from this page by pasting its value into a rule, such as background-color: #ADD8E6; or color: rgb(65, 105, 225);. The named color blue matches #0000FF, and the copy buttons above provide the exact HEX or RGB text for each swatch.',
-      },
-      {
-        question: 'Are these blue color codes free to use?',
-        answer:
-          'Yes, the blue values on this page are free to copy and use in your own websites, apps, or design work. This is an unofficial reference with no connection to or endorsement from any standards organization.',
+          'Start with the role the color needs to play: use pale tints such as Alice Blue or Powder Blue for backgrounds, mid-range blues for borders and accents, and deeper shades such as Navy or Royal Blue for buttons and headings with white text. Check contrast before committing, since lighter blues like Light Blue and Sky Blue fall below 4.5:1 against white and should stay behind dark charcoal text. Preview swatches above, copy the HEX, RGB, or HSL code, and open a shade in the Color Picker if you want to test variants.',
       },
     ],
     colors: [
       { name: 'Blue', hex: '#0000FF' },
-      { name: 'Bright Blue', hex: '#0096FF' },
-      { name: 'Medium Blue', hex: '#0000CD' },
-      { name: 'Dark Blue', hex: '#00008B' },
-      { name: 'Navy', hex: '#000080' },
-      { name: 'Midnight Blue', hex: '#191970' },
       { name: 'Royal Blue', hex: '#4169E1' },
       { name: 'Dodger Blue', hex: '#1E90FF' },
       { name: 'Deep Sky Blue', hex: '#00BFFF' },
@@ -640,26 +626,48 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
       { name: 'Light Sky Blue', hex: '#87CEFA' },
       { name: 'Light Blue', hex: '#ADD8E6' },
       { name: 'Baby Blue', hex: '#89CFF0' },
-      { name: 'Cute Blue', hex: '#A7C7E7' },
       { name: 'Powder Blue', hex: '#B0E0E6' },
+      { name: 'Alice Blue', hex: '#F0F8FF' },
       { name: 'Steel Blue', hex: '#4682B4' },
       { name: 'Cornflower Blue', hex: '#6495ED' },
-      { name: 'Cadet Blue', hex: '#5F9EA0' },
       { name: 'Slate Blue', hex: '#6A5ACD' },
+      { name: 'Medium Blue', hex: '#0000CD' },
+      { name: 'Dark Blue', hex: '#00008B' },
+      { name: 'Navy', hex: '#000080' },
+      { name: 'Midnight Blue', hex: '#191970' },
       { name: 'Dark Slate Blue', hex: '#483D8B' },
-      { name: 'Medium Slate Blue', hex: '#7B68EE' },
-      { name: 'Light Steel Blue', hex: '#B0C4DE' },
-      { name: 'Slate Gray', hex: '#708090' },
-      { name: 'Light Slate Gray', hex: '#778899' },
-      { name: 'Alice Blue', hex: '#F0F8FF' },
-      { name: 'Azure', hex: '#F0FFFF' },
-      { name: 'Light Cyan', hex: '#E0FFFF' },
-      { name: 'Aqua', hex: '#00FFFF' },
-      { name: 'Aquamarine', hex: '#7FFFD4' },
-      { name: 'Turquoise', hex: '#40E0D0' },
-      { name: 'Medium Turquoise', hex: '#48D1CC' },
-      { name: 'Dark Turquoise', hex: '#00CED1' },
     ],
+    guide: {
+      color: 'blue',
+      intro: [
+        'Blue spans the widest temperature range of any hue on a screen, from icy near-white tints to electric primary blue and almost-black navy. The 18 swatches on this page mix familiar CSS color names with a few popular named blues, so the palette works for web interfaces, brand systems, illustration, and print-inspired layouts. The sections below group the shades by lightness, explain how the names relate, and show how to turn HEX, RGB, and HSL values into consistent CSS.',
+      ],
+      names: [
+        'Unlike a pure monochrome ramp, the 18 names here belong to three overlapping families. The pale group reads as tinted white, the bright group holds saturated screen blues around 195° to 248° hue, and the dark group compresses lightness below 40% into navy and slate. Some labels describe a visual association—sky, baby, powder—while others, such as royal, dodger, cornflower, steel, and slate, come from older pigment, textile, and early web naming traditions.',
+        'The swatches pair every name with exact codes, so two blues that feel similar on screen can still be separated by hue: sky blues lean toward cyan at roughly 200°, while royal and slate blues drift toward violet above 220°. Compare hue, saturation, and lightness rather than choosing by name alone.',
+      ],
+      light: [
+        'Seven swatches form the light end. Alice Blue (<code class="font-mono text-xs text-ink">#F0F8FF</code>) is barely tinted at 97% HSL lightness, while Powder Blue (<code class="font-mono text-xs text-ink">#B0E0E6</code>) and Light Blue (<code class="font-mono text-xs text-ink">#ADD8E6</code>) sit around 79–80% lightness with gentle cyan undertones. Light Sky Blue (<code class="font-mono text-xs text-ink">#87CEFA</code>), Sky Blue (<code class="font-mono text-xs text-ink">#87CEEB</code>), and Baby Blue (<code class="font-mono text-xs text-ink">#89CFF0</code>) cluster near 74–75% lightness and feel airy without becoming white; Cornflower Blue (<code class="font-mono text-xs text-ink">#6495ED</code>) is the deepest of the group at 66% and shifts noticeably toward violet. All seven are background and surface colors rather than text colors on white, since each measures only 1.07:1 to 2.97:1 against white. Charcoal text (<code class="font-mono text-xs text-ink">#171717</code>) clears 6.03:1 or better on every one, so pair these pale blues with dark type for readable cards, alerts, and hero panels.',
+      ],
+      bright: [
+        'Seven shades carry the stronger chroma. Blue (<code class="font-mono text-xs text-ink">#0000FF</code>) is fully saturated at 240° and 50% lightness, the reference point for pure blue. Royal Blue (<code class="font-mono text-xs text-ink">#4169E1</code>) keeps 73% saturation but adds a violet cast at 225° and 57% lightness, while Medium Blue (<code class="font-mono text-xs text-ink">#0000CD</code>) stays at 240° but darkens to 40% lightness. Deep Sky Blue (<code class="font-mono text-xs text-ink">#00BFFF</code>) and Dodger Blue (<code class="font-mono text-xs text-ink">#1E90FF</code>) lead toward cyan and feel brighter; Steel Blue (<code class="font-mono text-xs text-ink">#4682B4</code>) and Slate Blue (<code class="font-mono text-xs text-ink">#6A5ACD</code>) mute the intensity with lower saturation for a calmer, more editorial tone.',
+        'Contrast matters in this group. Against white, Blue (8.59:1), Medium Blue (11.16:1), Slate Blue (5.31:1), and Royal Blue (4.85:1) clear AA for normal text, whereas Steel Blue (4.11:1), Dodger Blue (3.24:1), and Deep Sky Blue (2.12:1) do not. White text on Blue (8.59:1), Medium Blue (11.16:1), Royal Blue (4.85:1), and Slate Blue (5.31:1) is readable, but avoid white labels on Deep Sky Blue (2.12:1) and Dodger Blue (3.24:1).',
+      ],
+      dark: [
+        'Four swatches provide the deepest tones. Navy (<code class="font-mono text-xs text-ink">#000080</code>) is darkest at 25% lightness, with Dark Blue (<code class="font-mono text-xs text-ink">#00008B</code>) at 27% and Midnight Blue (<code class="font-mono text-xs text-ink">#191970</code>) at 27% with slightly muted 64% saturation. Dark Slate Blue (<code class="font-mono text-xs text-ink">#483D8B</code>) is the lightest of the four at 39% lightness and carries a violet-slate cast. All four are strong choices for headings, navigation bars, borders, and buttons with white text: white measures 16.01:1 on Navy, 15.30:1 on Dark Blue, 14.85:1 on Midnight Blue, and 9.07:1 on Dark Slate Blue. Against white, the same four also clear AA comfortably as text colors (9.07:1 to 16.01:1), though charcoal text on them fails and should be avoided.',
+      ],
+      codes: [
+        'Every tile above exposes the same blue as three linked formats. The pure Blue swatch is <code class="font-mono text-xs text-ink">#0000FF</code> in HEX, <code class="font-mono text-xs text-ink">rgb(0, 0, 255)</code> in RGB, and <code class="font-mono text-xs text-ink">hsl(240, 100%, 50%)</code> in HSL. Here is Royal Blue, one of the most requested shades on the page, applied as a button background with white text—a pairing that measures 4.85:1 and clears AA for normal-size labels:',
+        'Use HEX for CSS variables, SVG fills, and design-tool color fields; use RGB when a canvas, shader, or rgba() overlay needs individual channels; and use HSL when you want to generate hover and pressed states by stepping lightness while keeping hue and saturation constant. On a white page, <code class="font-mono text-xs text-ink">#0000FF</code> measures 8.59:1 and can serve as link or body text color at normal size, while pale shades such as Light Blue (<code class="font-mono text-xs text-ink">#ADD8E6</code>) are surfaces only: charcoal text on Light Blue measures 11.73:1, but Light Blue text on white measures just 1.53:1. The <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters cover any value you need to translate.',
+      ],
+      cssExample: {
+        selector: '.blue-button',
+        declaration: 'background-color: #4169E1;',
+      },
+      pairings: [
+        'Blue is the coolest anchor in most palettes, so it balances warm accents without much effort. Crisp white, cream, warm gray, and charcoal keep a layout neutral and let a bright or royal blue carry the action; deep navy works especially well with gold, brass, tan, or warm sand for a classic, premium feel. For complementary contrast, place blue near orange, amber, peach, or terracotta, and keep the warmer hue in smaller accents so the blue stays dominant. Analogous palettes built from teal, turquoise, and soft green feel calm and coastal, while a near-white blue like Alice Blue or Powder Blue makes an easy canvas for long reading sections with charcoal text. Pair text and backgrounds with the contrast figures above, browse neighboring hue families in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in the Color Picker to test a palette.',
+      ],
+    },
   },
   {
     slug: 'green',
