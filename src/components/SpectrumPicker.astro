@@ -223,6 +223,17 @@
 
   const PALETTE_KEY = 'thecolorpicker_spectrum_palette';
   const LAST_COLOR_KEY = 'thecolorpicker_last_color';
+  const MAX_SAVED_PALETTE_COLORS = 10;
+  const MOBILE_PALETTE_COLORS = 5;
+  const mobilePaletteQuery = window.matchMedia('(max-width: 639px)');
+
+  function getPaletteLimit() {
+    return mobilePaletteQuery.matches ? MOBILE_PALETTE_COLORS : MAX_SAVED_PALETTE_COLORS;
+  }
+
+  function getVisiblePalette() {
+    return paletteColors.slice(-getPaletteLimit());
+  }
 
   const svCanvas = document.getElementById('sp-sv-canvas') as HTMLCanvasElement;
   const svCtx = svCanvas.getContext('2d')!;
@@ -305,6 +316,9 @@
     const hex = rawHex.toUpperCase();
     if (paletteColors.includes(hex)) return;
     paletteColors.push(hex);
+    if (paletteColors.length > MAX_SAVED_PALETTE_COLORS) {
+      paletteColors.splice(0, paletteColors.length - MAX_SAVED_PALETTE_COLORS);
+    }
     savePalette();
     renderPalette(hex);
   }
@@ -396,13 +410,15 @@
   }
 
   function renderPalette(animateInHex?: string) {
-    const isEmpty = paletteColors.length === 0;
-    paletteHeading.textContent = `Palette · ${paletteColors.length} ${paletteColors.length === 1 ? 'color' : 'colors'}`;
-    clearPaletteBtn.disabled = isEmpty;
+    const visibleColors = getVisiblePalette();
+    const limit = getPaletteLimit();
+    const isEmpty = visibleColors.length === 0;
+    paletteHeading.textContent = `Palette · ${visibleColors.length}/${limit} ${visibleColors.length === 1 ? 'color' : 'colors'}`;
+    clearPaletteBtn.disabled = paletteColors.length === 0;
     exportBtn.disabled = isEmpty;
     if (isEmpty) setExportOpen(false);
     renderSwatchStrip(paletteStripEl, {
-      colors: paletteColors,
+      colors: visibleColors,
       selectedHex: rgbToHex(currentColor.r, currentColor.g, currentColor.b),
       isPalette: true,
       animateInHex,
@@ -538,13 +554,14 @@
     btn.addEventListener('click', () => {
       const action = (btn as HTMLElement).dataset.spExport;
       setExportOpen(false);
-      if (paletteColors.length === 0) return;
+      const visibleColors = getVisiblePalette();
+      if (visibleColors.length === 0) return;
       if (action === 'css') {
-        copyWithLabel(generateExportCode(paletteColors, 'css'), exportLabel, 'Export');
+        copyWithLabel(generateExportCode(visibleColors, 'css'), exportLabel, 'Export');
       } else if (action === 'tailwind') {
-        copyWithLabel(generateExportCode(paletteColors, 'tailwind'), exportLabel, 'Export');
+        copyWithLabel(generateExportCode(visibleColors, 'tailwind'), exportLabel, 'Export');
       } else if (action === 'svg') {
-        const svg = generatePaletteSvg(paletteColors);
+        const svg = generatePaletteSvg(visibleColors);
         const blob = new Blob([svg], { type: 'image/svg+xml' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -553,10 +570,12 @@
         a.click();
         URL.revokeObjectURL(url);
       } else if (action === 'png') {
-        downloadPalettePng(paletteColors);
+        downloadPalettePng(visibleColors);
       }
     });
   });
+
+  mobilePaletteQuery.addEventListener('change', () => renderPalette());
 
   setActiveColor(currentColor);
 </script>

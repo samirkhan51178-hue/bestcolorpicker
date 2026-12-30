@@ -281,8 +281,18 @@
     flex-grow: 1.6;
   }
 
+  .swatch-strip-palette:not(.swatch-strip-empty) {
+    overflow-x: hidden;
+  }
+
+  .swatch-strip-palette .swatch-strip-item {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
   .swatch-strip-palette .swatch-strip-item:hover,
-  .swatch-strip-palette .swatch-strip-item:focus-within {
+  .swatch-strip-palette .swatch-strip-item:focus-within,
+  .swatch-strip-palette .swatch-strip-item.swatch-strip-copied {
     flex-grow: 1;
   }
 
