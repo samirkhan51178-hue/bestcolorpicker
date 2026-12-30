@@ -229,9 +229,9 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     h1: 'Shades of Pink',
     label: 'ROSE TONES',
     badge: 'CSS color names',
-    title: 'Shades of Pink: Pink Color Codes with HEX, RGB & HSL',
+    title: 'Shades of Pink: Blush to Hot Pink HEX Codes',
     description:
-      'Browse 18 shades of pink with HEX, RGB, and HSL pink color codes. Compare Light Pink, Hot Pink, Deep Pink, and Lavender Blush, then copy any code in one click.',
+      'Explore shades of pink with names and HEX, RGB and HSL codes. Compare soft blush, Hot Pink and Deep Pink, then copy any color.',
     subtitle:
       'Explore 18 different shades of pink with names and pink color codes in HEX, RGB and HSL, from light pink to hot pink and deep pink.',
     intro: [
@@ -337,9 +337,9 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     h1: 'Shades of Red',
     label: 'WARM REDS',
     badge: 'CSS color names',
-    title: 'Shades of Red: Red Color Codes with HEX, RGB & HSL',
+    title: 'Shades of Red: Coral, Crimson & Maroon HEX Codes',
     description:
-      'Explore 18 different shades of red with names and shades of red hex codes in RGB and HSL. Compare dark shades of red like Maroon and Dark Red with Crimson and Tomato.',
+      'Explore shades of red with names and HEX, RGB and HSL codes. Compare Crimson, Tomato, Maroon and Dark Red, then copy any color.',
     subtitle:
       'Explore 18 different shades of red with names and color codes in HEX, RGB and HSL, from dark red and maroon to crimson and tomato.',
     intro: [],
@@ -447,9 +447,9 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     h1: 'Shades of Yellow',
     label: 'SUNNY YELLOWS',
     badge: 'CSS + popular names',
-    title: 'Shades of Yellow: HEX, RGB & HSL Color Values',
+    title: 'Shades of Yellow: Soft Cream to Rich Gold HEX Codes',
     description:
-      'Compare 26 shades of yellow with their names and HEX, RGB, and HSL values, from Light Yellow and Lemon Yellow to Gold, Dark Yellow, and Olive. Copy any code in one click.',
+      'Explore shades of yellow with names and HEX, RGB and HSL codes. Compare pale, sunny and golden tones, then copy any color.',
     subtitle:
       'Explore 26 different shades of yellow with names and color codes in HEX, RGB and HSL, from light yellow and lemon to gold and dark yellow.',
     intro: [
@@ -566,9 +566,9 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     h1: 'Shades of Blue',
     label: 'COOL BLUES',
     badge: 'CSS color names',
-    title: 'Shades of Blue – Color Chart | The Color Picker',
+    title: 'Shades of Blue: Sky, Royal & Navy HEX Codes',
     description:
-      'Browse shades of blue from light to dark. Click any swatch to copy its HEX, RGB or HSL code for your website or design project.',
+      'Explore shades of blue with names and HEX, RGB and HSL codes. Compare Sky Blue, Royal Blue and Navy, then copy any color.',
     subtitle:
       'Explore 18 different shades of blue with names and blue color codes in HEX, RGB and HSL, from light blue and baby blue to royal blue, sky blue and navy.',
     intro: [
@@ -675,9 +675,9 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     h1: 'Shades of Green',
     label: 'FRESH GREENS',
     badge: 'CSS color names + sage',
-    title: 'Shades of Green – Color Chart | The Color Picker',
+    title: 'Shades of Green: Lime, Olive & Forest HEX Codes',
     description:
-      'Browse shades of green from light to dark, including sage. Click any swatch to copy its HEX, RGB or HSL code for your design project.',
+      'Explore shades of green with names and HEX, RGB and HSL codes. Compare Lime, Olive, Sage and Forest Green, then copy any color.',
     subtitle:
       'Explore 18 different shades of green with names and green color codes in HEX, RGB and HSL, from light green and mint to sage green, lime, forest green and dark green.',
     intro: [
@@ -778,9 +778,9 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     h1: 'Shades of Purple',
     label: 'DEEP PURPLES',
     badge: 'CSS color names + popular values',
-    title: 'Shades of Purple – Color Chart | The Color Picker',
+    title: 'Shades of Purple: Lavender to Indigo HEX Codes',
     description:
-      'Browse shades of purple from soft lavender to deep indigo. Click any swatch to copy its HEX, RGB or HSL code for your design project.',
+      'Explore shades of purple with names and HEX, RGB and HSL codes. Compare Lavender, Orchid and Indigo, then copy any color.',
     subtitle:
       'Explore 18 different shades of purple with names and purple color codes in HEX, RGB and HSL, from light lavender and cute purple to violet, indigo and deep purple.',
     intro: [
@@ -881,9 +881,9 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
     h1: 'Shades of Orange',
     label: 'CITRUS ORANGES',
     badge: 'CSS color names + popular values',
-    title: 'Shades of Orange: Peach to Burnt Orange, HEX Codes',
+    title: 'Shades of Orange: Peach to Burnt Orange HEX Codes',
     description:
-      'Explore shades of orange from soft peach to tangy brights and earthy burnt tones. Copy HEX, RGB or HSL codes from any swatch.',
+      'Explore shades of orange with names and HEX, RGB and HSL codes. Compare Peach Puff, Dark Orange and Burnt Orange, then copy any color.',
     subtitle:
       'Explore 18 shades of orange with names and orange color codes in HEX, RGB and HSL, from soft peach and light orange to bright orange, dark orange and burnt orange.',
     intro: [
