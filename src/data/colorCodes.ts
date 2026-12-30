@@ -672,100 +672,105 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
   {
     slug: 'green',
     name: 'Green Color Codes',
+    h1: 'Shades of Green',
     label: 'FRESH GREENS',
-    badge: 'CSS + popular names',
-    title: 'Green Color Codes: HEX, RGB, Sage & Mint Green Shades',
+    badge: 'CSS color names + sage',
+    title: 'Shades of Green – Color Chart | The Color Picker',
     description:
-      'Browse green color codes from light green and sage green to dark green, forest green, lime green and olive green. Copy any HEX or RGB value in one click.',
+      'Browse shades of green from light to dark, including sage. Click any swatch to copy its HEX, RGB or HSL code for your design project.',
     subtitle:
-      'Shades of green color codes with HEX, RGB and HSL values, from light green and sage green to dark green, forest green and lime green.',
+      'Explore 18 different shades of green with names and green color codes in HEX, RGB and HSL, from light green and mint to sage green, lime, forest green and dark green.',
     intro: [
-      'This green color codes list brings together 29 green shades with their exact HEX, RGB, and HSL values. From light green and sage green to dark green, forest green, lime green, mint green, and olive green, the palette covers soft pastels, fresh accents, and deep natural tones for websites, branding, UI, and digital art. Use the swatches above to compare shades of green color codes side by side and find the best green for your project.',
-      'Click any tile to preview the color and view its green color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any green in the Color Picker to generate matching shades, tints, and tones.',
+      'Explore 18 shades of green in one interactive list, with names and green color codes in HEX, RGB, and HSL. From light green color codes such as Honeydew and Mint Cream to bright greens like Lime and Chartreuse and dark green color codes like Dark Green and Forest Green, this palette covers the different shades of green used on websites, in branding, UI, and digital art. Use the swatches above to compare all shades of green side by side and find the right tone for your project.',
+      'Click any tile to preview the shades of green color and copy its green color codes hex, rgb, or hsl value in one click. You can also open any shade in the Color Picker to build lighter or darker variants.',
     ],
     faqs: [
       {
-        question: 'What are the green color codes?',
+        question: 'What are 10 shades of green?',
         answer:
-          'This page collects 29 green and green-adjacent color codes with HEX, RGB, and HSL values, including Green (#008000), Dark Green (#006400), Lime (#00FF00), and Mint Green (#98FF98). Click any swatch above to preview a color and copy its green color code.',
+          'Ten shades of green on this page are Green (#008000), Dark Green (#006400), Forest Green (#228B22), Sea Green (#2E8B57), Light Green (#90EE90), Pale Green (#98FB98), Lime (#00FF00), Yellow Green (#9ACD32), Sage Green (#9CAF88), and Olive (#808000). The full palette has 18 swatches, each with HEX, RGB, and HSL values you can copy in one click. Click any tile above to preview it.',
       },
       {
-        question: 'What is the HEX code for green?',
+        question: 'What are the names of different shades of green?',
         answer:
-          'Green is #008000, the standard CSS green listed first on this page. Brighter green shades in the palette include Lime (#00FF00) and Light Green (#90EE90).',
+          'Names on this page include Green, Dark Green, Forest Green, Sea Green, Medium Sea Green, Light Green, Pale Green, Dark Sea Green, Sage Green, Honeydew, Mint Cream, Lime, Lime Green, Spring Green, Chartreuse, Yellow Green, Olive, and Dark Olive Green. Most are standard CSS color names, while Sage Green (#9CAF88) is a commonly used sage value rather than a CSS named color. Each swatch pairs the name with its exact codes.',
       },
       {
-        question: 'What color code is #00FF00?',
+        question: 'What is the HEX code for dark green?',
         answer:
-          'The code #00FF00 is Lime, a fully saturated pure green on this page. Lime is distinct from the standard CSS Green, which is #008000.',
+          'Dark Green is #006400, which converts to rgb(0, 100, 0) and hsl(120, 100%, 20%). It is the darkest swatch on this page and clears AA for normal text against white at 7.44:1. White text on Dark Green measures the same 7.44:1, so buttons and headings using it remain readable.',
       },
       {
-        question: 'What are the different shades of green?',
+        question: 'What is the HEX code for light green?',
         answer:
-          'This page lists 29 named green and green-adjacent shades, from pale Mint Cream (#F5FFFA) and Light Green (#90EE90) to deep Dark Green (#006400) and vivid Lime (#00FF00). Other examples include Forest Green, Sea Green, Sage Green, Olive Green, Aquamarine, Honeydew, and Teal, each with HEX, RGB, and HSL values.',
+          'Light Green is #90EE90, which converts to rgb(144, 238, 144) and hsl(120, 73%, 75%). It is a pale pastel intended for backgrounds and fills, measuring only 1.42:1 against white as text. Charcoal text on Light Green measures 12.65:1, so dark labels stay easy to read on it.',
       },
       {
-        question: 'What is the color code for dark green?',
+        question: 'What is the HEX code for sage green?',
         answer:
-          'Dark Green has the HEX code #006400 and the RGB value rgb(0, 100, 0). Related deep greens on this page include Forest Green (#228B22) and Dark Olive Green (#556B2F).',
+          'On this page Sage Green is #9CAF88, which converts to rgb(156, 175, 136) and hsl(89, 20%, 61%). Sage is not a CSS named color, so sage values vary between sources and may look greener, grayer, or lighter elsewhere. Treat #9CAF88 as a commonly used sage value; charcoal text on it measures 7.60:1, while it measures 2.36:1 against white as text.',
       },
       {
-        question: 'What is the color code for sage green?',
+        question: 'What does "40 shades of green" mean?',
         answer:
-          'Sage Green has the HEX code #9CAF88 and the RGB value rgb(156, 175, 136). Related muted greens on this page include Dark Sea Green (#8FBC8F) and Olive Drab (#6B8E23).',
+          '"40 shades of green" is a phrase for the many greens of the Irish countryside, popularised by Johnny Cash\'s song "Forty Shades of Green". It is a poetic expression rather than a fixed color list or a standard palette. This page shows 18 selected green swatches, not 40.',
       },
       {
-        question: 'What is the color code for olive green?',
+        question: 'How do I choose a shade of green for a website?',
         answer:
-          'Olive Green has the HEX code #708238 and the RGB value rgb(112, 130, 56). Related olive shades on this page include Olive (#808000), Olive Drab (#6B8E23), and Dark Olive Green (#556B2F).',
-      },
-      {
-        question: 'What is the color code for mint green?',
-        answer:
-          'Mint Green has the HEX code #98FF98 and the RGB value rgb(152, 255, 152). Related mint and pale greens on this page include Mint Cream (#F5FFFA), Honeydew (#F0FFF0), and Pale Green (#98FB98).',
-      },
-      {
-        question: 'How do I use a green color code in CSS?',
-        answer:
-          'To apply a green color code in CSS, place its HEX or RGB value in a declaration such as background-color: #008000; or border-color: rgb(152, 255, 152);. The CSS keyword green equals #008000, and the swatches above let you copy the exact value for any shade.',
-      },
-      {
-        question: 'Are these green color codes free to use?',
-        answer:
-          'Yes, the green values on this page are available for you to copy and use in your own projects for free. This page is an independent reference and is not officially connected to any color standards body.',
+          'Choose by role: very pale greens such as Mint Cream or Honeydew work as backgrounds, Sage Green and Dark Sea Green suit muted panels and borders, and Dark Green or Green are reliable for text and buttons with white labels. Avoid placing pale or neon greens as normal text on white, since Light Green measures 1.42:1 and Lime 1.37:1 there. Preview swatches above, copy the HEX, RGB, or HSL value, and verify contrast before finalizing a palette.',
       },
     ],
     colors: [
       { name: 'Green', hex: '#008000' },
       { name: 'Dark Green', hex: '#006400' },
-      { name: 'Lime', hex: '#00FF00' },
-      { name: 'Lime Green', hex: '#32CD32' },
-      { name: 'Light Green', hex: '#90EE90' },
-      { name: 'Pale Green', hex: '#98FB98' },
-      { name: 'Mint Green', hex: '#98FF98' },
-      { name: 'Pretty Green', hex: '#88D8B0' },
-      { name: 'Spring Green', hex: '#00FF7F' },
-      { name: 'Medium Spring Green', hex: '#00FA9A' },
+      { name: 'Forest Green', hex: '#228B22' },
       { name: 'Sea Green', hex: '#2E8B57' },
       { name: 'Medium Sea Green', hex: '#3CB371' },
+      { name: 'Light Green', hex: '#90EE90' },
+      { name: 'Pale Green', hex: '#98FB98' },
       { name: 'Dark Sea Green', hex: '#8FBC8F' },
-      { name: 'Forest Green', hex: '#228B22' },
-      { name: 'Yellow Green', hex: '#9ACD32' },
-      { name: 'Green Yellow', hex: '#ADFF2F' },
+      { name: 'Honeydew', hex: '#F0FFF0' },
+      { name: 'Mint Cream', hex: '#F5FFFA' },
+      { name: 'Lime', hex: '#00FF00' },
+      { name: 'Lime Green', hex: '#32CD32' },
+      { name: 'Spring Green', hex: '#00FF7F' },
       { name: 'Chartreuse', hex: '#7FFF00' },
-      { name: 'Lawn Green', hex: '#7CFC00' },
+      { name: 'Yellow Green', hex: '#9ACD32' },
       { name: 'Sage Green', hex: '#9CAF88' },
       { name: 'Olive', hex: '#808000' },
-      { name: 'Olive Green', hex: '#708238' },
-      { name: 'Olive Drab', hex: '#6B8E23' },
       { name: 'Dark Olive Green', hex: '#556B2F' },
-      { name: 'Medium Aquamarine', hex: '#66CDAA' },
-      { name: 'Aquamarine', hex: '#7FFFD4' },
-      { name: 'Mint Cream', hex: '#F5FFFA' },
-      { name: 'Honeydew', hex: '#F0FFF0' },
-      { name: 'Teal', hex: '#008080' },
-      { name: 'Dark Cyan', hex: '#008B8B' },
     ],
+    guide: {
+      color: 'green',
+      intro: [
+        'Green sits between yellow and cyan on the color wheel, and that wide arc explains why two greens can look completely different: one is a yellow-leaning chartreuse, the next a cool mint, another a deep, earthy forest tone. The 18 swatches above organize familiar CSS greens into light, bright, and dark groups, with one commonly used sage value included because sage green color codes are often requested in design work even though sage is not a CSS keyword. Use the sections below to match a shade to a role, check contrast, and copy the exact values into CSS.',
+      ],
+      names: [
+        'The names on this page come from three practical families. Pale, near-white greens such as Honeydew and Mint Cream read as tinted surfaces; saturated greens like Lime, Spring Green, and Chartreuse sit near full brightness; and the deeper end covers classic CSS Green, Dark Green, Forest Green, Sea Green, Olive, and Dark Olive Green. Sage Green (<code class="font-mono text-xs text-ink">#9CAF88</code>) is a commonly used sage value rather than a CSS named color, so different brands and palettes may use other sage codes; compare the exact swatch on the page when matching a project.',
+        'Because several adjectives overlap—light, pale, dark, olive—the label alone is not enough to identify a shade. The tiles pair every name with its HEX, RGB, and HSL values so you can compare hue, saturation, and lightness directly.',
+      ],
+      light: [
+        'Six shades form the light end. Mint Cream (<code class="font-mono text-xs text-ink">#F5FFFA</code>) and Honeydew (<code class="font-mono text-xs text-ink">#F0FFF0</code>) are barely tinted at 97–98% lightness and behave like soft whites, while Pale Green (<code class="font-mono text-xs text-ink">#98FB98</code>) and Light Green (<code class="font-mono text-xs text-ink">#90EE90</code>) are the familiar pastels at 79% and 75%. Dark Sea Green (<code class="font-mono text-xs text-ink">#8FBC8F</code>) is more muted at 65% lightness and 25% saturation, and Sage Green (<code class="font-mono text-xs text-ink">#9CAF88</code>) sits at 61% lightness with a warm, gray-green character; it is a commonly used sage value rather than a CSS named color. None of these six reaches 4.5:1 as text on white—their contrast ranges from 1.02:1 to 2.36:1—so use them as surfaces and pair them with charcoal text (<code class="font-mono text-xs text-ink">#171717</code>), which measures 7.60:1 on Sage Green and 17.56:1 on Mint Cream.',
+      ],
+      bright: [
+        'Six shades deliver the high-energy end of the palette. Lime (<code class="font-mono text-xs text-ink">#00FF00</code>) and Spring Green (<code class="font-mono text-xs text-ink">#00FF7F</code>) are fully saturated at 50% lightness, with Spring Green\'s hue moving from 120° toward 150° for a cooler, mintier edge. Chartreuse (<code class="font-mono text-xs text-ink">#7FFF00</code>) swings the opposite way toward yellow at 90°, and Yellow Green (<code class="font-mono text-xs text-ink">#9ACD32</code>) sits at 80° with lower saturation, which makes it feel more natural. Lime Green (<code class="font-mono text-xs text-ink">#32CD32</code>) keeps 61% saturation at 120°, and Medium Sea Green (<code class="font-mono text-xs text-ink">#3CB371</code>) is the calmest of the group at 47% lightness and 147°. None of the six is readable as normal text on white (1.30:1 to 2.67:1); use them for fills, borders, charts, and accents, and place charcoal text on them, where contrast runs from 6.73:1 on Medium Sea Green to 13.84:1 on Chartreuse.',
+      ],
+      dark: [
+        'Six shades provide depth. Dark Green (<code class="font-mono text-xs text-ink">#006400</code>) is the darkest at 20% lightness, followed by Green (<code class="font-mono text-xs text-ink">#008000</code>) and Olive (<code class="font-mono text-xs text-ink">#808000</code>) at 25%, Dark Olive Green (<code class="font-mono text-xs text-ink">#556B2F</code>) at 30%, Forest Green (<code class="font-mono text-xs text-ink">#228B22</code>) at 34%, and Sea Green (<code class="font-mono text-xs text-ink">#2E8B57</code>) at 36%. Olive shifts the hue to 60° for a yellow-brown cast, while Sea Green moves to 146° for a cooler, blue-green feel. Against white, Dark Green (7.44:1), Dark Olive Green (5.95:1), and Green (5.14:1) clear AA for normal text, but Forest Green (4.39:1), Sea Green (4.25:1), and Olive (4.20:1) fall just short and should be reserved for large text or non-text use. With white text on top, Dark Green (7.44:1), Dark Olive Green (5.95:1), and Green (5.14:1) also pass for normal labels, whereas the other three do not; charcoal text on any of these dark shades fails and should be avoided.',
+      ],
+      codes: [
+        'Each swatch above exposes the same green in HEX, RGB, and HSL. Standard Green is <code class="font-mono text-xs text-ink">#008000</code>, <code class="font-mono text-xs text-ink">rgb(0, 128, 0)</code>, and <code class="font-mono text-xs text-ink">hsl(120, 100%, 25%)</code>, while Sage Green is <code class="font-mono text-xs text-ink">#9CAF88</code>, <code class="font-mono text-xs text-ink">rgb(156, 175, 136)</code>, and <code class="font-mono text-xs text-ink">hsl(89, 20%, 61%)</code>. Sage is not a CSS named color, so treat #9CAF88 as a commonly used sage value and remember that sage values vary between sources. Here is that muted green as a panel background behind charcoal text, a combination that measures 7.60:1:',
+        'Use HEX for CSS variables, SVG fills, and design-tool color fields; use RGB when a canvas, shader, or rgba() overlay needs separate channel numbers; and use HSL when you want to create hover or pressed states by stepping lightness while keeping hue and saturation steady. On a white page, <code class="font-mono text-xs text-ink">#008000</code> measures 5.14:1 and clears AA as normal text, while Light Green (<code class="font-mono text-xs text-ink">#90EE90</code>) is a surface only: charcoal text on Light Green measures 12.65:1, but Light Green text on white measures just 1.42:1. The <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters cover any value you need to translate.',
+      ],
+      cssExample: {
+        selector: '.sage-panel',
+        declaration: 'background-color: #9CAF88;',
+      },
+      pairings: [
+        'Green behaves like a bridge between warm and cool, so its best partners depend on the shade. Soft whites, cream, warm beige, and sand keep sage and other muted greens calm and organic; charcoal and deep gray add structure and make bright limes and chartreuses feel deliberate rather than neon. For complementary contrast, combine green with coral, terracotta, peach, or warm gold, keeping the warmer accent smaller than the green field. Deep greens such as Forest Green and Dark Green look polished beside brass, tan, or navy, while cool greens like Sea Green and Medium Sea Green sit comfortably with teal, pale blue, and slate. Because lightness varies so much across this palette, choose text colors using the contrast figures above, browse neighboring families in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in the Color Picker to test combinations.',
+      ],
+    },
   },
   {
     slug: 'purple',
