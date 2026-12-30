@@ -878,97 +878,100 @@ export const COLOR_CODE_PAGES: ColorCodePage[] = [
   {
     slug: 'orange',
     name: 'Orange Color Codes',
+    h1: 'Shades of Orange',
     label: 'CITRUS ORANGES',
-    badge: 'CSS + popular names',
-    title: 'Orange Color Codes: HEX, RGB, Burnt & Neon Orange Shades',
+    badge: 'CSS color names + popular values',
+    title: 'Shades of Orange: Peach to Burnt Orange, HEX Codes',
     description:
-      'Browse orange color codes from light orange and burnt orange to dark orange, neon orange, bright orange and cute orange. Copy any HEX or RGB value in one click.',
+      'Explore shades of orange from soft peach to tangy brights and earthy burnt tones. Copy HEX, RGB or HSL codes from any swatch.',
     subtitle:
-      'Shades of orange color codes with HEX, RGB and HSL values, from light orange and burnt orange to dark orange, neon orange and bright orange.',
+      'Explore 18 shades of orange with names and orange color codes in HEX, RGB and HSL, from soft peach and light orange to bright orange, dark orange and burnt orange.',
     intro: [
-      'This orange color codes list brings together 26 orange shades with their exact HEX, RGB, and HSL values. From light orange and burnt orange to dark orange, neon orange, bright orange, and cute orange, the palette covers soft peach, warm citrus, and rich rust tones for websites, branding, UI, and digital art. Use the swatches above to compare shades of orange color codes side by side and find the best orange for your project.',
-      'Click any tile to preview the color and view its orange color codes hex, rgb, and hsl values. Copy a value with one click for CSS, design tools, or Tailwind, or open any orange in the Color Picker to generate matching shades, tints, and tones.',
+      'Explore 18 shades of orange in one interactive list, with names and orange color codes in HEX, RGB, and HSL. From light orange color codes such as Peach Puff and Moccasin to bright oranges like Orange and Tomato and dark orange color codes such as Dark Orange and Burnt Orange, this palette covers the different shades of orange used on websites, in branding, UI, and digital art. Use the swatches above to compare all shades of orange side by side and find the right tone for your project.',
+      'Click any tile to preview the shades of orange color and copy its orange color codes hex, rgb, or hsl value in one click. You can also open any shade in the Color Picker to build lighter or darker variants.',
     ],
     faqs: [
       {
-        question: 'What are the orange color codes?',
+        question: 'What are the shades of orange called?',
         answer:
-          'This page collects 26 orange and orange-adjacent color codes with HEX, RGB, and HSL values, including Orange (#FFA500), Bright Orange (#FF7F11), Burnt Orange (#CC5500), and Light Orange (#FFB347). Click any swatch above to preview a shade and copy its orange color code.',
+          'Shades of orange on this page include Orange, Dark Orange, Burnt Orange, Light Orange, Peach Puff, Moccasin, Navajo White, Light Salmon, Cute Orange, Bright Orange, Neon Orange, Coral, Tomato, Orange Red, Goldenrod, Peru, Chocolate, and Sienna. The names mix standard CSS colors with commonly used labels such as Burnt Orange and Light Orange. Each swatch pairs the name with its exact HEX, RGB, and HSL codes.',
       },
       {
-        question: 'What is the HEX code for orange?',
+        question: 'What is a fancy name for orange?',
         answer:
-          'Orange is #FFA500, the standard CSS orange listed first on this page. Other orange HEX codes in the palette include Dark Orange #FF8C00, Light Orange #FFB347, and Burnt Orange #CC5500.',
+          'Fancy orange names include tangerine, apricot, and amber, which describe warm orange tones but are not all CSS keywords. On this page you can browse named swatches such as Peach Puff, Moccasin, Goldenrod, Coral, and Sienna, each with its own exact code. If you need a tangerine, apricot, or amber value, compare it visually against the swatches above or open a shade in the Color Picker.',
       },
       {
-        question: 'What is the RGB value of orange?',
+        question: 'How many shades of orange are there?',
         answer:
-          'The RGB value of Orange (#FFA500) is rgb(255, 165, 0). Choose any swatch above to view its RGB and HSL values.',
-      },
-      {
-        question: 'What are the different shades of orange?',
-        answer:
-          'This page lists 26 named orange and orange-adjacent shades, from pale Peach Puff (#FFDAB9) and Moccasin (#FFE4B5) to vivid Orange Red (#FF4500) and rich Burnt Orange (#CC5500). Other examples include Neon Orange, Bright Orange, Cute Orange, Coral, Tomato, Chocolate, Sienna, and Goldenrod, each with HEX, RGB, and HSL values.',
-      },
-      {
-        question: 'What is the color code for bright orange?',
-        answer:
-          'Bright Orange has the HEX code #FF7F11 and the RGB value rgb(255, 127, 17). Related vivid oranges on this page include Neon Orange (#FF5F1F), Orange Red (#FF4500), and Tomato (#FF6347).',
-      },
-      {
-        question: 'What is the color code for burnt orange?',
-        answer:
-          'Burnt Orange has the HEX code #CC5500 and the RGB value rgb(204, 85, 0). Related warm and earthy oranges on this page include Chocolate (#D2691E), Sienna (#A0522D), and Peru (#CD853F).',
-      },
-      {
-        question: 'What is the color code for dark orange?',
-        answer:
-          'Dark Orange has the HEX code #FF8C00 and the RGB value rgb(255, 140, 0). Deeper orange shades on this page include Burnt Orange (#CC5500), Chocolate (#D2691E), and Sienna (#A0522D).',
+          'There is no fixed number of shades of orange, because a screen can display millions of subtle variations between orange, peach, and brown. This page shows 18 selected orange swatches, grouped into light, bright, and dark tones for easy comparison. Each one includes HEX, RGB, and HSL values you can copy.',
       },
       {
         question: 'What is the color code for light orange?',
         answer:
-          'Light Orange has the HEX code #FFB347 and the RGB value rgb(255, 179, 71). Paler orange options on this page include Peach Puff (#FFDAB9), Moccasin (#FFE4B5), and Navajo White (#FFDEAD).',
+          'Light Orange is #FFD580, which converts to rgb(255, 213, 128) and hsl(40, 100%, 75%). It is a commonly used light orange value rather than a CSS named color. Charcoal text on Light Orange measures 12.88:1, while Light Orange text on white measures only 1.39:1, so use it as a background with dark labels.',
       },
       {
-        question: 'How do I use an orange color code in CSS?',
+        question: 'What is the color code for dark orange?',
         answer:
-          'To style an element with orange in CSS, try a rule such as background-color: #FFA500; or border-color: rgb(255, 127, 17);. The named color orange matches #FFA500, and the swatches above let you copy any shade\'s HEX or RGB value.',
+          'Dark Orange is #FF8C00, which converts to rgb(255, 140, 0) and hsl(33, 100%, 50%). Although CSS calls it Dark Orange, it remains quite bright and measures only 2.33:1 against white. Charcoal text on Dark Orange measures 7.69:1, so pair it with dark labels rather than normal white text.',
       },
       {
-        question: 'Are these orange color codes free to use?',
+        question: 'What is the color code for burnt orange?',
         answer:
-          'Certainly, copy any orange value from this page into your own designs, websites, or applications as often as you like. This is an independent reference page and is not backed or endorsed by any standards organization.',
+          'Burnt Orange is #CC5500, which converts to rgb(204, 85, 0) and hsl(25, 100%, 40%). It is a commonly used burnt orange value rather than a CSS named color, and burnt orange values vary between sources. Against white it measures 4.31:1, just short of AA for normal text, so reserve it for large display text, borders, or accents.',
       },
     ],
     colors: [
       { name: 'Orange', hex: '#FFA500' },
-      { name: 'Light Orange', hex: '#FFB347' },
-      { name: 'Burnt Orange', hex: '#CC5500' },
       { name: 'Dark Orange', hex: '#FF8C00' },
-      { name: 'Neon Orange', hex: '#FF5F1F' },
-      { name: 'Bright Orange', hex: '#FF7F11' },
+      { name: 'Burnt Orange', hex: '#CC5500' },
+      { name: 'Light Orange', hex: '#FFD580' },
+      { name: 'Peach Puff', hex: '#FFDAB9' },
+      { name: 'Moccasin', hex: '#FFE4B5' },
+      { name: 'Navajo White', hex: '#FFDEAD' },
+      { name: 'Light Salmon', hex: '#FFA07A' },
       { name: 'Cute Orange', hex: '#FFB07C' },
-      { name: 'Pretty Orange', hex: '#FF9E80' },
+      { name: 'Bright Orange', hex: '#FF7F11' },
+      { name: 'Neon Orange', hex: '#FF5F1F' },
       { name: 'Coral', hex: '#FF7F50' },
       { name: 'Tomato', hex: '#FF6347' },
       { name: 'Orange Red', hex: '#FF4500' },
-      { name: 'Light Salmon', hex: '#FFA07A' },
-      { name: 'Salmon', hex: '#FA8072' },
-      { name: 'Dark Salmon', hex: '#E9967A' },
-      { name: 'Sandy Brown', hex: '#F4A460' },
+      { name: 'Goldenrod', hex: '#DAA520' },
       { name: 'Peru', hex: '#CD853F' },
       { name: 'Chocolate', hex: '#D2691E' },
       { name: 'Sienna', hex: '#A0522D' },
-      { name: 'Saddle Brown', hex: '#8B4513' },
-      { name: 'Moccasin', hex: '#FFE4B5' },
-      { name: 'Navajo White', hex: '#FFDEAD' },
-      { name: 'Peach Puff', hex: '#FFDAB9' },
-      { name: 'Bisque', hex: '#FFE4C4' },
-      { name: 'Papaya Whip', hex: '#FFEFD5' },
-      { name: 'Blanched Almond', hex: '#FFEBCD' },
-      { name: 'Goldenrod', hex: '#DAA520' },
     ],
+    guide: {
+      color: 'orange',
+      intro: [
+        'Orange combines the warmth of red with the brightness of yellow, so its range stretches from nearly white peach through pure citrus to toasted brown. The 18 swatches on this page gather standard CSS oranges, a few common design values, and earthy tones that sit close to terracotta. The sections below explain how the names group, which shades work for surfaces or text, and how to reuse the HEX, RGB, and HSL values in CSS.',
+      ],
+      names: [
+        'The names on this page fall into three practical clusters. Pale tones such as Peach Puff, Moccasin, Navajo White, and Light Orange read as soft peach or cream-orange surfaces; saturated tones like Orange, Bright Orange, Neon Orange, Tomato, Coral, and Orange Red carry the energy; and darker, earthier tones such as Burnt Orange, Goldenrod, Peru, Chocolate, and Sienna add weight. Light Salmon and Cute Orange bridge the pale and bright groups with softer saturation and lightness near 74%.',
+        'Here is the shades of orange list in one place: Orange, Dark Orange, Burnt Orange, Light Orange, Peach Puff, Moccasin, Navajo White, Light Salmon, Cute Orange, Bright Orange, Neon Orange, Coral, Tomato, Orange Red, Goldenrod, Peru, Chocolate, and Sienna. Thirteen are standard CSS color names, while Burnt Orange, Light Orange, Cute Orange, Bright Orange, and Neon Orange are commonly used design labels rather than CSS keywords. Burnt orange color codes vary between sources, so match the exact swatch codes when you need consistent results.',
+      ],
+      light: [
+        'Six swatches sit in the light group. Peach Puff (<code class="font-mono text-xs text-ink">#FFDAB9</code>) is the palest at 86% lightness, and Moccasin (<code class="font-mono text-xs text-ink">#FFE4B5</code>) and Navajo White (<code class="font-mono text-xs text-ink">#FFDEAD</code>) follow closely at 85% and 84%, giving warm cream-orange backgrounds. Light Orange (<code class="font-mono text-xs text-ink">#FFD580</code>) lands at 75% lightness with full saturation and a softer amber feel, while Light Salmon (<code class="font-mono text-xs text-ink">#FFA07A</code>) and Cute Orange (<code class="font-mono text-xs text-ink">#FFB07C</code>) sit near 74% with pink and peach undertones. None of these six reaches 4.5:1 as text on white—their contrast runs from 1.23:1 to 1.99:1—so keep them as fills and surfaces. Charcoal text (<code class="font-mono text-xs text-ink">#171717</code>) clears 9.02:1 or better on all six, making these light orange color codes reliable behind dark labels.',
+      ],
+      bright: [
+        'Six shades form the high-energy group. Orange (<code class="font-mono text-xs text-ink">#FFA500</code>) is the reference CSS orange at 39° hue, 50% lightness, and full saturation, while Orange Red (<code class="font-mono text-xs text-ink">#FF4500</code>) also sits at 50% lightness but pushes the hue toward red at 16°. Bright Orange (<code class="font-mono text-xs text-ink">#FF7F11</code>, 53%) and Neon Orange (<code class="font-mono text-xs text-ink">#FF5F1F</code>, 56%) raise lightness slightly for a brighter glow, and Coral (<code class="font-mono text-xs text-ink">#FF7F50</code>, 66%) and Tomato (<code class="font-mono text-xs text-ink">#FF6347</code>, 64%) soften the intensity with pink-red warmth. Against white, all six fall below the 4.5:1 normal-text threshold, measuring 1.97:1 to 3.44:1; Orange Red is the strongest at 3.44:1 but still only meets the large-text level. With charcoal text, every one clears AA, from 5.21:1 on Orange Red to 9.08:1 on Orange, so use them as badges, buttons, and accent fills with dark labels.',
+      ],
+      dark: [
+        'Six shades add depth, though they vary more than the label suggests. Dark Orange (<code class="font-mono text-xs text-ink">#FF8C00</code>) is still quite bright: despite its CSS name, it sits at 50% lightness and measures only 2.33:1 against white, so it works with charcoal text at 7.69:1 rather than white text. Burnt Orange (<code class="font-mono text-xs text-ink">#CC5500</code>) is a commonly used value at 40% lightness that measures 4.31:1 against white and 4.15:1 against charcoal, so it fails AA for normal text both ways and is best reserved for large display text, borders, or decorative surfaces. Goldenrod (<code class="font-mono text-xs text-ink">#DAA520</code>), Peru (<code class="font-mono text-xs text-ink">#CD853F</code>), and Chocolate (<code class="font-mono text-xs text-ink">#D2691E</code>) support charcoal labels at 8.01:1, 6.00:1, and 4.93:1 respectively, while Sienna (<code class="font-mono text-xs text-ink">#A0522D</code>) is the only one in this group that clears AA for normal white text at 5.62:1. Avoid charcoal text on Sienna, which drops to 3.19:1.',
+      ],
+      codes: [
+        'Each tile above exposes the same color in HEX, RGB, and HSL. Orange, the first swatch, is <code class="font-mono text-xs text-ink">#FFA500</code> in HEX, <code class="font-mono text-xs text-ink">rgb(255, 165, 0)</code> in RGB, and <code class="font-mono text-xs text-ink">hsl(39, 100%, 50%)</code> in HSL. Here is Orange applied as a banner background with charcoal text, a pairing that measures 9.08:1:',
+        'Use HEX for stylesheets, CSS variables, and SVG fills; use RGB when you need separate channels for canvas drawing or rgba() transparency; and use HSL when building hover and pressed states by decreasing lightness while keeping hue and saturation fixed. Contrast deserves attention with orange: <code class="font-mono text-xs text-ink">#FFA500</code> looks vivid but measures only 1.97:1 against white, so it is not suitable for normal text on white or as a button behind white labels. Pair it with charcoal text instead (9.08:1), or choose a darker shade such as Sienna (<code class="font-mono text-xs text-ink">#A0522D</code>) for white-text buttons at 5.62:1. The <a href="/hex-to-rgb" class="text-link hover:underline">HEX to RGB</a>, <a href="/rgb-to-hex" class="text-link hover:underline">RGB to HEX</a>, and <a href="/hex-to-hsl" class="text-link hover:underline">HEX to HSL</a> converters handle any value you need to translate.',
+      ],
+      cssExample: {
+        selector: '.orange-banner',
+        declaration: 'background-color: #FFA500;',
+      },
+      pairings: [
+        'Orange is a warm, outgoing color, so it works best when the rest of the palette gives it room. Cream, off-white, warm gray, and charcoal keep bright oranges from feeling loud, while navy or deep blue adds a crisp complementary contrast that makes citrus tones pop. For softer, earthy combinations, place Peach Puff or Light Orange next to sage, olive, or sand, and pair Burnt Orange and Sienna with chocolate brown, terracotta, and muted gold. A cool counterpoint such as teal or pale aqua can balance Neon Orange or Orange Red in small doses. Because so many oranges sit below 4.5:1 against white, choose text colors from the contrast figures above, browse adjacent collections in the <a href="/color-library" class="text-link hover:underline">Color Library</a>, or open a swatch in the Color Picker to test a combination.',
+      ],
+    },
   },
   {
     slug: 'pastel',
