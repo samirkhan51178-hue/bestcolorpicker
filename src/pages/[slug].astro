@@ -106,7 +106,7 @@ const webAppSchema =
       <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
     </Fragment>
   )}
-  <div class="rounded-[16px] border border-hairline bg-canvas-elevated p-4 sm:p-5">
+  <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4 shadow-whisper sm:p-6">
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <section
         class:list={['order-2 min-w-0 lg:order-1', (page.slug === 'pink' || page.slug === 'red' || page.slug === 'yellow' || page.slug === 'blue' || page.slug === 'green' || page.slug === 'purple' || page.slug === 'orange') && 'pink-swatches']}
@@ -116,7 +116,7 @@ const webAppSchema =
           {page.colors.map((color, index) => (
             <button
               type="button"
-              class="color-tile group flex cursor-pointer flex-col overflow-hidden rounded-[12px] border-2 bg-canvas text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+              class="color-tile group flex cursor-pointer flex-col overflow-hidden rounded-[12px] border bg-canvas text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
               data-color-tile
               data-hex={color.hex}
               data-name={color.name}
@@ -156,55 +156,55 @@ const webAppSchema =
           </span>
         </div>
 
-        <div class="mt-3 space-y-2">
-          <div class="flex items-center gap-2 rounded-[10px] border border-hairline bg-canvas px-3 py-2.5">
-            <span class="w-11 shrink-0 text-xs font-medium text-mute">HEX</span>
-            <code id="selected-hex" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-sm">
+        <div class="mt-3 divide-y divide-hairline overflow-hidden rounded-[10px] border border-hairline bg-canvas">
+          <div class="flex h-10 items-center gap-3 px-3">
+            <span class="w-11 shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-mute">HEX</span>
+            <code id="selected-hex" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-[13px]">
               {first.hex}
             </code>
             <button
               type="button"
               data-copy-target="selected-hex"
               aria-label="Copy HEX value"
-              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+              class="copy-btn inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] px-2 text-mute transition-colors hover:bg-hairline-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
             >
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
                 <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
               </svg>
             </button>
           </div>
 
-          <div class="flex items-center gap-2 rounded-[10px] border border-hairline bg-canvas px-3 py-2.5">
-            <span class="w-11 shrink-0 text-xs font-medium text-mute">RGB</span>
-            <code id="selected-rgb" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-sm">
+          <div class="flex h-10 items-center gap-3 px-3">
+            <span class="w-11 shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-mute">RGB</span>
+            <code id="selected-rgb" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-[13px]">
               {firstRgbValue}
             </code>
             <button
               type="button"
               data-copy-target="selected-rgb"
               aria-label="Copy RGB value"
-              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+              class="copy-btn inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] px-2 text-mute transition-colors hover:bg-hairline-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
             >
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
                 <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
               </svg>
             </button>
           </div>
 
-          <div class="flex items-center gap-2 rounded-[10px] border border-hairline bg-canvas px-3 py-2.5">
-            <span class="w-11 shrink-0 text-xs font-medium text-mute">HSL</span>
-            <code id="selected-hsl" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-sm">
+          <div class="flex h-10 items-center gap-3 px-3">
+            <span class="w-11 shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-mute">HSL</span>
+            <code id="selected-hsl" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-[13px]">
               {firstHslValue}
             </code>
             <button
               type="button"
               data-copy-target="selected-hsl"
               aria-label="Copy HSL value"
-              class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+              class="copy-btn inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] px-2 text-mute transition-colors hover:bg-hairline-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
             >
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
                 <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
               </svg>
@@ -212,18 +212,18 @@ const webAppSchema =
           </div>
 
           {page.showCode && first.code && (
-            <div class="flex items-center gap-2 rounded-[10px] border border-hairline bg-canvas px-3 py-2.5">
-              <span class="w-11 shrink-0 text-xs font-medium text-mute">CODE</span>
-              <code id="selected-code" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-sm">
+            <div class="flex h-10 items-center gap-3 px-3">
+              <span class="w-11 shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-mute">CODE</span>
+              <code id="selected-code" class="min-w-0 flex-1 truncate font-mono text-xs text-ink sm:text-[13px]">
                 {firstCodeValue}
               </code>
               <button
                 type="button"
                 data-copy-target="selected-code"
                 aria-label="Copy Minecraft color code"
-                class="copy-btn inline-flex min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link"
+                class="copy-btn inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] px-2 text-mute transition-colors hover:bg-hairline-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
               >
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
                   <path d="M10.5 5.5V3.5C10.5 2.94772 10.0523 2.5 9.5 2.5H3.5C2.94772 2.5 2.5 2.94772 2.5 3.5V9.5C2.5 10.0523 2.94772 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
                 </svg>
@@ -235,7 +235,7 @@ const webAppSchema =
         <a
           id="open-picker-link"
           href={pickerHref}
-          class="mt-4 flex w-full items-center justify-center rounded-[8px] bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link"
+          class="mt-4 inline-flex h-10 w-full items-center justify-center rounded-[8px] bg-primary px-4 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         >
           Open in Color Picker
         </a>
@@ -385,16 +385,16 @@ const webAppSchema =
 
 <style>
   .color-tile {
-    --color-tile-border: rgba(0, 0, 0, 0.08);
-    --color-tile-border-selected: rgba(0, 0, 0, 0.28);
-    --color-tile-border-hover: rgba(0, 0, 0, 0.38);
+    --color-tile-border: rgba(0, 0, 0, 0.1);
+    --color-tile-border-selected: rgba(0, 0, 0, 0.4);
+    --color-tile-border-hover: rgba(0, 0, 0, 0.24);
     border-color: var(--color-tile-border);
   }
 
   :global(.dark) .color-tile {
-    --color-tile-border: rgba(255, 255, 255, 0.07);
-    --color-tile-border-selected: rgba(255, 255, 255, 0.28);
-    --color-tile-border-hover: rgba(255, 255, 255, 0.38);
+    --color-tile-border: rgba(255, 255, 255, 0.1);
+    --color-tile-border-selected: rgba(255, 255, 255, 0.4);
+    --color-tile-border-hover: rgba(255, 255, 255, 0.24);
   }
 
   .color-tile:hover,

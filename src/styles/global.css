@@ -97,31 +97,26 @@
   }
 }
 
-/* Converter card fields: dim neutral border, brighter on hover/focus/active */
+/* Converter card fields: match shared control borders and focus treatment */
 .rgb-converter-field {
-  border-width: 1.5px;
-  border-color: rgba(0, 0, 0, 0.12);
-  transition: border-color 0.2s ease;
+  border-width: 1px;
+  border-color: var(--color-hairline);
+  background-color: var(--color-canvas);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.rgb-converter-field:hover,
-.rgb-converter-field:focus,
-.rgb-converter-field:focus-visible,
-.rgb-converter-field:active {
-  border-color: rgba(0, 0, 0, 0.3);
-  outline: none;
-  box-shadow: none;
+.rgb-converter-field:hover {
+  border-color: rgba(0, 0, 0, 0.24);
 }
 
-:root.dark .rgb-converter-field {
-  border-color: rgba(255, 255, 255, 0.15);
+.rgb-converter-field:focus-visible {
+  border-color: var(--color-link);
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
 }
 
-:root.dark .rgb-converter-field:hover,
-:root.dark .rgb-converter-field:focus,
-:root.dark .rgb-converter-field:focus-visible,
-:root.dark .rgb-converter-field:active {
-  border-color: rgba(255, 255, 255, 0.3);
+:root.dark .rgb-converter-field:hover {
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 :root:not(.dark) .rgb-converter-field {
@@ -263,8 +258,8 @@
   align-items: center;
   justify-content: center;
   height: 64px;
-  border: 1px dashed rgba(255, 255, 255, 0.24);
-  background-color: #171717;
+  border: 1px dashed var(--color-hairline);
+  background-color: transparent;
   transition: opacity 200ms ease-out;
 }
 
@@ -277,7 +272,7 @@
 
 .swatch-strip-empty-text {
   padding: 0 12px;
-  color: #a1a1a1;
+  color: var(--color-mute);
   font-size: 12px;
   line-height: 1.4;
   text-align: center;

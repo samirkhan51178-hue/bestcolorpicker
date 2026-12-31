@@ -117,7 +117,7 @@ const webAppSchema = {
     <ColorVariations />
 
     <section class="mx-auto max-w-[1200px] px-4 pb-12 sm:px-6">
-      <div class="flex flex-col justify-between gap-4 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 sm:flex-row sm:items-center">
+      <div class="flex flex-col justify-between gap-4 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:flex-row sm:items-center sm:p-6">
         <div>
           <h2 class="text-base font-semibold text-ink">{content.imageCta.heading}</h2>
           <p class="mt-1 text-sm text-body">{content.imageCta.text}</p>
@@ -130,7 +130,7 @@ const webAppSchema = {
         </div>
         <a
           href={localizePath('/image-color-picker', lang)}
-          class="inline-flex w-full shrink-0 items-center justify-center rounded-[100px] bg-primary px-5 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-link sm:w-auto"
+          class="inline-flex h-10 w-full shrink-0 items-center justify-center rounded-[8px] bg-primary px-4 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link sm:w-auto"
         >
           {content.imageCta.button}
         </a>
