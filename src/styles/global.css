@@ -153,7 +153,7 @@
 /* Hub link cards: dim border-only interaction, titles keep ink color */
 .hub-card {
   --hub-card-state-border: rgba(23, 23, 23, 0.2);
-  transition: border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 :root.dark .hub-card {
@@ -162,10 +162,18 @@
 
 .hub-card:hover,
 .hub-card:focus,
-.hub-card:focus-visible,
 .hub-card:active {
   border-color: var(--hub-card-state-border);
+}
+
+.hub-card:focus:not(:focus-visible) {
   outline: none;
+}
+
+.hub-card:focus-visible {
+  border-color: var(--hub-card-state-border);
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
 }
 
 .hub-card .hub-card-title,

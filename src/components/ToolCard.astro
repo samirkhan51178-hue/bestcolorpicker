@@ -1,0 +1,17 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+}
+
+const { href, title, description } = Astro.props;
+---
+
+<a
+  href={href}
+  class="hub-card flex h-full flex-col rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors"
+>
+  <h3 class="hub-card-title text-base font-semibold text-ink">{title}</h3>
+  <p class="mt-2 text-sm leading-6 text-body">{description}</p>
+</a>
