@@ -2,6 +2,7 @@
 import Layout from './Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import ToolCard from '../components/ToolCard.astro';
 import { getRelatedTools, getToolBySlug } from '../data/tools';
 import {
   getHomeHref,
@@ -208,13 +209,11 @@ const faqSchema = faqs.length > 0 ? {
             </h2>
             <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {relatedTools.map((tool) => (
-                <a
+                <ToolCard
                   href={localizePath(tool.href, lang)}
-                  class="group flex h-full flex-col gap-1.5 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink"
-                >
-                  <p class="text-sm font-semibold text-ink group-hover:text-link">{tool.name}</p>
-                  <p class="text-xs leading-5 text-body">{tool.shortDescription}</p>
-                </a>
+                  title={tool.name}
+                  description={tool.shortDescription}
+                />
               ))}
             </div>
           </div>
