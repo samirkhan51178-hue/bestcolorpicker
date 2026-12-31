@@ -3,6 +3,14 @@ import Layout from './Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { getRelatedTools, getToolBySlug } from '../data/tools';
+import {
+  getHomeHref,
+  getLangFromUrl,
+  getPathWithoutLocale,
+  localizePath,
+  ogLocales,
+  useTranslations,
+} from '../i18n/utils';
 
 export interface FAQ {
   question: string;
@@ -30,7 +38,11 @@ const { title, description, h1, faqs, slug, eyebrow, subtitle, badges, centeredH
 const heroBadges = badges ?? ['Free', 'No signup', 'Works in your browser'];
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://thecolorpicker.com';
-const canonicalUrl = `${siteUrl}/${slug}`;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = getPathWithoutLocale(Astro.url);
+const canonicalUrl = `${siteUrl}${localizePath(currentPath, lang)}`;
+const homeHref = getHomeHref(lang);
 const ogImageUrl = `${siteUrl}/og-image.png`;
 const resolvedOgImageAlt = ogImageAlt ?? title;
 const currentTool = getToolBySlug(slug);
@@ -43,8 +55,8 @@ const breadcrumbSchema = {
     {
       '@type': 'ListItem',
       position: 1,
-      name: 'Home',
-      item: siteUrl,
+      name: t('nav.home'),
+      item: `${siteUrl}${homeHref}`,
     },
     {
       '@type': 'ListItem',
@@ -77,7 +89,7 @@ const faqSchema = faqs.length > 0 ? {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Hey Color Picker" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocales[lang]} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -109,7 +121,7 @@ const faqSchema = faqs.length > 0 ? {
                 <Fragment>
                   {index > 0 && <span aria-hidden="true">/</span>}
                   {item.href ? (
-                    <a href={item.href} class="transition-colors hover:text-ink">
+                    <a href={localizePath(item.href, lang)} class="transition-colors hover:text-ink">
                       {item.label}
                     </a>
                   ) : (
@@ -140,7 +152,7 @@ const faqSchema = faqs.length > 0 ? {
       <section class="hero-mesh-gradient border-b border-hairline">
         <div class="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 md:py-16">
           <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 font-mono text-xs text-mute">
-            <a href="/" class="hover:text-ink">Home</a>
+            <a href={homeHref} class="hover:text-ink">{t('nav.home')}</a>
             <span aria-hidden="true">/</span>
             {currentTool && (
               <>
@@ -197,7 +209,7 @@ const faqSchema = faqs.length > 0 ? {
             <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {relatedTools.map((tool) => (
                 <a
-                  href={tool.href}
+                  href={localizePath(tool.href, lang)}
                   class="group flex h-full flex-col gap-1.5 rounded-[12px] border border-hairline bg-canvas-elevated p-4 sm:p-5 transition-colors hover:border-ink"
                 >
                   <p class="text-sm font-semibold text-ink group-hover:text-link">{tool.name}</p>

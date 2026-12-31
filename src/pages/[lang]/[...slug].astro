@@ -1,0 +1,99 @@
+---
+import About from '../about.astro';
+import CmykToHex from '../cmyk-to-hex.astro';
+import CmykToRgb from '../cmyk-to-rgb.astro';
+import ColorConverter from '../color-converter.astro';
+import Contact from '../contact.astro';
+import HexToCmyk from '../hex-to-cmyk.astro';
+import HexToHsl from '../hex-to-hsl.astro';
+import HexToRgb from '../hex-to-rgb.astro';
+import HexToRgba from '../hex-to-rgba.astro';
+import HslToHex from '../hsl-to-hex.astro';
+import HslToRgb from '../hsl-to-rgb.astro';
+import HsvToRgb from '../hsv-to-rgb.astro';
+import ImageColorPicker from '../image-color-picker.astro';
+import Privacy from '../privacy.astro';
+import RgbToCmyk from '../rgb-to-cmyk.astro';
+import RgbToHex from '../rgb-to-hex.astro';
+import RgbToHsl from '../rgb-to-hsl.astro';
+import RgbToHsv from '../rgb-to-hsv.astro';
+import RgbaToHex from '../rgba-to-hex.astro';
+import Terms from '../terms.astro';
+import ColorCodesHub from '../color-codes/index.astro';
+import ColorLibraryHub from '../color-library/index.astro';
+import ColorCodeDetailPage from '../[slug].astro';
+import { COLOR_CODE_PAGES, getColorCodePageHref } from '../../data/colorCodes';
+import { defaultLang, languages, type Lang } from '../../i18n/config';
+
+const staticPages: Record<string, any> = {
+  about: About,
+  'cmyk-to-hex': CmykToHex,
+  'cmyk-to-rgb': CmykToRgb,
+  'color-converter': ColorConverter,
+  'color-codes': ColorCodesHub,
+  'color-library': ColorLibraryHub,
+  contact: Contact,
+  'hex-to-cmyk': HexToCmyk,
+  'hex-to-hsl': HexToHsl,
+  'hex-to-rgb': HexToRgb,
+  'hex-to-rgba': HexToRgba,
+  'hsl-to-hex': HslToHex,
+  'hsl-to-rgb': HslToRgb,
+  'hsv-to-rgb': HsvToRgb,
+  'image-color-picker': ImageColorPicker,
+  privacy: Privacy,
+  'rgb-to-cmyk': RgbToCmyk,
+  'rgb-to-hex': RgbToHex,
+  'rgb-to-hsl': RgbToHsl,
+  'rgb-to-hsv': RgbToHsv,
+  'rgba-to-hex': RgbaToHex,
+  terms: Terms,
+};
+
+const colorPageProps = Object.fromEntries(
+  COLOR_CODE_PAGES.map((page) => [
+    getColorCodePageHref(page.slug).replace(/^\//, ''),
+    { page },
+  ]),
+);
+
+export function getStaticPaths() {
+  const staticSlugs = [
+    'about',
+    'cmyk-to-hex',
+    'cmyk-to-rgb',
+    'color-converter',
+    'color-codes',
+    'color-library',
+    'contact',
+    'hex-to-cmyk',
+    'hex-to-hsl',
+    'hex-to-rgb',
+    'hex-to-rgba',
+    'hsl-to-hex',
+    'hsl-to-rgb',
+    'hsv-to-rgb',
+    'image-color-picker',
+    'privacy',
+    'rgb-to-cmyk',
+    'rgb-to-hex',
+    'rgb-to-hsl',
+    'rgb-to-hsv',
+    'rgba-to-hex',
+    'terms',
+  ];
+  const paths = [
+    ...staticSlugs,
+    ...COLOR_CODE_PAGES.map((page) => getColorCodePageHref(page.slug).replace(/^\//, '')),
+  ];
+  return (Object.keys(languages) as Lang[])
+    .filter((lang) => lang !== defaultLang)
+    .flatMap((lang) => paths.map((slug) => ({ params: { lang, slug } })));
+}
+
+const { slug = '' } = Astro.params;
+const PageComponent = staticPages[slug] ?? ColorCodeDetailPage;
+const componentProps = colorPageProps[slug] ?? {};
+---
+
+<PageComponent {...componentProps} />

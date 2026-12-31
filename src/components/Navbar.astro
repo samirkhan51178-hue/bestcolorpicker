@@ -1,13 +1,28 @@
 ---
 import { MAIN_TOOLS } from '../data/tools';
+import {
+  getHomeHref,
+  getLangFromUrl,
+  getLanguageChoices,
+  getLocalizedHref,
+  getPathWithoutLocale,
+  languages,
+  useTranslations,
+} from '../i18n/utils';
+import type { UIKey } from '../i18n/ui';
 
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = getPathWithoutLocale(Astro.url);
+const homeHref = getHomeHref(lang);
+const languageChoices = getLanguageChoices(lang, currentPath);
+const toolLabel = (slug: string) => t(`tool.${slug || 'home'}` as UIKey);
 ---
 
 <header class="sticky top-0 z-40 border-b border-hairline bg-canvas-elevated shadow-whisper backdrop-blur-md dark:bg-canvas/90 dark:shadow-none">
   <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <!-- Brand -->
-    <a href="/" class="flex shrink-0 items-center gap-2 whitespace-nowrap text-ink no-underline">
+    <a href={homeHref} class="flex shrink-0 items-center gap-2 whitespace-nowrap text-ink no-underline">
       <span
         class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated shadow-whisper"
         aria-hidden="true"
@@ -23,14 +38,14 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </a>
 
     <!-- Desktop 5-Item Single-Line Nav -->
-    <nav class="hidden items-center gap-1 whitespace-nowrap lg:flex" aria-label="Primary">
+    <nav class="hidden items-center gap-1 whitespace-nowrap lg:flex" aria-label={t('nav.primary')}>
       {MAIN_TOOLS.map((tool) => {
         const isActive =
           currentPath === tool.href ||
           (tool.href !== '/' && currentPath.startsWith(`${tool.href}/`));
         return (
           <a
-            href={tool.href}
+            href={getLocalizedHref(tool.href, lang)}
             aria-current={isActive ? 'page' : undefined}
             class={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors ${
               isActive
@@ -38,19 +53,57 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
                 : 'text-body hover:bg-hairline-soft hover:text-ink'
             }`}
           >
-            {tool.name}
+            {toolLabel(tool.slug)}
           </a>
         );
       })}
     </nav>
 
-    <!-- Right: Dark Mode Toggle + Mobile Hamburger -->
+    <!-- Right: Language Picker + Dark Mode Toggle + Mobile Hamburger -->
     <div class="flex shrink-0 items-center gap-2 whitespace-nowrap">
+      <details id="language-menu" class="relative">
+        <summary
+          aria-label={`${t('language.label')}: ${languages[lang]}`}
+          class="inline-flex h-9 cursor-pointer list-none items-center gap-1.5 rounded-full border border-hairline bg-canvas-elevated px-2.5 text-xs font-medium text-ink transition-colors hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-link [&::-webkit-details-marker]:hidden"
+        >
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3" />
+            <path d="M1.8 8H14.2M8 1.8C9.7 3.5 10.6 5.6 10.6 8C10.6 10.4 9.7 12.5 8 14.2C6.3 12.5 5.4 10.4 5.4 8C5.4 5.6 6.3 3.5 8 1.8Z" stroke="currentColor" stroke-width="1.3" />
+          </svg>
+          <span class="font-mono uppercase">{lang}</span>
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <div
+          role="menu"
+          aria-label={t('language.label')}
+          class="absolute right-0 top-full z-50 mt-1.5 w-48 rounded-[10px] border border-hairline bg-canvas-elevated p-1.5 shadow-floating"
+        >
+          {languageChoices.map((choice) => (
+            <a
+              href={choice.href}
+              hreflang={choice.code}
+              lang={choice.code}
+              data-locale-link
+              role="menuitem"
+              aria-current={choice.active ? 'true' : undefined}
+              class={`flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-hairline-soft ${
+                choice.active ? 'bg-hairline-soft font-semibold text-ink' : 'text-body hover:text-ink'
+              }`}
+            >
+              <span>{choice.label}</span>
+              <span class="font-mono text-[10px] uppercase text-mute">{choice.code}</span>
+            </a>
+          ))}
+        </div>
+      </details>
+
       <button
         type="button"
         id="theme-toggle-btn"
-        aria-label="Toggle dark mode"
-        title="Toggle dark mode"
+        aria-label={t('nav.toggleDark')}
+        title={t('nav.toggleDark')}
         class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-hairline bg-canvas-elevated text-ink transition-colors hover:bg-hairline-soft"
       >
         <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -65,7 +118,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       <button
         type="button"
         id="mobile-menu-btn"
-        aria-label="Open navigation menu"
+        aria-label={t('nav.openMenu')}
         aria-expanded="false"
         aria-controls="mobile-menu-panel"
         class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink transition-colors hover:bg-hairline-soft lg:hidden"
@@ -82,13 +135,13 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
   <!-- Mobile Drawer -->
   <div id="mobile-menu-panel" class="hidden border-t border-hairline bg-canvas px-4 py-3 lg:hidden">
-    <nav class="grid grid-cols-2 gap-2" aria-label="Mobile">
+    <nav class="grid grid-cols-2 gap-2" aria-label={t('nav.mobile')}>
       {MAIN_TOOLS.map((tool) => (
         <a
-          href={tool.href}
+          href={getLocalizedHref(tool.href, lang)}
           class="mobile-nav-link inline-flex min-h-11 items-center rounded-[6px] border border-hairline bg-canvas-elevated px-3 py-2.5 text-sm font-medium text-ink"
         >
-          {tool.name}
+          {toolLabel(tool.slug)}
         </a>
       ))}
     </nav>
@@ -128,10 +181,29 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     link.addEventListener('click', () => setMobileOpen(false));
   });
 
+  const languageMenu = document.getElementById('language-menu') as HTMLDetailsElement | null;
+  if (languageMenu) {
+    languageMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        languageMenu.open = false;
+      });
+    });
+    document.addEventListener('click', (event) => {
+      if (languageMenu.open && !languageMenu.contains(event.target as Node)) {
+        languageMenu.open = false;
+      }
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobileBtn?.getAttribute('aria-expanded') === 'true') {
-      setMobileOpen(false);
-      mobileBtn.focus();
+    if (e.key === 'Escape') {
+      if (languageMenu?.open) {
+        languageMenu.open = false;
+      }
+      if (mobileBtn?.getAttribute('aria-expanded') === 'true') {
+        setMobileOpen(false);
+        mobileBtn.focus();
+      }
     }
   });
 

@@ -1,19 +1,26 @@
 ---
 import '../styles/global.css';
+import type { Lang } from '../i18n/config';
+import { getHreflangLinks, getLangFromUrl, getPathWithoutLocale } from '../i18n/utils';
 
 interface Props {
   title?: string;
   description?: string;
+  lang?: Lang;
 }
 
 const {
   title = 'Hey Color Picker — Pick HEX, RGB & HSL Colors from Any Image | thecolorpicker.com',
   description = 'Extract exact HEX, RGB, HSL, and OKLCH color codes from any image via upload, paste, or URL. Build custom palettes, check WCAG contrast, and export to CSS, Tailwind, SVG, or PNG.',
 } = Astro.props;
+
+const resolvedLang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const currentPath = getPathWithoutLocale(Astro.url);
+const hreflangLinks = getHreflangLinks(currentPath);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={resolvedLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,6 +28,9 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {hreflangLinks.map((link) => (
+      <link rel="alternate" hreflang={link.hreflang} href={link.href} />
+    ))}
     <slot name="head" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,5 +52,32 @@ const {
   </head>
   <body class="bg-canvas text-body antialiased selection:bg-link-soft selection:text-ink">
     <slot />
+    <script is:inline>
+      (function () {
+        var match = window.location.pathname.match(/^\/(es|ja|fr|de|pt|ko|it)(\/|$)/);
+        if (!match) return;
+        var prefix = '/' + match[1];
+        var localePattern = /^\/(en|es|ja|fr|de|pt|ko|it)(\/|$)/;
+        function localizeLinks() {
+          var links = document.querySelectorAll('a[href]');
+          for (var i = 0; i < links.length; i++) {
+            var link = links[i];
+            if (link.hasAttribute('data-locale-link')) continue;
+            var href = link.getAttribute('href');
+            if (!href || href.charAt(0) !== '/' || href.charAt(1) === '/') continue;
+            if (localePattern.test(href)) continue;
+            link.setAttribute('href', prefix + (href === '/' ? '/' : href));
+          }
+        }
+        localizeLinks();
+        var observer = new MutationObserver(localizeLinks);
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['href'],
+        });
+      })();
+    </script>
   </body>
 </html>
