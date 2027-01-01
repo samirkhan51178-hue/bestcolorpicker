@@ -2117,5 +2117,9 @@
   "—or click": "—또는 클릭",
   "—prefixed by the section sign (": "—섹션 기호가 앞에 붙습니다(",
   "—to create soft borders, focus rings, or tinted backgrounds. Using a dedicated": "—부드러운 테두리, 초점 링 또는 색조 배경을 만듭니다. 전용기를 사용하여",
-  "→ omitted for a clean 6-digit code. For example,": "→ 깨끗한 6자리 코드를 위해 생략됩니다. 예를 들어,"
+  "→ omitted for a clean 6-digit code. For example,": "→ 깨끗한 6자리 코드를 위해 생략됩니다. 예를 들어,",
+  "Palette": "팔레트",
+  "color": "색상",
+  "colors": "색상",
+  "No colors yet. Use \"Add to palette\".": "아직 색상이 없습니다. \"팔레트에 추가\"를 사용하세요."
 }

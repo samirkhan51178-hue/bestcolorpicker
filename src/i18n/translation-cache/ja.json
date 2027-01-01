@@ -2117,5 +2117,9 @@
   "—or click": "—またはクリック",
   "—prefixed by the section sign (": "—セクション記号 (",
   "—to create soft borders, focus rings, or tinted backgrounds. Using a dedicated": "- 柔らかい境界線、フォーカス リング、または色付きの背景を作成します。専用の",
-  "→ omitted for a clean 6-digit code. For example,": "→ 6 桁のコードをきれいにするために省略されます。たとえば、"
+  "→ omitted for a clean 6-digit code. For example,": "→ 6 桁のコードをきれいにするために省略されます。たとえば、",
+  "Palette": "パレット",
+  "color": "色",
+  "colors": "色",
+  "No colors yet. Use \"Add to palette\".": "まだ色がありません。「パレットに追加」を使用してください。"
 }

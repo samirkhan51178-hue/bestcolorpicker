@@ -141,7 +141,13 @@
     <!-- BELOW BOTH COLUMNS: Palette Section -->
     <div id="palette-section" class="border-t border-hairline p-4 sm:p-6">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="sp-palette-heading" class="text-sm font-semibold text-ink">
+        <h2
+          id="sp-palette-heading"
+          class="text-sm font-semibold text-ink"
+          data-palette-label="Palette"
+          data-color-label="color"
+          data-colors-label="colors"
+        >
           Palette · 0 colors
         </h2>
 
@@ -198,7 +204,7 @@
         </div>
       </div>
 
-      <div id="sp-palette-strip"></div>
+      <div id="sp-palette-strip" data-empty-message='No colors yet. Use "Add to palette".'></div>
       <p class="mt-3 text-xs text-mute">Click a color to copy its code.</p>
     </div>
   </div>
@@ -256,6 +262,10 @@
 
   const paletteHeading = document.getElementById('sp-palette-heading') as HTMLHeadingElement;
   const paletteStripEl = document.getElementById('sp-palette-strip') as HTMLDivElement;
+  const paletteLabel = paletteHeading.dataset.paletteLabel || 'Palette';
+  const colorLabel = paletteHeading.dataset.colorLabel || 'color';
+  const colorsLabel = paletteHeading.dataset.colorsLabel || 'colors';
+  const emptyPaletteMessage = paletteStripEl.dataset.emptyMessage || 'No colors yet. Use "Add to palette".';
   const autoAddToggle = document.getElementById('sp-auto-add-toggle') as HTMLInputElement;
   const clearPaletteBtn = document.getElementById('sp-clear-palette-btn') as HTMLButtonElement;
   const exportDropdown = document.getElementById('sp-export-dropdown') as HTMLDivElement;
@@ -412,7 +422,7 @@
     const visibleColors = getVisiblePalette();
     const limit = getPaletteLimit();
     const isEmpty = visibleColors.length === 0;
-    paletteHeading.textContent = `Palette · ${visibleColors.length}/${limit} ${visibleColors.length === 1 ? 'color' : 'colors'}`;
+    paletteHeading.textContent = `${paletteLabel} · ${visibleColors.length}/${limit} ${visibleColors.length === 1 ? colorLabel : colorsLabel}`;
     clearPaletteBtn.disabled = paletteColors.length === 0;
     exportBtn.disabled = isEmpty;
     if (isEmpty) setExportOpen(false);
@@ -421,6 +431,7 @@
       selectedHex: rgbToHex(currentColor.r, currentColor.g, currentColor.b),
       isPalette: true,
       animateInHex,
+      emptyText: emptyPaletteMessage,
       onRemove: (hex) => {
         paletteColors = paletteColors.filter((c) => c !== hex);
         savePalette();

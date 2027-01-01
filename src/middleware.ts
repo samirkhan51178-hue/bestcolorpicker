@@ -17,7 +17,19 @@ const skipTags = new Set([
   'samp',
   'template',
 ]);
-const attrNames = ['title', 'placeholder', 'aria-label', 'alt', 'data-error-message', 'data-name', 'data-copied-label'];
+const attrNames = [
+  'title',
+  'placeholder',
+  'aria-label',
+  'alt',
+  'data-error-message',
+  'data-name',
+  'data-copied-label',
+  'data-palette-label',
+  'data-color-label',
+  'data-colors-label',
+  'data-empty-message',
+];
 const metaKeys = new Set([
   'description',
   'og:title',

@@ -7,6 +7,7 @@ export interface SwatchStripOptions {
   animateInHex?: string;
   dotColor?: string;
   containerClass?: string;
+  emptyText?: string;
   onSelect?: (hex: string) => void;
   onRemove?: (hex: string) => void;
 }
@@ -18,7 +19,7 @@ export function getContrastTextColor(rgb: RGB): '#000000' | '#FFFFFF' {
 }
 
 export function renderSwatchStrip(container: HTMLElement, options: SwatchStripOptions): void {
-  const { colors, selectedHex, isPalette = false, animateInHex, dotColor, containerClass, onSelect, onRemove } = options;
+  const { colors, selectedHex, isPalette = false, animateInHex, dotColor, containerClass, emptyText = 'No colors yet. Use "Add to palette".', onSelect, onRemove } = options;
   const wasEmpty = container.classList.contains('swatch-strip-empty');
   container.innerHTML = '';
   container.className = isPalette ? 'swatch-strip swatch-strip-palette' : 'swatch-strip';
@@ -32,7 +33,7 @@ export function renderSwatchStrip(container: HTMLElement, options: SwatchStripOp
     container.style.opacity = '0';
     const empty = document.createElement('p');
     empty.className = 'swatch-strip-empty-text';
-    empty.textContent = 'No colors yet. Use "Add to palette".';
+    empty.textContent = emptyText;
     container.appendChild(empty);
     void container.offsetWidth;
     requestAnimationFrame(() => {
@@ -126,7 +127,7 @@ export function renderSwatchStrip(container: HTMLElement, options: SwatchStripOp
     overlay.className = 'swatch-strip-empty swatch-strip-empty-overlay';
     const overlayText = document.createElement('p');
     overlayText.className = 'swatch-strip-empty-text';
-    overlayText.textContent = 'No colors yet. Use "Add to palette".';
+    overlayText.textContent = emptyText;
     overlay.appendChild(overlayText);
     container.appendChild(overlay);
     void overlay.offsetWidth;

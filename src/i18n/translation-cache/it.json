@@ -2118,5 +2118,9 @@
   "—prefixed by the section sign (": "—preceduto dal segno di sezione (",
   "—to create soft borders, focus rings, or tinted backgrounds. Using a dedicated": "—per creare bordi sfumati, anelli di messa a fuoco o sfondi colorati. Utilizzando un apposito",
   "→ omitted for a clean 6-digit code. For example,": "→ omesso per un codice pulito a 6 cifre. Ad esempio,",
-  "HEX": "HEX"
+  "HEX": "HEX",
+  "Palette": "Tavolozza",
+  "color": "colore",
+  "colors": "colori",
+  "No colors yet. Use \"Add to palette\".": "Ancora nessun colore. Usa «Aggiungi alla tavolozza»."
 }

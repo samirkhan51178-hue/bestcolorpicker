@@ -2117,5 +2117,9 @@
   "—or click": "-ou cliquez sur",
   "—prefixed by the section sign (": "—préfixé par le signe de section (",
   "—to create soft borders, focus rings, or tinted backgrounds. Using a dedicated": "—pour créer des bordures douces, des bagues de mise au point ou des arrière-plans teintés. En utilisant un dédié",
-  "→ omitted for a clean 6-digit code. For example,": "→ omis pour un code propre à 6 chiffres. Par exemple,"
+  "→ omitted for a clean 6-digit code. For example,": "→ omis pour un code propre à 6 chiffres. Par exemple,",
+  "Palette": "Palette",
+  "color": "couleur",
+  "colors": "couleurs",
+  "No colors yet. Use \"Add to palette\".": "Aucune couleur pour l'instant. Utilisez « Ajouter à la palette »."
 }

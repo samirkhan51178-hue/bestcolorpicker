@@ -201,7 +201,15 @@ const t = useTranslations(lang);
     <!-- 3. Full-Width Palette Section -->
     <div id="palette-section" class="border-t border-hairline p-4 sm:p-6">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="palette-heading" class="text-sm font-semibold text-ink">Palette · 0 colors</h2>
+        <h2
+          id="palette-heading"
+          class="text-sm font-semibold text-ink"
+          data-palette-label="Palette"
+          data-color-label="color"
+          data-colors-label="colors"
+        >
+          Palette · 0 colors
+        </h2>
 
         <div class="flex flex-wrap items-center gap-2">
           <label class="inline-flex h-8 cursor-pointer items-center gap-2 rounded-[8px] border border-hairline bg-canvas px-3 text-xs font-medium text-ink transition-colors select-none hover:bg-hairline-soft focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-link">
@@ -266,7 +274,7 @@ const t = useTranslations(lang);
       </div>
 
       <!-- Swatch Strip -->
-      <div id="palette-strip"></div>
+      <div id="palette-strip" data-empty-message='No colors yet. Use "Add to palette".'></div>
 
       <p class="mt-3 text-xs text-mute">Click a color to copy its code.</p>
     </div>
@@ -329,6 +337,10 @@ const t = useTranslations(lang);
 
   const paletteStrip = document.getElementById('palette-strip') as HTMLDivElement;
   const paletteHeading = document.getElementById('palette-heading') as HTMLHeadingElement;
+  const paletteLabel = paletteHeading.dataset.paletteLabel || 'Palette';
+  const colorLabel = paletteHeading.dataset.colorLabel || 'color';
+  const colorsLabel = paletteHeading.dataset.colorsLabel || 'colors';
+  const emptyPaletteMessage = paletteStrip.dataset.emptyMessage || 'No colors yet. Use "Add to palette".';
   const extractBtn = document.getElementById('extract-btn') as HTMLButtonElement;
   const exportDropdown = document.getElementById('export-dropdown') as HTMLDivElement;
   const exportMenuBtn = document.getElementById('export-menu-btn') as HTMLButtonElement;
@@ -431,7 +443,7 @@ const t = useTranslations(lang);
     const visibleColors = getVisiblePalette();
     const limit = getPaletteLimit();
     const isEmpty = visibleColors.length === 0;
-    paletteHeading.textContent = `Palette · ${visibleColors.length}/${limit} ${visibleColors.length === 1 ? 'color' : 'colors'}`;
+    paletteHeading.textContent = `${paletteLabel} · ${visibleColors.length}/${limit} ${visibleColors.length === 1 ? colorLabel : colorsLabel}`;
     exportMenuBtn.disabled = isEmpty;
     clearPaletteBtn.disabled = paletteColors.length === 0;
     if (isEmpty) setExportOpen(false);
@@ -440,6 +452,7 @@ const t = useTranslations(lang);
       selectedHex: rgbToHex(currentColor.r, currentColor.g, currentColor.b),
       isPalette: true,
       animateInHex,
+      emptyText: emptyPaletteMessage,
       onRemove: (hex) => removeColorFromPalette(hex),
     });
   }
