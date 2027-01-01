@@ -14,7 +14,7 @@ export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'en';
 export const showDefaultLang = false;
 
-export const siteUrl = 'https://thecolorpicker.com';
+export const siteUrl = 'https://heycolorpicker.com';
 
 export const localeCodes: Lang[] = Object.keys(languages) as Lang[];
 

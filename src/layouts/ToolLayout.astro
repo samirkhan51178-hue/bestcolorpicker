@@ -38,7 +38,7 @@ interface Props {
 const { title, description, h1, faqs, slug, eyebrow, subtitle, badges, centeredHero, disclaimer, breadcrumb, ogImageAlt, showRelatedTools = true } = Astro.props;
 const heroBadges = badges ?? ['Free', 'No signup', 'Works in your browser'];
 
-const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://thecolorpicker.com';
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://heycolorpicker.com';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const currentPath = getPathWithoutLocale(Astro.url);
