@@ -39,21 +39,6 @@ const metaKeys = new Set([
   'twitter:description',
   'twitter:image:alt',
 ]);
-const schemaSkipKeys = new Set([
-  '@context',
-  '@type',
-  '@id',
-  'url',
-  'item',
-  'image',
-  'logo',
-  'priceCurrency',
-  'operatingSystem',
-  'applicationCategory',
-  'inLanguage',
-  'sameAs',
-  'mainEntityOfPage',
-]);
 
 const caches: Record<string, Record<string, string>> = {};
 for (const locale of locales) {
@@ -84,6 +69,7 @@ function isTranslatable(value: string) {
   if (/^(https?:|mailto:|#|\/)/.test(value)) return false;
   if (/^[#0-9a-fA-F\s(),.%+/-]+$/.test(value)) return false;
   if (/^[A-Z0-9]{2,6}$/.test(value)) return false;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return false;
   return true;
 }
 
@@ -105,23 +91,6 @@ function translateAttrValue(value: string, cache: Record<string, string>) {
   const translated = translateCore(value, cache);
   if (!translated) return value;
   return escapeAttr(translated);
-}
-
-function translateSchemaStrings(value: unknown, cache: Record<string, string>): unknown {
-  if (typeof value === 'string') {
-    return translateCore(value, cache) ?? value;
-  }
-  if (Array.isArray(value)) {
-    return value.map((item) => translateSchemaStrings(item, cache));
-  }
-  if (value && typeof value === 'object') {
-    const result: Record<string, unknown> = {};
-    for (const [key, item] of Object.entries(value)) {
-      result[key] = schemaSkipKeys.has(key) ? item : translateSchemaStrings(item, cache);
-    }
-    return result;
-  }
-  return value;
 }
 
 function localizeHref(href: string, locale: string) {
@@ -185,15 +154,6 @@ function translateHtml(html: string, locale: string) {
     for (const child of node.childNodes) walk(child, skip);
   };
   walk(dom, false);
-
-  for (const script of dom.querySelectorAll('script[type="application/ld+json"]')) {
-    try {
-      const original = script.rawText;
-      const data = JSON.parse(original);
-      const translated = translateSchemaStrings(data, cache);
-      script.rawText = JSON.stringify(translated);
-    } catch {}
-  }
 
   return dom.toString();
 }

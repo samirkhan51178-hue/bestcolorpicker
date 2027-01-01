@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import type { Lang } from '../i18n/config';
 import { getHreflangLinks, getLangFromUrl, getPathWithoutLocale } from '../i18n/utils';
+import { CONTACT_EMAIL } from '../constants';
 
 interface Props {
   title?: string;
@@ -19,6 +20,18 @@ const {
 const resolvedLang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const currentPath = getPathWithoutLocale(Astro.url);
 const hreflangLinks = noindex ? [] : getHreflangLinks(currentPath);
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Hey Color Picker',
+  url: 'https://heycolorpicker.com',
+  email: CONTACT_EMAIL,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    email: CONTACT_EMAIL,
+    contactType: 'customer support',
+  },
+};
 ---
 
 <!doctype html>
@@ -38,6 +51,7 @@ const hreflangLinks = noindex ? [] : getHreflangLinks(currentPath);
       ))
     )}
     <slot name="head" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
