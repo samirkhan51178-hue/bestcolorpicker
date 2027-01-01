@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getHomeHref, getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+import type { UIKey } from '../i18n/ui';
+
+interface Props {
+  status: 404 | 500;
+}
+
+const { status } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const prefix = status === 404 ? 'error.404' : 'error.500';
+const titleKey = `${prefix}.title` as UIKey;
+const descriptionKey = `${prefix}.description` as UIKey;
+const headingKey = `${prefix}.heading` as UIKey;
+const messageKey = `${prefix}.message` as UIKey;
+const homeHref = getHomeHref(lang);
+const imagePickerHref = localizePath('/image-color-picker', lang);
+const year = new Date().getFullYear();
+---
+
+<Layout title={t(titleKey)} description={t(descriptionKey)} lang={lang} noindex>
+  <div class="flex min-h-screen flex-col" data-error-status={status}>
+    <header class="border-b border-hairline bg-canvas-elevated dark:bg-canvas/90">
+      <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <a href={homeHref} class="flex shrink-0 items-center gap-2 whitespace-nowrap text-ink no-underline">
+          <span
+            class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] border border-hairline bg-canvas-elevated shadow-whisper"
+            aria-hidden="true"
+          >
+            <svg width="14" height="14" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="8" y="8" width="14" height="48" rx="7" fill="#93C5FD" />
+              <rect x="25" y="8" width="14" height="48" rx="7" fill="#3B82F6" />
+              <rect x="42" y="8" width="14" height="48" rx="7" fill="#1D4ED8" />
+            </svg>
+          </span>
+          <span class="text-sm font-semibold tracking-tight text-ink">Hey Color Picker</span>
+        </a>
+        <a
+          href={homeHref}
+          data-i18n="nav.home"
+          class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink"
+        >
+          {t('nav.home')}
+        </a>
+      </div>
+    </header>
+
+    <main class="flex flex-1 items-center">
+      <section class="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="font-mono text-7xl font-medium leading-none tracking-[-0.06em] text-ink sm:text-9xl">
+            {status}
+          </p>
+          <h1
+            data-i18n={headingKey}
+            class="mt-8 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl"
+          >
+            {t(headingKey)}
+          </h1>
+          <p class="mx-auto mt-4 max-w-lg text-base leading-7 text-body" data-i18n={messageKey}>
+            {t(messageKey)}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            {status === 404 ? (
+              <>
+                <a
+                  href={homeHref}
+                  data-i18n="error.backHome"
+                  class="inline-flex items-center justify-center rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-on-primary no-underline transition-opacity hover:opacity-90"
+                >
+                  {t('error.backHome')}
+                </a>
+                <a
+                  href={imagePickerHref}
+                  data-i18n="tool.image-color-picker"
+                  class="inline-flex items-center justify-center rounded-full border border-hairline bg-canvas-elevated px-4 py-2.5 text-sm font-medium text-ink no-underline shadow-whisper transition-colors hover:bg-hairline-soft"
+                >
+                  {t('tool.image-color-picker')}
+                </a>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  id="error-retry-btn"
+                  data-i18n="error.retry"
+                  class="inline-flex cursor-pointer items-center justify-center rounded-full border-0 bg-primary px-4 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-90"
+                >
+                  {t('error.retry')}
+                </button>
+                <a
+                  href={homeHref}
+                  data-i18n="error.backHome"
+                  class="inline-flex items-center justify-center rounded-full border border-hairline bg-canvas-elevated px-4 py-2.5 text-sm font-medium text-ink no-underline shadow-whisper transition-colors hover:bg-hairline-soft"
+                >
+                  {t('error.backHome')}
+                </a>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-hairline bg-canvas">
+      <div class="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-mute sm:flex-row sm:px-6">
+        <p>© {year} Hey Color Picker</p>
+        <p data-i18n="footer.rights">{t('footer.rights')}</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    import { ui } from '../i18n/ui';
+
+    const status = document.querySelector<HTMLElement>('[data-error-status]')?.dataset.errorStatus;
+    const match = window.location.pathname.match(/^\/(es|ja|fr|de|pt|ko|it)(\/|$)/);
+    const lang = match ? match[1] : 'en';
+
+    if (status && lang !== 'en') {
+      const dict = ui[lang as keyof typeof ui] as Record<string, string>;
+      document.documentElement.lang = lang;
+
+      const prefix = status === '404' ? 'error.404' : 'error.500';
+      const title = dict[`${prefix}.title`];
+      const description = dict[`${prefix}.description`];
+
+      if (title) document.title = title;
+      const metaDescription = document.querySelector('meta[name="description"]');
+      if (description && metaDescription) metaDescription.setAttribute('content', description);
+
+      document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (key && dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    document.getElementById('error-retry-btn')?.addEventListener('click', () => {
+      window.location.reload();
+    });
+  </script>
+</Layout>

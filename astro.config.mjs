@@ -19,6 +19,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (page) => !/\/(404|500)\/?$/.test(page),
       i18n: {
         defaultLocale: 'en',
         locales: {

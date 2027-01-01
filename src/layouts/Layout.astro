@@ -7,16 +7,18 @@ interface Props {
   title?: string;
   description?: string;
   lang?: Lang;
+  noindex?: boolean;
 }
 
 const {
   title = 'Hey Color Picker — Pick HEX, RGB & HSL Colors from Any Image | thecolorpicker.com',
   description = 'Extract exact HEX, RGB, HSL, and OKLCH color codes from any image via upload, paste, or URL. Build custom palettes, check WCAG contrast, and export to CSS, Tailwind, SVG, or PNG.',
+  noindex = false,
 } = Astro.props;
 
 const resolvedLang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const currentPath = getPathWithoutLocale(Astro.url);
-const hreflangLinks = getHreflangLinks(currentPath);
+const hreflangLinks = noindex ? [] : getHreflangLinks(currentPath);
 ---
 
 <!doctype html>
@@ -28,9 +30,13 @@ const hreflangLinks = getHreflangLinks(currentPath);
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {hreflangLinks.map((link) => (
-      <link rel="alternate" hreflang={link.hreflang} href={link.href} />
-    ))}
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      hreflangLinks.map((link) => (
+        <link rel="alternate" hreflang={link.hreflang} href={link.href} />
+      ))
+    )}
     <slot name="head" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
