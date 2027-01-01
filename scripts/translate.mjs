@@ -7,7 +7,7 @@ const distDir = path.join(root, 'dist');
 const cacheDir = path.join(root, 'src/i18n/translation-cache');
 const locales = ['es', 'ja', 'fr', 'de', 'pt', 'ko', 'it'];
 const skipTags = new Set(['script', 'style', 'noscript', 'svg', 'code', 'pre', 'kbd', 'samp', 'template']);
-const attrNames = ['title', 'placeholder', 'aria-label', 'alt', 'data-error-message'];
+const attrNames = ['title', 'placeholder', 'aria-label', 'alt', 'data-error-message', 'data-name', 'data-copied-label'];
 const metaKeys = new Set([
   'description',
   'og:title',

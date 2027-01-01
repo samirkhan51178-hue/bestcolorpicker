@@ -140,7 +140,7 @@ const webAppSchema =
         </div>
       </section>
 
-      <aside class="order-1 h-fit min-w-0 scroll-mt-20 lg:sticky lg:top-20 lg:order-2" aria-label="Selected color">
+      <aside class="order-1 h-fit min-w-0 scroll-mt-20 lg:sticky lg:top-20 lg:order-2" aria-label="Selected color" data-copied-label="Copied">
         <p class="block text-sm font-semibold text-ink/90">Selected color</p>
         <div
           id="selected-preview"
@@ -419,6 +419,7 @@ import { hexToRgb, rgbToHsl } from '../lib/color';
   const hslEl = document.getElementById('selected-hsl');
   const codeEl = document.getElementById('selected-code');
   const pickerLink = document.getElementById('open-picker-link') as HTMLAnchorElement | null;
+  const copiedLabel = document.querySelector<HTMLElement>('[data-copied-label]')?.dataset.copiedLabel || 'Copied';
 
   if (tiles.length > 0 && preview && nameEl && hexEl && rgbEl && hslEl) {
     const selectTile = (tile: HTMLButtonElement) => {
@@ -467,7 +468,7 @@ import { hexToRgb, rgbToHsl } from '../lib/color';
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
-        button.textContent = 'Copied';
+        button.textContent = copiedLabel;
         if (timeout !== undefined) window.clearTimeout(timeout);
         timeout = window.setTimeout(() => {
           button.innerHTML = originalHtml;
