@@ -1016,7 +1016,6 @@
   "Khaki": "Khaki",
   "Language": "Sprache",
   "Language: English": "Sprache: Englisch",
-  "Last updated: December 26, 2026": "Letzte Aktualisierung: 26. Dezember 2026",
   "Lavender": "Lavendel",
   "Lavender Blush": "Lavendel Rouge",
   "Lavender is #E6E6FA, which converts to rgb(230, 230, 250). Related purple pastels on this page include Lilac (#D8C8F0), Mauve (#E3C9E3), and Light Pastel (#F3E8FF).": "Lavendel ist #E6E6FA, das in rgb(230, 230, 250) konvertiert wird. Zu den verwandten violetten Pastelltönen auf dieser Seite gehören Flieder (#D8C8F0), Mauve (#E3C9E3) und Hellpastell (#F3E8FF).",
@@ -1452,7 +1451,6 @@
   "This hub has 3 collections: Minecraft, Roblox, and pastel color codes. For hue-based palettes such as pink, red, yellow, blue, green, purple, and orange, visit the Color Library.": "Dieser Hub verfügt über drei Sammlungen: Minecraft, Roblox und Pastellfarbcodes. Für farbtonbasierte Paletten wie Rosa, Rot, Gelb, Blau, Grün, Lila und Orange besuchen Sie die Farbbibliothek.",
   "This page collects 31 soft pastel color codes with HEX, RGB, and HSL values, including Mint (#A8E6CF), Soft Pink (#FFD1DC), Baby Blue (#AEE1F9), and Lavender (#E6E6FA). Click any swatch above to preview a shade and copy its pastel color code.": "Auf dieser Seite werden 31 sanfte Pastellfarbcodes mit HEX-, RGB- und HSL-Werten gesammelt, darunter Mint (#A8E6CF), Soft Pink (#FFD1DC), Baby Blue (#AEE1F9) und Lavender (#E6E6FA). Klicken Sie oben auf ein beliebiges Farbfeld, um eine Vorschau eines Farbtons anzuzeigen und seinen Pastellfarbcode zu kopieren.",
   "This page only converts HEX to RGB; it does not convert RGB back to HEX. Use our separate RGB to HEX converter for that direction.": "Diese Seite konvertiert nur HEX in RGB; RGB wird nicht zurück in HEX konvertiert. Verwenden Sie für diese Richtung unseren separaten RGB-zu-HEX-Konverter.",
-  "This site does not set cookies and does not currently include analytics or advertising scripts.": "Diese Website setzt keine Cookies und enthält derzeit keine Analyse- oder Werbeskripte.",
   "Thistle": "Distel",
   "Tints": "Farbtöne",
   "Tints color variations": "Tönt Farbvariationen",
@@ -2120,5 +2118,10 @@
   "Palette": "Palette",
   "color": "Farbe",
   "colors": "Farben",
-  "No colors yet. Use \"Add to palette\".": "Noch keine Farben. Verwenden Sie „Zur Palette hinzufügen“."
+  "No colors yet. Use \"Add to palette\".": "Noch keine Farben. Verwenden Sie „Zur Palette hinzufügen“.",
+  "Last updated: January 2, 2027": "Zuletzt aktualisiert: 2. Januar 2027",
+  "With your consent, this site uses Google Analytics 4 (Measurement ID G-CNKXX4LQH6) to understand how visitors use the site. Google Analytics sets cookies such as _ga and _ga_CNKXX4LQ6 and sends usage data to Google. We do not use advertising scripts.": "Mit Ihrer Einwilligung verwendet diese Website Google Analytics 4 (Mess-ID G-CNKXX4LQH6), um zu verstehen, wie Besucher die Website nutzen. Google Analytics setzt Cookies wie _ga und _ga_CNKXX4LQ6 und sendet Nutzungsdaten an Google. Wir verwenden keine Werbeskripte.",
+  "The Google Analytics script loads only after you click Accept in the cookie banner. If you click Reject, analytics stays disabled and any _ga cookies set by this site are deleted. You can change your choice at any time using the Cookie settings link in the footer.": "Das Google-Analytics-Skript wird erst geladen, nachdem Sie im Cookie-Banner auf Akzeptieren geklickt haben. Wenn Sie auf Ablehnen klicken, bleibt Analytics deaktiviert und alle von dieser Website gesetzten _ga-Cookies werden gelöscht. Sie können Ihre Auswahl jederzeit über den Link Cookie-Einstellungen im Footer ändern.",
+  "— your cookie consent choice.": "— Ihre Cookie-Einwilligungsauswahl.",
+  "heycolorpicker_cookie_consent": "heycolorpicker_cookie_consent"
 }

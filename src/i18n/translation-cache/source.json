@@ -1016,7 +1016,7 @@
   "Khaki",
   "Language",
   "Language: English",
-  "Last updated: December 26, 2026",
+  "Last updated: January 2, 2027",
   "Lavender",
   "Lavender Blush",
   "Lavender is #E6E6FA, which converts to rgb(230, 230, 250). Related purple pastels on this page include Lilac (#D8C8F0), Mauve (#E3C9E3), and Light Pastel (#F3E8FF).",
@@ -1452,7 +1452,6 @@
   "This hub has 3 collections: Minecraft, Roblox, and pastel color codes. For hue-based palettes such as pink, red, yellow, blue, green, purple, and orange, visit the Color Library.",
   "This page collects 31 soft pastel color codes with HEX, RGB, and HSL values, including Mint (#A8E6CF), Soft Pink (#FFD1DC), Baby Blue (#AEE1F9), and Lavender (#E6E6FA). Click any swatch above to preview a shade and copy its pastel color code.",
   "This page only converts HEX to RGB; it does not convert RGB back to HEX. Use our separate RGB to HEX converter for that direction.",
-  "This site does not set cookies and does not currently include analytics or advertising scripts.",
   "Thistle",
   "Tints",
   "Tints color variations",
@@ -2120,5 +2119,9 @@
   "Palette",
   "color",
   "colors",
-  "No colors yet. Use \"Add to palette\"."
+  "No colors yet. Use \"Add to palette\".",
+  "With your consent, this site uses Google Analytics 4 (Measurement ID G-CNKXX4LQH6) to understand how visitors use the site. Google Analytics sets cookies such as _ga and _ga_CNKXX4LQ6 and sends usage data to Google. We do not use advertising scripts.",
+  "The Google Analytics script loads only after you click Accept in the cookie banner. If you click Reject, analytics stays disabled and any _ga cookies set by this site are deleted. You can change your choice at any time using the Cookie settings link in the footer.",
+  "— your cookie consent choice.",
+  "heycolorpicker_cookie_consent"
 ]

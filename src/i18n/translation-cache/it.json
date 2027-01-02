@@ -1016,7 +1016,6 @@
   "Khaki": "Cachi",
   "Language": "Lingua",
   "Language: English": "Lingua: inglese",
-  "Last updated: December 26, 2026": "Ultimo aggiornamento: 26 dicembre 2026",
   "Lavender": "Lavanda",
   "Lavender Blush": "Blush alla lavanda",
   "Lavender is #E6E6FA, which converts to rgb(230, 230, 250). Related purple pastels on this page include Lilac (#D8C8F0), Mauve (#E3C9E3), and Light Pastel (#F3E8FF).": "La lavanda è #E6E6FA, che converte in rgb(230, 230, 250). I pastelli viola correlati in questa pagina includono lilla (#D8C8F0), malva (#E3C9E3) e pastello chiaro (#F3E8FF).",
@@ -1452,7 +1451,6 @@
   "This hub has 3 collections: Minecraft, Roblox, and pastel color codes. For hue-based palettes such as pink, red, yellow, blue, green, purple, and orange, visit the Color Library.": "Questo hub ha 3 raccolte: Minecraft, Roblox e codici colore pastello. Per tavolozze basate su tonalità come rosa, rosso, giallo, blu, verde, viola e arancione, visita la Libreria colori.",
   "This page collects 31 soft pastel color codes with HEX, RGB, and HSL values, including Mint (#A8E6CF), Soft Pink (#FFD1DC), Baby Blue (#AEE1F9), and Lavender (#E6E6FA). Click any swatch above to preview a shade and copy its pastel color code.": "Questa pagina raccoglie 31 codici colore pastello tenui con valori HEX, RGB e HSL, tra cui menta (#A8E6CF), rosa tenue (#FFD1DC), celeste (#AEE1F9) e lavanda (#E6E6FA). Fai clic su qualsiasi campione qui sopra per visualizzare l'anteprima di una tonalità e copiare il relativo codice colore pastello.",
   "This page only converts HEX to RGB; it does not convert RGB back to HEX. Use our separate RGB to HEX converter for that direction.": "Questa pagina converte solo HEX in RGB; non converte nuovamente RGB in HEX. Utilizza il nostro convertitore separato da RGB a HEX per quella direzione.",
-  "This site does not set cookies and does not currently include analytics or advertising scripts.": "Questo sito non imposta cookie e attualmente non include analisi o script pubblicitari.",
   "Thistle": "Cardo",
   "Tints": "Tinte",
   "Tints color variations": "Tinte variazioni di colore",
@@ -2121,5 +2119,10 @@
   "Palette": "Tavolozza",
   "color": "colore",
   "colors": "colori",
-  "No colors yet. Use \"Add to palette\".": "Ancora nessun colore. Usa «Aggiungi alla tavolozza»."
+  "No colors yet. Use \"Add to palette\".": "Ancora nessun colore. Usa «Aggiungi alla tavolozza».",
+  "Last updated: January 2, 2027": "Ultimo aggiornamento: 2 gennaio 2027",
+  "With your consent, this site uses Google Analytics 4 (Measurement ID G-CNKXX4LQH6) to understand how visitors use the site. Google Analytics sets cookies such as _ga and _ga_CNKXX4LQ6 and sends usage data to Google. We do not use advertising scripts.": "Con il tuo consenso, questo sito utilizza Google Analytics 4 (ID di misurazione G-CNKXX4LQH6) per capire come i visitatori utilizzano il sito. Google Analytics imposta cookie come _ga e _ga_CNKXX4LQ6 e invia dati di utilizzo a Google. Non utilizziamo script pubblicitari.",
+  "The Google Analytics script loads only after you click Accept in the cookie banner. If you click Reject, analytics stays disabled and any _ga cookies set by this site are deleted. You can change your choice at any time using the Cookie settings link in the footer.": "Lo script di Google Analytics viene caricato solo dopo aver fatto clic su Accetta nel banner dei cookie. Se fai clic su Rifiuta, l'analisi rimane disattivata e i cookie _ga impostati da questo sito vengono eliminati. Puoi modificare la tua scelta in qualsiasi momento tramite il link Impostazioni cookie nel piè di pagina.",
+  "— your cookie consent choice.": "— la tua scelta di consenso ai cookie.",
+  "heycolorpicker_cookie_consent": "heycolorpicker_cookie_consent"
 }

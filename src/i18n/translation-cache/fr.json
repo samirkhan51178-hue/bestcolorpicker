@@ -1016,7 +1016,6 @@
   "Khaki": "Kaki",
   "Language": "Langue",
   "Language: English": "Langue : Anglais",
-  "Last updated: December 26, 2026": "Dernière mise à jour : 26 décembre 2026",
   "Lavender": "Lavande",
   "Lavender Blush": "Fard à joues lavande",
   "Lavender is #E6E6FA, which converts to rgb(230, 230, 250). Related purple pastels on this page include Lilac (#D8C8F0), Mauve (#E3C9E3), and Light Pastel (#F3E8FF).": "La lavande est #E6E6FA, qui se convertit en rgb(230, 230, 250). Les pastels violets associés sur cette page incluent le lilas (#D8C8F0), le mauve (#E3C9E3) et le pastel clair (#F3E8FF).",
@@ -1452,7 +1451,6 @@
   "This hub has 3 collections: Minecraft, Roblox, and pastel color codes. For hue-based palettes such as pink, red, yellow, blue, green, purple, and orange, visit the Color Library.": "Ce hub propose 3 collections : Minecraft, Roblox et les codes de couleurs pastel. Pour les palettes basées sur des teintes telles que le rose, le rouge, le jaune, le bleu, le vert, le violet et l'orange, visitez la bibliothèque de couleurs.",
   "This page collects 31 soft pastel color codes with HEX, RGB, and HSL values, including Mint (#A8E6CF), Soft Pink (#FFD1DC), Baby Blue (#AEE1F9), and Lavender (#E6E6FA). Click any swatch above to preview a shade and copy its pastel color code.": "Cette page rassemble 31 codes de couleurs pastel doux avec des valeurs HEX, RVB et HSL, notamment Menthe (#A8E6CF), Rose tendre (#FFD1DC), Bleu bébé (#AEE1F9) et Lavande (#E6E6FA). Cliquez sur n’importe quel échantillon ci-dessus pour prévisualiser une nuance et copier son code de couleur pastel.",
   "This page only converts HEX to RGB; it does not convert RGB back to HEX. Use our separate RGB to HEX converter for that direction.": "Cette page convertit uniquement HEX en RVB ; il ne reconvertit pas le RVB en HEX. Utilisez notre convertisseur RVB vers HEX séparé pour cette direction.",
-  "This site does not set cookies and does not currently include analytics or advertising scripts.": "Ce site ne définit pas de cookies et n'inclut actuellement pas de scripts d'analyse ou de publicité.",
   "Thistle": "Chardon",
   "Tints": "Teintes",
   "Tints color variations": "Teintes variations de couleurs",
@@ -2120,5 +2118,10 @@
   "Palette": "Palette",
   "color": "couleur",
   "colors": "couleurs",
-  "No colors yet. Use \"Add to palette\".": "Aucune couleur pour l'instant. Utilisez « Ajouter à la palette »."
+  "No colors yet. Use \"Add to palette\".": "Aucune couleur pour l'instant. Utilisez « Ajouter à la palette ».",
+  "Last updated: January 2, 2027": "Dernière mise à jour : 2 janvier 2027",
+  "With your consent, this site uses Google Analytics 4 (Measurement ID G-CNKXX4LQH6) to understand how visitors use the site. Google Analytics sets cookies such as _ga and _ga_CNKXX4LQ6 and sends usage data to Google. We do not use advertising scripts.": "Avec votre consentement, ce site utilise Google Analytics 4 (ID de mesure G-CNKXX4LQH6) pour comprendre comment les visiteurs utilisent le site. Google Analytics dépose des cookies tels que _ga et _ga_CNKXX4LQ6 et envoie des données d'utilisation à Google. Nous n'utilisons pas de scripts publicitaires.",
+  "The Google Analytics script loads only after you click Accept in the cookie banner. If you click Reject, analytics stays disabled and any _ga cookies set by this site are deleted. You can change your choice at any time using the Cookie settings link in the footer.": "Le script Google Analytics n'est chargé qu'après avoir cliqué sur Accepter dans la bannière de cookies. Si vous cliquez sur Refuser, les analyses restent désactivées et les cookies _ga définis par ce site sont supprimés. Vous pouvez modifier votre choix à tout moment via le lien Paramètres des cookies dans le pied de page.",
+  "— your cookie consent choice.": "— votre choix de consentement aux cookies.",
+  "heycolorpicker_cookie_consent": "heycolorpicker_cookie_consent"
 }

@@ -1016,7 +1016,6 @@
   "Khaki": "カーキ",
   "Language": "言語",
   "Language: English": "言語: 英語",
-  "Last updated: December 26, 2026": "最終更新日: 2026 年 12 月 26 日",
   "Lavender": "ラベンダー",
   "Lavender Blush": "ラベンダー ブラッシュ",
   "Lavender is #E6E6FA, which converts to rgb(230, 230, 250). Related purple pastels on this page include Lilac (#D8C8F0), Mauve (#E3C9E3), and Light Pastel (#F3E8FF).": "ラベンダーは #E6E6FA で、rgb(230, 230, 250) に変換されます。このページにある関連するパープル パステルには、ライラック (#D8C8F0)、モーブ (#E3C9E3)、ライト パステル (#F3E8FF) などがあります。",
@@ -1452,7 +1451,6 @@
   "This hub has 3 collections: Minecraft, Roblox, and pastel color codes. For hue-based palettes such as pink, red, yellow, blue, green, purple, and orange, visit the Color Library.": "このハブには、Minecraft、Roblox、パステル カラー コードの 3 つのコレクションがあります。ピンク、赤、黄、青、緑、紫、オレンジなどの色相ベースのパレットについては、カラー ライブラリにアクセスしてください。",
   "This page collects 31 soft pastel color codes with HEX, RGB, and HSL values, including Mint (#A8E6CF), Soft Pink (#FFD1DC), Baby Blue (#AEE1F9), and Lavender (#E6E6FA). Click any swatch above to preview a shade and copy its pastel color code.": "このページには、ミント (#A8E6CF)、ソフト ピンク (#FFD1DC)、ベイビー ブルー (#AEE1F9)、ラベンダー (#E6E6FA) を含む、16 進数、RGB、および HSL 値を持つ 31 のソフト パステル カラー コードが収集されています。上のいずれかの見本をクリックして色合いをプレビューし、そのパステル カラー コードをコピーします。",
   "This page only converts HEX to RGB; it does not convert RGB back to HEX. Use our separate RGB to HEX converter for that direction.": "このページでは HEX を RGB に変換するだけです。 RGB を HEX に変換し直すことはありません。その方向には、別の RGB から HEX へのコンバータを使用してください。",
-  "This site does not set cookies and does not currently include analytics or advertising scripts.": "このサイトには Cookie が設定されておらず、現在分析や広告スクリプトは含まれていません。",
   "Thistle": "アザミ",
   "Tints": "色合い",
   "Tints color variations": "色合いのカラーバリエーション",
@@ -2120,5 +2118,10 @@
   "Palette": "パレット",
   "color": "色",
   "colors": "色",
-  "No colors yet. Use \"Add to palette\".": "まだ色がありません。「パレットに追加」を使用してください。"
+  "No colors yet. Use \"Add to palette\".": "まだ色がありません。「パレットに追加」を使用してください。",
+  "Last updated: January 2, 2027": "最終更新日: 2027年1月2日",
+  "With your consent, this site uses Google Analytics 4 (Measurement ID G-CNKXX4LQH6) to understand how visitors use the site. Google Analytics sets cookies such as _ga and _ga_CNKXX4LQ6 and sends usage data to Google. We do not use advertising scripts.": "同意いただけた場合、本サイトは Google Analytics 4（測定 ID: G-CNKXX4LQH6）を使用して、訪問者がサイトをどのように利用しているかを把握します。Google Analytics は _ga や _ga_CNKXX4LQ6 などの Cookie を設定し、利用データを Google に送信します。広告スクリプトは使用していません。",
+  "The Google Analytics script loads only after you click Accept in the cookie banner. If you click Reject, analytics stays disabled and any _ga cookies set by this site are deleted. You can change your choice at any time using the Cookie settings link in the footer.": "Google Analytics のスクリプトは、Cookie バナーで「同意する」をクリックした後にのみ読み込まれます。「拒否する」をクリックすると、分析は無効のままになり、本サイトが設定した _ga Cookie は削除されます。フッターの「Cookie 設定」リンクからいつでも選択を変更できます。",
+  "— your cookie consent choice.": "— Cookie の同意選択。",
+  "heycolorpicker_cookie_consent": "heycolorpicker_cookie_consent"
 }

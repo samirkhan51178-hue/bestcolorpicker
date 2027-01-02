@@ -1,7 +1,13 @@
 ---
 import '../styles/global.css';
 import type { Lang } from '../i18n/config';
-import { getHreflangLinks, getLangFromUrl, getPathWithoutLocale } from '../i18n/utils';
+import {
+  getHreflangLinks,
+  getLangFromUrl,
+  getPathWithoutLocale,
+  localizePath,
+  useTranslations,
+} from '../i18n/utils';
 import { CONTACT_EMAIL } from '../constants';
 
 interface Props {
@@ -18,6 +24,8 @@ const {
 } = Astro.props;
 
 const resolvedLang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(resolvedLang);
+const privacyHref = localizePath('/privacy', resolvedLang);
 const currentPath = getPathWithoutLocale(Astro.url);
 const hreflangLinks = noindex ? [] : getHreflangLinks(currentPath);
 const organizationSchema = {
@@ -72,6 +80,35 @@ const organizationSchema = {
   </head>
   <body class="bg-canvas text-body antialiased selection:bg-link-soft selection:text-ink">
     <slot />
+    <div
+      data-cookie-banner
+      hidden
+      role="region"
+      aria-label={t('cookie.ariaLabel')}
+      class="fixed inset-x-0 bottom-0 z-50 px-3 pb-3 sm:px-6 sm:pb-6"
+    >
+      <div class="mx-auto flex max-w-[1200px] flex-col gap-3 rounded-[12px] border border-hairline bg-canvas-elevated p-4 shadow-floating sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <p class="min-w-0 text-sm leading-6 text-body">
+          {t('cookie.message')} <a href={privacyHref} class="text-link hover:underline">{t('footer.privacy')}</a>
+        </p>
+        <div class="flex shrink-0 gap-2">
+          <button
+            type="button"
+            data-cookie-accept
+            class="inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center rounded-[8px] bg-primary px-4 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link sm:flex-none sm:min-w-[96px]"
+          >
+            {t('cookie.accept')}
+          </button>
+          <button
+            type="button"
+            data-cookie-reject
+            class="inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center rounded-[8px] bg-primary px-4 text-sm font-medium text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link sm:flex-none sm:min-w-[96px]"
+          >
+            {t('cookie.reject')}
+          </button>
+        </div>
+      </div>
+    </div>
     <script is:inline>
       (function () {
         var match = window.location.pathname.match(/^\/(es|ja|fr|de|pt|ko|it)(\/|$)/);
@@ -96,6 +133,124 @@ const organizationSchema = {
           subtree: true,
           attributes: true,
           attributeFilter: ['href'],
+        });
+      })();
+    </script>
+    <script is:inline>
+      (function () {
+        var STORAGE_KEY = 'heycolorpicker_cookie_consent';
+        var GA_ID = 'G-CNKXX4LQH6';
+        var host = window.location.hostname;
+        var canLoadAnalytics = host === 'heycolorpicker.com' || host === 'www.heycolorpicker.com';
+        var banner = document.querySelector('[data-cookie-banner]');
+
+        function readConsent() {
+          try {
+            return localStorage.getItem(STORAGE_KEY);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function saveConsent(value) {
+          try {
+            localStorage.setItem(STORAGE_KEY, value);
+          } catch (e) {}
+        }
+
+        function expireCookie(name, domain) {
+          var cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+          if (domain) cookie += '; domain=' + domain;
+          document.cookie = cookie;
+        }
+
+        function deleteAnalyticsCookies() {
+          var names = {};
+          var parts = document.cookie ? document.cookie.split(';') : [];
+          for (var i = 0; i < parts.length; i++) {
+            var name = parts[i].split('=')[0].trim();
+            if (name === '_ga' || name.indexOf('_ga_') === 0) names[name] = true;
+          }
+          var domains = [null, host, '.' + host];
+          var labels = host.split('.');
+          for (var j = 0; j < labels.length - 1; j++) {
+            var domain = labels.slice(j).join('.');
+            domains.push(domain);
+            domains.push('.' + domain);
+          }
+          var unique = [];
+          for (var k = 0; k < domains.length; k++) {
+            if (unique.indexOf(domains[k]) === -1) unique.push(domains[k]);
+          }
+          for (var cookieName in names) {
+            if (!Object.prototype.hasOwnProperty.call(names, cookieName)) continue;
+            for (var d = 0; d < unique.length; d++) {
+              expireCookie(cookieName, unique[d]);
+            }
+          }
+        }
+
+        function loadAnalytics() {
+          if (!canLoadAnalytics) return;
+          window['ga-disable-' + GA_ID] = false;
+          if (window.__heyGaLoaded) {
+            if (typeof window.gtag === 'function') window.gtag('config', GA_ID);
+            return;
+          }
+          window.__heyGaLoaded = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = window.gtag || function () {
+            window.dataLayer.push(arguments);
+          };
+          window.gtag('js', new Date());
+          window.gtag('config', GA_ID);
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(script);
+        }
+
+        function disableAnalytics() {
+          window['ga-disable-' + GA_ID] = true;
+          deleteAnalyticsCookies();
+        }
+
+        function applyConsent(value) {
+          saveConsent(value);
+          if (value === 'accepted') {
+            loadAnalytics();
+          } else {
+            disableAnalytics();
+          }
+          if (banner) banner.hidden = true;
+        }
+
+        var stored = readConsent();
+        if (stored === 'accepted') {
+          loadAnalytics();
+        } else if (stored === 'rejected') {
+          disableAnalytics();
+        } else if (banner) {
+          banner.hidden = false;
+        }
+
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          if (!target || typeof target.closest !== 'function') return;
+          if (target.closest('[data-cookie-accept]')) {
+            event.preventDefault();
+            applyConsent('accepted');
+            return;
+          }
+          if (target.closest('[data-cookie-reject]')) {
+            event.preventDefault();
+            applyConsent('rejected');
+            return;
+          }
+          if (target.closest('[data-cookie-settings]')) {
+            event.preventDefault();
+            if (banner) banner.hidden = false;
+          }
         });
       })();
     </script>

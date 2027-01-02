@@ -56,6 +56,11 @@ const companyLinks = [
           {companyLinks.map((item) => (
             <li><a href={getLocalizedHref(item.href, lang)} class="transition-colors hover:text-ink">{item.name}</a></li>
           ))}
+          <li>
+            <button type="button" data-cookie-settings class="cursor-pointer text-left transition-colors hover:text-ink">
+              {t('footer.cookieSettings')}
+            </button>
+          </li>
         </ul>
       </div>
 

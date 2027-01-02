@@ -1016,7 +1016,6 @@
   "Khaki": "카키색",
   "Language": "언어",
   "Language: English": "언어: 영어",
-  "Last updated: December 26, 2026": "최종 업데이트 날짜: 2026년 12월 26일",
   "Lavender": "라벤더",
   "Lavender Blush": "라벤더 블러셔",
   "Lavender is #E6E6FA, which converts to rgb(230, 230, 250). Related purple pastels on this page include Lilac (#D8C8F0), Mauve (#E3C9E3), and Light Pastel (#F3E8FF).": "라벤더는 #E6E6FA이며 rgb(230, 230, 250)로 변환됩니다. 이 페이지의 관련 보라색 파스텔에는 Lilac(#D8C8F0), Mauve(#E3C9E3) 및 Light Pastel(#F3E8FF)이 포함됩니다.",
@@ -1452,7 +1451,6 @@
   "This hub has 3 collections: Minecraft, Roblox, and pastel color codes. For hue-based palettes such as pink, red, yellow, blue, green, purple, and orange, visit the Color Library.": "이 허브에는 Minecraft, Roblox 및 파스텔 색상 코드의 3가지 컬렉션이 있습니다. 분홍색, 빨간색, 노란색, 파란색, 녹색, 보라색, 주황색과 같은 색조 기반 팔레트를 보려면 색상 라이브러리를 방문하세요.",
   "This page collects 31 soft pastel color codes with HEX, RGB, and HSL values, including Mint (#A8E6CF), Soft Pink (#FFD1DC), Baby Blue (#AEE1F9), and Lavender (#E6E6FA). Click any swatch above to preview a shade and copy its pastel color code.": "이 페이지에는 민트(#A8E6CF), 소프트 핑크(#FFD1DC), 베이비 블루(#AEE1F9), 라벤더(#E6E6FA)를 포함하여 HEX, RGB 및 HSL 값을 가진 31개의 부드러운 파스텔 색상 코드가 수집되어 있습니다. 위의 견본을 클릭하면 색상을 미리 보고 파스텔 색상 코드를 복사할 수 있습니다.",
   "This page only converts HEX to RGB; it does not convert RGB back to HEX. Use our separate RGB to HEX converter for that direction.": "이 페이지는 HEX를 RGB로 변환만 합니다. RGB를 다시 HEX로 변환하지 않습니다. 해당 방향에는 별도의 RGB-HEX 변환기를 사용하십시오.",
-  "This site does not set cookies and does not currently include analytics or advertising scripts.": "이 사이트는 쿠키를 설정하지 않으며 현재 분석 또는 광고 스크립트를 포함하지 않습니다.",
   "Thistle": "엉겅퀴",
   "Tints": "색조",
   "Tints color variations": "틴트 색상 변형",
@@ -2120,5 +2118,10 @@
   "Palette": "팔레트",
   "color": "색상",
   "colors": "색상",
-  "No colors yet. Use \"Add to palette\".": "아직 색상이 없습니다. \"팔레트에 추가\"를 사용하세요."
+  "No colors yet. Use \"Add to palette\".": "아직 색상이 없습니다. \"팔레트에 추가\"를 사용하세요.",
+  "Last updated: January 2, 2027": "마지막 업데이트: 2027년 1월 2일",
+  "With your consent, this site uses Google Analytics 4 (Measurement ID G-CNKXX4LQH6) to understand how visitors use the site. Google Analytics sets cookies such as _ga and _ga_CNKXX4LQ6 and sends usage data to Google. We do not use advertising scripts.": "동의하시면 이 사이트는 Google Analytics 4(측정 ID: G-CNKXX4LQH6)를 사용하여 방문자가 사이트를 어떻게 이용하는지 파악합니다. Google Analytics는 _ga 및 _ga_CNKXX4LQ6와 같은 쿠키를 설정하고 사용 데이터를 Google에 전송합니다. 광고 스크립트는 사용하지 않습니다.",
+  "The Google Analytics script loads only after you click Accept in the cookie banner. If you click Reject, analytics stays disabled and any _ga cookies set by this site are deleted. You can change your choice at any time using the Cookie settings link in the footer.": "Google Analytics 스크립트는 쿠키 배너에서 수락을 클릭한 후에만 로드됩니다. 거부를 클릭하면 분석은 비활성화된 상태로 유지되며 이 사이트에서 설정한 _ga 쿠키는 삭제됩니다. 바닥글의 쿠키 설정 링크를 통해 언제든지 선택을 변경할 수 있습니다.",
+  "— your cookie consent choice.": "— 귀하의 쿠키 동의 선택.",
+  "heycolorpicker_cookie_consent": "heycolorpicker_cookie_consent"
 }
